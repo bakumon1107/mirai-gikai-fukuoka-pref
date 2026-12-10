@@ -18,6 +18,8 @@ import { BillDisclaimer } from "@/features/bills/client/components/bill-detail/b
 import { getSessionsWithBudget } from "@/features/budget-overview/server/loaders/get-sessions-with-budget";
 import { HomeChatSection } from "@/features/chat/server/components/home-chat-section";
 import { getAllPastSessions } from "@/features/council-sessions/server/loaders/get-all-past-sessions";
+import { HyakujoTopBanner } from "@/features/hyakujo/client/components/hyakujo-top-banner";
+import { ENABLE_HYAKUJO_SPECIAL } from "@/features/hyakujo/shared/config";
 import { PressConferenceArchiveSection } from "@/features/press-conferences/client/components/press-conference-archive-section";
 import { getPressConferences } from "@/features/press-conferences/server/loaders/get-press-conferences";
 
@@ -49,6 +51,9 @@ export default async function Home() {
         inSessionCounts={heroData.inSessionCounts}
         today={heroData.today}
       />
+
+      {/* 百条委員会 特設バナー（フラグOFFで非表示） */}
+      {ENABLE_HYAKUJO_SPECIAL && <HyakujoTopBanner />}
 
       {/* 定例会の帯（設計書 5.5節） */}
       <SessionBand slots={sectionsData.sessionSlots} />

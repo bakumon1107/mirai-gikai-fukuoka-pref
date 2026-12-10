@@ -8,11 +8,15 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { ENABLE_HYAKUJO_SPECIAL } from "@/features/hyakujo/shared/config";
 import { RubyToggle } from "@/lib/rubyful";
 import { TextSizeToggle } from "@/lib/text-size";
 
 const NAV_LINKS = [
   { href: "/", label: "トップページ" },
+  ...(ENABLE_HYAKUJO_SPECIAL
+    ? [{ href: "/hyakujo", label: "百条委員会（特設）" }]
+    : []),
   { href: "/sessions", label: "過去の定例会" },
   { href: "/budget", label: "過去の予算" },
   { href: "/committees", label: "委員会" },
