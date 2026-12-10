@@ -251,10 +251,10 @@ export function HyakujoExchangeCard({ exchange }: HyakujoExchangeCardProps) {
                 type="button"
                 variant="ghost"
                 size="sm"
-                className="h-8 w-full justify-between rounded-lg px-2 text-xs font-medium text-mirai-text-subtle hover:bg-pref-surface-tint hover:text-pref-accent-deep"
+                className="h-auto w-full justify-between gap-2 whitespace-normal rounded-lg px-2 py-1.5 text-left text-xs font-medium leading-relaxed text-mirai-text-subtle hover:bg-pref-surface-tint hover:text-pref-accent-deep"
               >
-                <span className="flex items-center gap-1.5">
-                  <FileText className="size-3.5" />
+                <span className="flex min-w-0 items-center gap-1.5">
+                  <FileText className="size-3.5 shrink-0" />
                   <span>
                     文字起こし原文を見る（出典：{exchange.videoSource}）
                   </span>

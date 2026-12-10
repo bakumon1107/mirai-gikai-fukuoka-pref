@@ -138,9 +138,9 @@ export function HyakujoSessionRecap({ session }: HyakujoSessionRecapProps) {
             <Button
               type="button"
               variant="ghost"
-              className="flex h-auto w-full items-center justify-between gap-2 rounded-xl px-4 py-3 text-left text-xs font-bold text-pref-accent-deep hover:bg-pref-surface-tint sm:text-sm"
+              className="flex h-auto w-full items-center justify-between gap-2 whitespace-normal rounded-xl px-4 py-3 text-left text-xs font-bold leading-relaxed text-pref-accent-deep hover:bg-pref-surface-tint sm:text-sm"
             >
-              <span>
+              <span className="min-w-0">
                 この回の詳しい総括を見る（確認できた事実{" "}
                 {session.recap.confirmed.length}・争点{" "}
                 {session.recap.conflicts.length}・課題{" "}

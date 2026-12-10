@@ -34,9 +34,9 @@ export function HyakujoOverviewBox({ overview }: HyakujoOverviewBoxProps) {
         <Button
           type="button"
           variant="ghost"
-          className="flex h-auto w-full items-center justify-between gap-3 rounded-2xl px-5 py-4 text-left font-bold text-mirai-text hover:bg-pref-surface-tint"
+          className="flex h-auto w-full items-center justify-between gap-3 whitespace-normal rounded-2xl px-4 py-3.5 text-left font-bold leading-snug text-mirai-text hover:bg-pref-surface-tint sm:px-5 sm:py-4"
         >
-          <span className="flex items-center gap-2 text-sm sm:text-base">
+          <span className="flex min-w-0 items-center gap-2 text-sm sm:text-base">
             <CircleHelp className="size-5 shrink-0 text-pref-accent" />
             <span>そもそも、この百条委員会は何を調べているの？</span>
           </span>
