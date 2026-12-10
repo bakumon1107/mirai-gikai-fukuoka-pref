@@ -62,6 +62,16 @@ export function HyakujoPageClient({
     [activeSession]
   );
 
+  const availableTopics = useMemo(
+    () =>
+      activeSession
+        ? HYAKUJO_TOPICS.filter((topic) =>
+            activeSession.exchanges.some((exchange) => exchange.topic === topic)
+          )
+        : [],
+    [activeSession]
+  );
+
   const filteredExchanges = useMemo(() => {
     if (!activeSession) return [];
     return filterHyakujoExchanges(activeSession.exchanges, {
@@ -344,46 +354,48 @@ export function HyakujoPageClient({
               )}
 
               {/* 調査テーマフィルター */}
-              <div className="mt-3">
-                <p className="mb-2 text-xs font-bold text-mirai-text-subtle">
-                  調査テーマで絞り込む
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    aria-pressed={selectedTopic === "all"}
-                    onClick={() => setSelectedTopic("all")}
-                    className={cn(
-                      "h-8 rounded-full px-3 text-xs font-medium",
-                      selectedTopic === "all"
-                        ? "bg-pref-pill-bg text-pref-pill-text hover:bg-pref-pill-bg"
-                        : "bg-mirai-surface-grouped text-mirai-text-secondary hover:bg-pref-surface-tint"
-                    )}
-                  >
-                    すべて
-                  </Button>
-                  {HYAKUJO_TOPICS.map((topic) => (
+              {availableTopics.length > 1 && (
+                <div className="mt-3">
+                  <p className="mb-2 text-xs font-bold text-mirai-text-subtle">
+                    調査テーマで絞り込む
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
                     <Button
-                      key={topic}
                       type="button"
                       variant="ghost"
                       size="sm"
-                      aria-pressed={selectedTopic === topic}
-                      onClick={() => setSelectedTopic(topic)}
+                      aria-pressed={selectedTopic === "all"}
+                      onClick={() => setSelectedTopic("all")}
                       className={cn(
                         "h-8 rounded-full px-3 text-xs font-medium",
-                        selectedTopic === topic
+                        selectedTopic === "all"
                           ? "bg-pref-pill-bg text-pref-pill-text hover:bg-pref-pill-bg"
                           : "bg-mirai-surface-grouped text-mirai-text-secondary hover:bg-pref-surface-tint"
                       )}
                     >
-                      {topic}
+                      すべて
                     </Button>
-                  ))}
+                    {availableTopics.map((topic) => (
+                      <Button
+                        key={topic}
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        aria-pressed={selectedTopic === topic}
+                        onClick={() => setSelectedTopic(topic)}
+                        className={cn(
+                          "h-8 rounded-full px-3 text-xs font-medium",
+                          selectedTopic === topic
+                            ? "bg-pref-pill-bg text-pref-pill-text hover:bg-pref-pill-bg"
+                            : "bg-mirai-surface-grouped text-mirai-text-secondary hover:bg-pref-surface-tint"
+                        )}
+                      >
+                        {topic}
+                      </Button>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
             </section>
 
             {/* やり取りカード一覧 */}
