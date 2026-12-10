@@ -126,64 +126,102 @@ export function HyakujoExchangeCard({ exchange }: HyakujoExchangeCardProps) {
         </CollapsibleTrigger>
 
         <CollapsibleContent className="pt-3">
-          {/* 2カラムやり取りブロック：質問（スカイ系）・答弁（エメラルド／ティール系） */}
-          <div className="grid gap-3 md:grid-cols-2">
-            <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-4">
-              <div className="mb-2 flex items-start gap-2">
-                <MessageSquare className="mt-0.5 size-4 shrink-0 text-sky-700" />
-                <div>
-                  <span className="inline-block rounded bg-sky-100 px-1.5 py-0.5 text-[11px] font-bold text-sky-900">
-                    質問
-                  </span>
-                  <p className="mt-1 text-xs font-bold text-mirai-text sm:text-sm">
-                    {exchange.question.speaker}
-                  </p>
-                  <p className="text-[11px] text-mirai-text-subtle">
-                    {exchange.question.faction}
-                  </p>
-                </div>
+          {/* 発言者ヘッダー */}
+          <div className="grid gap-2 md:grid-cols-2">
+            <div className="flex items-start gap-2 rounded-xl border border-sky-200 bg-sky-50/70 px-3.5 py-2.5">
+              <MessageSquare className="mt-0.5 size-4 shrink-0 text-sky-700" />
+              <div className="min-w-0">
+                <span className="inline-block rounded bg-sky-100 px-1.5 py-0.5 text-[11px] font-bold text-sky-900">
+                  質問
+                </span>
+                <p className="mt-0.5 text-xs font-bold text-mirai-text sm:text-sm">
+                  {exchange.question.speaker}
+                </p>
+                <p className="text-[11px] text-mirai-text-subtle">
+                  {exchange.question.faction}
+                </p>
               </div>
-              <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-mirai-text sm:text-sm">
-                {exchange.question.points.map((point) => (
-                  <li key={point} className="flex items-start gap-2">
-                    <span
-                      aria-hidden
-                      className="mt-2 size-1.5 shrink-0 rounded-full bg-sky-600"
-                    />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
 
-            <div className="rounded-xl border border-teal-200 bg-teal-50/70 p-4">
-              <div className="mb-2 flex items-start gap-2">
-                <MessageSquareQuote className="mt-0.5 size-4 shrink-0 text-teal-700" />
-                <div>
-                  <span className="inline-block rounded bg-teal-100 px-1.5 py-0.5 text-[11px] font-bold text-teal-900">
-                    答弁
-                  </span>
-                  <p className="mt-1 text-xs font-bold text-mirai-text sm:text-sm">
-                    {exchange.answer.speaker}
-                  </p>
-                  <p className="text-[11px] text-mirai-text-subtle">
-                    {exchange.answer.role}
-                  </p>
-                </div>
+            <div className="flex items-start gap-2 rounded-xl border border-teal-200 bg-teal-50/70 px-3.5 py-2.5">
+              <MessageSquareQuote className="mt-0.5 size-4 shrink-0 text-teal-700" />
+              <div className="min-w-0">
+                <span className="inline-block rounded bg-teal-100 px-1.5 py-0.5 text-[11px] font-bold text-teal-900">
+                  答弁
+                </span>
+                <p className="mt-0.5 text-xs font-bold text-mirai-text sm:text-sm">
+                  {exchange.answer.speaker}
+                </p>
+                <p className="text-[11px] text-mirai-text-subtle">
+                  {exchange.answer.role}
+                </p>
               </div>
-              <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-mirai-text sm:text-sm">
-                {exchange.answer.points.map((point) => (
-                  <li key={point} className="flex items-start gap-2">
-                    <span
-                      aria-hidden
-                      className="mt-2 size-1.5 shrink-0 rounded-full bg-teal-600"
-                    />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
+
+          {/* やり取り本体：1対1対応できる場合は行ごとに Q/A を横揃え、件数が異なる場合は上下に整理 */}
+          {exchange.question.points.length === exchange.answer.points.length &&
+          exchange.question.points.length > 0 ? (
+            <div className="mt-2.5 space-y-2.5">
+              {exchange.question.points.map((qPoint, index) => {
+                const aPoint = exchange.answer.points[index];
+                const showNumber = exchange.question.points.length > 1;
+                return (
+                  <div
+                    key={qPoint}
+                    className="grid gap-2 rounded-xl border border-pref-divider bg-pref-surface-sub/60 p-2.5 md:grid-cols-2"
+                  >
+                    <div className="flex items-start gap-2 rounded-lg border border-sky-200/80 bg-sky-50/80 p-3 text-xs leading-relaxed text-mirai-text sm:text-sm">
+                      <span className="mt-0.5 inline-flex shrink-0 items-center justify-center rounded-full bg-sky-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                        {showNumber ? `Q${index + 1}` : "Q"}
+                      </span>
+                      <span>{qPoint}</span>
+                    </div>
+                    <div className="flex items-start gap-2 rounded-lg border border-teal-200/80 bg-teal-50/80 p-3 text-xs leading-relaxed text-mirai-text sm:text-sm">
+                      <span className="mt-0.5 inline-flex shrink-0 items-center justify-center rounded-full bg-teal-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                        {showNumber ? `A${index + 1}` : "A"}
+                      </span>
+                      <span>{aPoint}</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="mt-2.5 space-y-2.5">
+              <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-3.5">
+                <p className="mb-2 text-[11px] font-bold text-sky-900">
+                  質問・論点
+                </p>
+                <ul className="space-y-1.5 text-xs leading-relaxed text-mirai-text sm:text-sm">
+                  {exchange.question.points.map((point, index) => (
+                    <li key={point} className="flex items-start gap-2">
+                      <span className="mt-0.5 inline-flex shrink-0 items-center justify-center rounded-full bg-sky-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                        Q{index + 1}
+                      </span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="rounded-xl border border-teal-200 bg-teal-50/70 p-3.5">
+                <p className="mb-2 text-[11px] font-bold text-teal-900">
+                  答弁・決定内容
+                </p>
+                <ul className="space-y-1.5 text-xs leading-relaxed text-mirai-text sm:text-sm">
+                  {exchange.answer.points.map((point, index) => (
+                    <li key={point} className="flex items-start gap-2">
+                      <span className="mt-0.5 inline-flex shrink-0 items-center justify-center rounded-full bg-teal-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                        A{index + 1}
+                      </span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
 
           {/* その後（note がある場合のみ） */}
           {exchange.note && (
