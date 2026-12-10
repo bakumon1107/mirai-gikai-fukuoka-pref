@@ -22,7 +22,10 @@ import type {
   HyakujoSession,
   HyakujoTopic,
 } from "../../shared/types";
-import { filterHyakujoExchanges } from "../../shared/utils/filter-exchanges";
+import {
+  extractQuestioners,
+  filterHyakujoExchanges,
+} from "../../shared/utils/filter-exchanges";
 import { HyakujoExchangeCard } from "./hyakujo-exchange-card";
 import { HyakujoOverviewBox } from "./hyakujo-overview-box";
 import { HyakujoRssSidebar } from "./hyakujo-rss-sidebar";
@@ -44,6 +47,7 @@ export function HyakujoPageClient({
   );
   const [keyword, setKeyword] = useState("");
   const [selectedWitness, setSelectedWitness] = useState("all");
+  const [selectedQuestioner, setSelectedQuestioner] = useState("all");
   const [selectedTopic, setSelectedTopic] = useState<HyakujoTopic | "all">(
     "all"
   );
@@ -53,29 +57,44 @@ export function HyakujoPageClient({
     [sessions, selectedSessionId]
   );
 
+  const questioners = useMemo(
+    () => (activeSession ? extractQuestioners(activeSession.exchanges) : []),
+    [activeSession]
+  );
+
   const filteredExchanges = useMemo(() => {
     if (!activeSession) return [];
     return filterHyakujoExchanges(activeSession.exchanges, {
       keyword,
       witness: selectedWitness,
+      questioner: selectedQuestioner,
       topic: selectedTopic,
     });
-  }, [activeSession, keyword, selectedWitness, selectedTopic]);
+  }, [
+    activeSession,
+    keyword,
+    selectedWitness,
+    selectedQuestioner,
+    selectedTopic,
+  ]);
 
   const hasActiveFilter =
     keyword.trim().length > 0 ||
     selectedWitness !== "all" ||
+    selectedQuestioner !== "all" ||
     selectedTopic !== "all";
 
   const handleSelectSession = (sessionId: string) => {
     setSelectedSessionId(sessionId);
     setSelectedWitness("all");
+    setSelectedQuestioner("all");
     setSelectedTopic("all");
   };
 
   const handleResetFilters = () => {
     setKeyword("");
     setSelectedWitness("all");
+    setSelectedQuestioner("all");
     setSelectedTopic("all");
   };
 
@@ -269,6 +288,48 @@ export function HyakujoPageClient({
                         )}
                       >
                         {witness}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* 質問者（委員）フィルター */}
+              {questioners.length > 1 && (
+                <div className="mt-3">
+                  <p className="mb-2 text-xs font-bold text-mirai-text-subtle">
+                    質問者（委員）で絞り込む
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setSelectedQuestioner("all")}
+                      className={cn(
+                        "h-8 rounded-full px-3 text-xs font-medium",
+                        selectedQuestioner === "all"
+                          ? "bg-pref-pill-bg text-pref-pill-text hover:bg-pref-pill-bg"
+                          : "bg-mirai-surface-grouped text-mirai-text-secondary hover:bg-pref-surface-tint"
+                      )}
+                    >
+                      すべて
+                    </Button>
+                    {questioners.map((questioner) => (
+                      <Button
+                        key={questioner}
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setSelectedQuestioner(questioner)}
+                        className={cn(
+                          "h-8 rounded-full px-3 text-xs font-medium",
+                          selectedQuestioner === questioner
+                            ? "bg-pref-pill-bg text-pref-pill-text hover:bg-pref-pill-bg"
+                            : "bg-mirai-surface-grouped text-mirai-text-secondary hover:bg-pref-surface-tint"
+                        )}
+                      >
+                        {questioner}
                       </Button>
                     ))}
                   </div>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { HyakujoExchange } from "../types";
-import { filterHyakujoExchanges } from "./filter-exchanges";
+import { extractQuestioners, filterHyakujoExchanges } from "./filter-exchanges";
 
 const SAMPLE_EXCHANGES: HyakujoExchange[] = [
   {
@@ -14,7 +14,7 @@ const SAMPLE_EXCHANGES: HyakujoExchange[] = [
     headline: "2019年10月15日の録音音声と「荷物」の意味",
     oneLineSummary: "自身の声と認めつつ、荷物は会派寄付の相談だったと説明。",
     question: {
-      speaker: "神崎聡 副委員長",
+      speaker: "神崎聡 副委員長・栗原悠次 委員",
       faction: "同志・挑戦・創造の会",
       points: ["録音は自身の声に間違いないか"],
     },
@@ -50,11 +50,22 @@ const SAMPLE_EXCHANGES: HyakujoExchange[] = [
   },
 ];
 
+describe("extractQuestioners", () => {
+  it("複数質問者を「・」で分割して重複排除した一覧を返す", () => {
+    expect(extractQuestioners(SAMPLE_EXCHANGES)).toEqual([
+      "神崎聡 副委員長",
+      "栗原悠次 委員",
+      "堀大助 委員長",
+    ]);
+  });
+});
+
 describe("filterHyakujoExchanges", () => {
   it("フィルター未指定なら全件返す", () => {
     const result = filterHyakujoExchanges(SAMPLE_EXCHANGES, {
       keyword: "",
       witness: "all",
+      questioner: "all",
       topic: "all",
     });
     expect(result).toHaveLength(2);
@@ -64,6 +75,17 @@ describe("filterHyakujoExchanges", () => {
     const result = filterHyakujoExchanges(SAMPLE_EXCHANGES, {
       keyword: "",
       witness: "中尾正幸 元県議",
+      questioner: "all",
+      topic: "all",
+    });
+    expect(result.map((r) => r.id)).toEqual(["qa-1"]);
+  });
+
+  it("質問者（連名を含む）で絞り込める", () => {
+    const result = filterHyakujoExchanges(SAMPLE_EXCHANGES, {
+      keyword: "",
+      witness: "all",
+      questioner: "栗原悠次 委員",
       topic: "all",
     });
     expect(result.map((r) => r.id)).toEqual(["qa-1"]);
@@ -73,6 +95,7 @@ describe("filterHyakujoExchanges", () => {
     const result = filterHyakujoExchanges(SAMPLE_EXCHANGES, {
       keyword: "",
       witness: "all",
+      questioner: "all",
       topic: "海外視察・公文書改ざん",
     });
     expect(result.map((r) => r.id)).toEqual(["qa-2"]);
@@ -83,6 +106,7 @@ describe("filterHyakujoExchanges", () => {
       filterHyakujoExchanges(SAMPLE_EXCHANGES, {
         keyword: "大金やけんね",
         witness: "all",
+        questioner: "all",
         topic: "all",
       }).map((r) => r.id)
     ).toEqual(["qa-1"]);
@@ -91,6 +115,7 @@ describe("filterHyakujoExchanges", () => {
       filterHyakujoExchanges(SAMPLE_EXCHANGES, {
         keyword: "  公文書偽造  ",
         witness: "all",
+        questioner: "all",
         topic: "all",
       }).map((r) => r.id)
     ).toEqual(["qa-2"]);
