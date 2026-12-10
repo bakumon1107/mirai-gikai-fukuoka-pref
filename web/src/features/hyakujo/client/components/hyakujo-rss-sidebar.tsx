@@ -66,6 +66,7 @@ export function HyakujoRssSidebar({ items }: HyakujoRssSidebarProps) {
               type="button"
               variant="ghost"
               size="sm"
+              aria-pressed={selectedMedia === "all"}
               onClick={() => setSelectedMedia("all")}
               className={cn(
                 "h-7 rounded-full px-2.5 text-xs font-medium",
@@ -82,6 +83,7 @@ export function HyakujoRssSidebar({ items }: HyakujoRssSidebarProps) {
                 type="button"
                 variant="ghost"
                 size="sm"
+                aria-pressed={selectedMedia === media}
                 onClick={() => setSelectedMedia(media)}
                 className={cn(
                   "h-7 rounded-full px-2.5 text-xs font-medium",

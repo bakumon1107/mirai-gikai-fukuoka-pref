@@ -72,14 +72,15 @@ export const HYAKUJO_SOURCE_LINKS: readonly HyakujoSourceLink[] = [
     url: "https://www.youtube.com/watch?v=7SvyFW_QvEw",
   },
   {
-    label: "福岡・佐賀 KBC NEWS（YouTube）",
-    description: "第1回〜第5回ノーカット・解説動画および関連ニュース",
-    url: "https://www.youtube.com/@kbcnews",
+    label: "福岡テレQニュース（YouTube）",
+    description:
+      "第1回〜第4回・12/7緊急調査会ノーカット配信アーカイブおよび関連ニュース",
+    url: "https://www.youtube.com/@tvqnews_fukuoka",
   },
   {
-    label: "テレQニュース（YouTube）",
-    description: "福岡県政・百条委員会関連ニュースチャンネル",
-    url: "https://www.youtube.com/@tvqnews",
+    label: "福岡・佐賀 KBC NEWS（YouTube）",
+    description: "第5回（12/9）報道・解説動画および関連ニュース",
+    url: "https://www.youtube.com/@KBCnewsCH",
   },
   {
     label: "福岡県議会 公式サイト",

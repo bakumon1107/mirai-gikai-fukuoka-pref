@@ -266,6 +266,7 @@ export function HyakujoPageClient({
                       type="button"
                       variant="ghost"
                       size="sm"
+                      aria-pressed={selectedWitness === "all"}
                       onClick={() => setSelectedWitness("all")}
                       className={cn(
                         "h-8 rounded-full px-3 text-xs font-medium",
@@ -282,6 +283,7 @@ export function HyakujoPageClient({
                         type="button"
                         variant="ghost"
                         size="sm"
+                        aria-pressed={selectedWitness === witness}
                         onClick={() => setSelectedWitness(witness)}
                         className={cn(
                           "h-8 rounded-full px-3 text-xs font-medium",
@@ -308,6 +310,7 @@ export function HyakujoPageClient({
                       type="button"
                       variant="ghost"
                       size="sm"
+                      aria-pressed={selectedQuestioner === "all"}
                       onClick={() => setSelectedQuestioner("all")}
                       className={cn(
                         "h-8 rounded-full px-3 text-xs font-medium",
@@ -324,6 +327,7 @@ export function HyakujoPageClient({
                         type="button"
                         variant="ghost"
                         size="sm"
+                        aria-pressed={selectedQuestioner === questioner}
                         onClick={() => setSelectedQuestioner(questioner)}
                         className={cn(
                           "h-8 rounded-full px-3 text-xs font-medium",
@@ -349,6 +353,7 @@ export function HyakujoPageClient({
                     type="button"
                     variant="ghost"
                     size="sm"
+                    aria-pressed={selectedTopic === "all"}
                     onClick={() => setSelectedTopic("all")}
                     className={cn(
                       "h-8 rounded-full px-3 text-xs font-medium",
@@ -365,6 +370,7 @@ export function HyakujoPageClient({
                       type="button"
                       variant="ghost"
                       size="sm"
+                      aria-pressed={selectedTopic === topic}
                       onClick={() => setSelectedTopic(topic)}
                       className={cn(
                         "h-8 rounded-full px-3 text-xs font-medium",

@@ -27,6 +27,12 @@ describe("decodeXmlText", () => {
       "A &lt; B あ い"
     );
   });
+
+  it("Unicode 上限を超える不正な数値文字参照で例外を投げず元文字列を返す", () => {
+    expect(decodeXmlText("不正参照 &#99999999; &#x110000; 正常 &#x3042;")).toBe(
+      "不正参照 &#99999999; &#x110000; 正常 あ"
+    );
+  });
 });
 
 describe("resolveMediaInfo", () => {

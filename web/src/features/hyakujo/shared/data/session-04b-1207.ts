@@ -38,7 +38,7 @@ export const SESSION_04B_1207: HyakujoSession = {
     "福岡県議会 公式名簿・委員会構成（固有名詞補正）",
     "報道各社記事クロスチェック（FNN・KBC・読売新聞 等）",
   ],
-  witnesses: ["委員会運営", "海外視察・公文書改ざん", "証人選定・出頭要請"],
+  witnesses: ["委員会運営", "証人選定・出頭要請"],
   exchanges: [
     {
       id: "qa-1207-01",
