@@ -36,7 +36,7 @@ export function HyakujoSessionRecap({ session }: HyakujoSessionRecapProps) {
   const verificationSources = session.verificationSources ?? [];
 
   return (
-    <section className="rounded-2xl border border-mirai-border/60 bg-white p-5 shadow-xs sm:p-6">
+    <section className="overflow-hidden rounded-2xl border border-mirai-border/60 bg-white p-4 shadow-xs sm:p-6">
       {/* 上段：開催回メタ情報＆出典動画リンク */}
       <div className="flex flex-col gap-4 border-b border-pref-divider pb-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -115,12 +115,12 @@ export function HyakujoSessionRecap({ session }: HyakujoSessionRecapProps) {
               {stanceSummary.map((item) => (
                 <div
                   key={item.name}
-                  className="rounded-lg border border-pref-divider bg-white p-3"
+                  className="min-w-0 rounded-lg border border-pref-divider bg-white p-3"
                 >
-                  <p className="text-xs font-bold text-pref-accent-deep sm:text-sm">
+                  <p className="break-words text-xs font-bold text-pref-accent-deep sm:text-sm">
                     {item.name}
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-mirai-text-secondary">
+                  <p className="mt-1 break-words text-xs leading-relaxed text-mirai-text-secondary">
                     {item.stance}
                   </p>
                 </div>
@@ -138,9 +138,9 @@ export function HyakujoSessionRecap({ session }: HyakujoSessionRecapProps) {
             <Button
               type="button"
               variant="ghost"
-              className="flex h-auto w-full items-center justify-between gap-2 rounded-xl px-4 py-3 text-left text-xs font-bold text-pref-accent-deep hover:bg-pref-surface-tint sm:text-sm"
+              className="flex h-auto w-full items-center justify-between gap-2 whitespace-normal rounded-xl px-4 py-3 text-left text-xs font-bold leading-relaxed text-pref-accent-deep hover:bg-pref-surface-tint sm:text-sm"
             >
-              <span>
+              <span className="min-w-0">
                 この回の詳しい総括を見る（確認できた事実{" "}
                 {session.recap.confirmed.length}・争点{" "}
                 {session.recap.conflicts.length}・課題{" "}
@@ -174,7 +174,7 @@ export function HyakujoSessionRecap({ session }: HyakujoSessionRecapProps) {
                       aria-hidden
                       className="mt-2 size-1.5 shrink-0 rounded-full bg-emerald-600"
                     />
-                    <span>{item}</span>
+                    <span className="min-w-0 break-words">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -196,7 +196,7 @@ export function HyakujoSessionRecap({ session }: HyakujoSessionRecapProps) {
                       aria-hidden
                       className="mt-2 size-1.5 shrink-0 rounded-full bg-rose-600"
                     />
-                    <span>{item}</span>
+                    <span className="min-w-0 break-words">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -218,7 +218,7 @@ export function HyakujoSessionRecap({ session }: HyakujoSessionRecapProps) {
                       aria-hidden
                       className="mt-2 size-1.5 shrink-0 rounded-full bg-amber-600"
                     />
-                    <span>{item}</span>
+                    <span className="min-w-0 break-words">{item}</span>
                   </li>
                 ))}
               </ul>

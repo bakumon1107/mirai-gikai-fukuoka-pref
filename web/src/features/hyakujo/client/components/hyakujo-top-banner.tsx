@@ -21,12 +21,12 @@ export function HyakujoTopBanner() {
         <div className="flex flex-col gap-4 pc:flex-row pc:items-center pc:justify-between pc:gap-8">
           <div className="space-y-2.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full bg-pref-pill-bg px-3 py-1 text-xs font-bold text-pref-pill-text">
-                <Sparkles className="size-3.5" />
+              <span className="inline-flex max-w-full items-center gap-1 rounded-full bg-pref-pill-bg px-3 py-1 text-xs font-bold text-pref-pill-text">
+                <Sparkles className="size-3.5 shrink-0" />
                 <span>特設コーナー・速報更新中</span>
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-medium text-pref-accent-deep shadow-2xs">
-                <Radio className="size-3.5 text-rose-600" />
+              <span className="inline-flex max-w-full items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-medium text-pref-accent-deep shadow-2xs">
+                <Radio className="size-3.5 shrink-0 text-rose-600" />
                 <span>{HYAKUJO_OVERVIEW.latestBadgeNote}</span>
               </span>
             </div>
