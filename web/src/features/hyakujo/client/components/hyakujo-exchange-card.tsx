@@ -168,7 +168,7 @@ export function HyakujoExchangeCard({ exchange }: HyakujoExchangeCardProps) {
                 const showNumber = exchange.question.points.length > 1;
                 return (
                   <div
-                    key={qPoint}
+                    key={`${exchange.id}-pair-${index}`}
                     className="grid gap-2 rounded-xl border border-pref-divider bg-pref-surface-sub/60 p-2.5 md:grid-cols-2"
                   >
                     <div className="flex items-start gap-2 rounded-lg border border-sky-200/80 bg-sky-50/80 p-3 text-xs leading-relaxed text-mirai-text sm:text-sm">
@@ -195,7 +195,10 @@ export function HyakujoExchangeCard({ exchange }: HyakujoExchangeCardProps) {
                 </p>
                 <ul className="space-y-1.5 text-xs leading-relaxed text-mirai-text sm:text-sm">
                   {exchange.question.points.map((point, index) => (
-                    <li key={point} className="flex items-start gap-2">
+                    <li
+                      key={`${exchange.id}-q-${index}`}
+                      className="flex items-start gap-2"
+                    >
                       <span className="mt-0.5 inline-flex shrink-0 items-center justify-center rounded-full bg-sky-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
                         Q{index + 1}
                       </span>
@@ -211,7 +214,10 @@ export function HyakujoExchangeCard({ exchange }: HyakujoExchangeCardProps) {
                 </p>
                 <ul className="space-y-1.5 text-xs leading-relaxed text-mirai-text sm:text-sm">
                   {exchange.answer.points.map((point, index) => (
-                    <li key={point} className="flex items-start gap-2">
+                    <li
+                      key={`${exchange.id}-a-${index}`}
+                      className="flex items-start gap-2"
+                    >
                       <span className="mt-0.5 inline-flex shrink-0 items-center justify-center rounded-full bg-teal-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
                         A{index + 1}
                       </span>

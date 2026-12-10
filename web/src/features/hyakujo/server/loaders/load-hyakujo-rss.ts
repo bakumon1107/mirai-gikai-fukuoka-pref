@@ -19,7 +19,7 @@ async function fetchSingleFeed(
     signal: AbortSignal.timeout(RSS_FETCH_TIMEOUT_MS),
     headers: {
       "User-Agent":
-        "mirai-gikai-fukuoka-pref/1.0 (+https://www.gikai.pref.fukuoka.lg.jp/)",
+        "mirai-gikai-fukuoka-pref/1.0 (+https://github.com/bakumon1107/mirai-gikai-fukuoka-pref)",
       Accept: "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
     },
   });

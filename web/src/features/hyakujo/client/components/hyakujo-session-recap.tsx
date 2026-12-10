@@ -93,8 +93,8 @@ export function HyakujoSessionRecap({ session }: HyakujoSessionRecapProps) {
                 </span>
               </p>
               <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-mirai-text-subtle">
-                {verificationSources.map((source) => (
-                  <li key={source}>・{source}</li>
+                {verificationSources.map((source, index) => (
+                  <li key={`${session.id}-source-${index}`}>・{source}</li>
                 ))}
               </ul>
             </div>
@@ -165,8 +165,11 @@ export function HyakujoSessionRecap({ session }: HyakujoSessionRecapProps) {
                 <span>確認できた事実</span>
               </div>
               <ul className="space-y-1.5 text-xs leading-relaxed text-mirai-text sm:text-sm">
-                {session.recap.confirmed.map((item) => (
-                  <li key={item} className="flex items-start gap-2">
+                {session.recap.confirmed.map((item, index) => (
+                  <li
+                    key={`${session.id}-confirmed-${index}`}
+                    className="flex items-start gap-2"
+                  >
                     <span
                       aria-hidden
                       className="mt-2 size-1.5 shrink-0 rounded-full bg-emerald-600"
@@ -184,8 +187,11 @@ export function HyakujoSessionRecap({ session }: HyakujoSessionRecapProps) {
                 <span>食い違い・主な争点</span>
               </div>
               <ul className="space-y-1.5 text-xs leading-relaxed text-mirai-text sm:text-sm">
-                {session.recap.conflicts.map((item) => (
-                  <li key={item} className="flex items-start gap-2">
+                {session.recap.conflicts.map((item, index) => (
+                  <li
+                    key={`${session.id}-conflict-${index}`}
+                    className="flex items-start gap-2"
+                  >
                     <span
                       aria-hidden
                       className="mt-2 size-1.5 shrink-0 rounded-full bg-rose-600"
@@ -203,8 +209,11 @@ export function HyakujoSessionRecap({ session }: HyakujoSessionRecapProps) {
                 <span>未解明・残された課題</span>
               </div>
               <ul className="space-y-1.5 text-xs leading-relaxed text-mirai-text sm:text-sm">
-                {session.recap.unresolved.map((item) => (
-                  <li key={item} className="flex items-start gap-2">
+                {session.recap.unresolved.map((item, index) => (
+                  <li
+                    key={`${session.id}-unresolved-${index}`}
+                    className="flex items-start gap-2"
+                  >
                     <span
                       aria-hidden
                       className="mt-2 size-1.5 shrink-0 rounded-full bg-amber-600"

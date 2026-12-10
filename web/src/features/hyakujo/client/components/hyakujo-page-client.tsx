@@ -200,7 +200,10 @@ export function HyakujoPageClient({
         {activeSession && (
           <>
             {/* 選択中の開催回サマリー＆中身総括 */}
-            <HyakujoSessionRecap session={activeSession} />
+            <HyakujoSessionRecap
+              key={activeSession.id}
+              session={activeSession}
+            />
 
             {/* 絞り込み・検索パネル */}
             <section

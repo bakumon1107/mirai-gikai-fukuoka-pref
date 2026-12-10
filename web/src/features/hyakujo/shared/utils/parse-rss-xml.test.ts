@@ -19,9 +19,12 @@ const GOOGLE_FEED: HyakujoRssFeedConfig = {
 };
 
 describe("decodeXmlText", () => {
-  it("CDATA と HTML エンティティをデコードする", () => {
+  it("CDATA と HTML エンティティ（16進数参照含む）を安全にデコードする", () => {
     expect(decodeXmlText("<![CDATA[福岡県議会 &amp; 百条委]]>")).toBe(
       "福岡県議会 & 百条委"
+    );
+    expect(decodeXmlText("A &amp;lt; B &#x3042; &#12356;")).toBe(
+      "A &lt; B あ い"
     );
   });
 });
