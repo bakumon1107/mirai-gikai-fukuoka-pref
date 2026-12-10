@@ -87,19 +87,12 @@ export function HyakujoExchangeCard({ exchange }: HyakujoExchangeCardProps) {
         )}
       </div>
 
-      {/* 論点見出し＋要点ボックス */}
+      {/* 論点見出し */}
       <h3 className="mt-3 font-rounded text-base font-bold leading-snug text-mirai-text sm:text-lg">
         {exchange.headline}
       </h3>
 
-      <div className="mt-3 rounded-xl border border-pref-divider bg-pref-surface-sub px-4 py-3">
-        <p className="text-xs font-bold text-pref-accent-deep">要点</p>
-        <p className="mt-1 text-sm leading-relaxed text-mirai-text">
-          {exchange.oneLineSummary}
-        </p>
-      </div>
-
-      {/* 質問・答弁の詳細アコーディオン（デフォルト閉じ） */}
+      {/* 要点・質問・答弁の詳細アコーディオン（デフォルト閉じ） */}
       <Collapsible
         open={detailOpen}
         onOpenChange={setDetailOpen}
@@ -114,8 +107,8 @@ export function HyakujoExchangeCard({ exchange }: HyakujoExchangeCardProps) {
           >
             <span className="min-w-0 break-words leading-relaxed">
               {detailOpen
-                ? "質問・答弁の詳細を閉じる"
-                : `質問・答弁の詳細を見る（${formatSpeakerPreview(exchange.question.speaker)} ⇄ ${formatSpeakerPreview(exchange.answer.speaker)}）`}
+                ? "要点・質問・答弁の詳細を閉じる"
+                : `要点・質問・答弁の詳細を見る（${formatSpeakerPreview(exchange.question.speaker)} ⇄ ${formatSpeakerPreview(exchange.answer.speaker)}）`}
             </span>
             {detailOpen ? (
               <ChevronUp className="size-4 shrink-0" />
@@ -126,6 +119,14 @@ export function HyakujoExchangeCard({ exchange }: HyakujoExchangeCardProps) {
         </CollapsibleTrigger>
 
         <CollapsibleContent className="pt-3">
+          {/* 要点ボックス */}
+          <div className="mb-3 rounded-xl border border-pref-divider bg-pref-surface-sub px-4 py-3">
+            <p className="text-xs font-bold text-pref-accent-deep">要点</p>
+            <p className="mt-1 break-words text-sm leading-relaxed text-mirai-text">
+              {exchange.oneLineSummary}
+            </p>
+          </div>
+
           {/* 発言者ヘッダー */}
           <div className="grid gap-2 md:grid-cols-2">
             <div className="flex items-start gap-2 rounded-xl border border-sky-200 bg-sky-50/70 px-3.5 py-2.5">
