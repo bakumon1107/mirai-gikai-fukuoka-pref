@@ -32,6 +32,17 @@ const TOPIC_BADGE_STYLES: Record<HyakujoTopic, string> = {
   委員会運営: "border-teal-200 bg-teal-50 text-teal-800",
 };
 
+function formatSpeakerPreview(speaker: string): string {
+  const names = speaker
+    .split("・")
+    .map((name) => name.trim())
+    .filter((name) => name.length > 0);
+  if (names.length <= 2) {
+    return speaker;
+  }
+  return `${names[0]} ほか${names.length - 1}名`;
+}
+
 export function HyakujoExchangeCard({ exchange }: HyakujoExchangeCardProps) {
   const [detailOpen, setDetailOpen] = useState(false);
   const [transcriptOpen, setTranscriptOpen] = useState(false);
@@ -99,17 +110,17 @@ export function HyakujoExchangeCard({ exchange }: HyakujoExchangeCardProps) {
             type="button"
             variant="ghost"
             size="sm"
-            className="h-8 w-full justify-between rounded-lg px-2 text-xs font-bold text-pref-accent-deep hover:bg-pref-surface-tint"
+            className="h-auto min-h-8 w-full justify-between gap-2 whitespace-normal rounded-lg px-2 py-1.5 text-left text-xs font-bold text-pref-accent-deep hover:bg-pref-surface-tint"
           >
-            <span>
+            <span className="min-w-0 leading-relaxed">
               {detailOpen
                 ? "質問・答弁の詳細を閉じる"
-                : `質問・答弁の詳細を見る（${exchange.question.speaker} ⇄ ${exchange.answer.speaker}）`}
+                : `質問・答弁の詳細を見る（${formatSpeakerPreview(exchange.question.speaker)} ⇄ ${formatSpeakerPreview(exchange.answer.speaker)}）`}
             </span>
             {detailOpen ? (
-              <ChevronUp className="size-4" />
+              <ChevronUp className="size-4 shrink-0" />
             ) : (
-              <ChevronDown className="size-4" />
+              <ChevronDown className="size-4 shrink-0" />
             )}
           </Button>
         </CollapsibleTrigger>
