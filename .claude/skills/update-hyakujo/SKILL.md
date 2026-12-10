@@ -104,6 +104,8 @@ pnpm run typecheck
 pnpm --filter web run test
 ```
 
+- `pnpm --filter web run test` に含まれる `sessions.test.ts` で、`isLatest` の唯一性・ID一意性・タイムスタンプ整合／昇順・`witnesses` の過不足が自動検証される。
+- 新規追加・変更した外部URL（動画・チャンネル・公式リンク）は HTTP 200 で到達可能か・説明文と一致しているかを確認する。
 - すべて通過したらコミットし、`fukuoka-pref/develop` 向けに PR を作成（または既存PRへプッシュ）する。
 - PR 本文に「追加した開催回・件数・照合したソース一覧・検証結果」を明記する。
 
