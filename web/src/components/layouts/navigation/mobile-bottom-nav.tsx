@@ -1,6 +1,6 @@
 "use client";
 
-import { Coins, Home, Landmark, Megaphone, Users } from "lucide-react";
+import { Coins, Home, Landmark, Megaphone, Scale, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -13,6 +13,7 @@ import {
 
 const ICONS: Record<MobileNavIcon, typeof Home> = {
   home: Home,
+  scale: Scale,
   megaphone: Megaphone,
   users: Users,
   landmark: Landmark,
@@ -46,7 +47,10 @@ export function MobileBottomNav() {
       />
       <nav
         aria-label="グローバルナビゲーション"
-        className="pc:hidden fixed bottom-0 left-0 right-0 z-40 grid grid-cols-5 border-t border-pref-divider bg-white pb-[env(safe-area-inset-bottom)]"
+        className={cn(
+          "pc:hidden fixed bottom-0 left-0 right-0 z-40 grid border-t border-pref-divider bg-white pb-[env(safe-area-inset-bottom)]",
+          MOBILE_NAV_ITEMS.length === 6 ? "grid-cols-6" : "grid-cols-5"
+        )}
       >
         {MOBILE_NAV_ITEMS.map((item) => {
           const Icon = ICONS[item.icon];

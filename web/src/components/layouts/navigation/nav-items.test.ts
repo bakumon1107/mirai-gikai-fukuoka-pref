@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { ENABLE_HYAKUJO_SPECIAL } from "@/features/hyakujo/shared/config";
 import {
   MOBILE_NAV_ITEMS,
   type NavItem,
@@ -87,12 +88,12 @@ describe("リダイレクト先での現在地（回帰）", () => {
 });
 
 describe("ナビ項目の定義", () => {
-  it("PCは6項目", () => {
-    expect(PC_NAV_ITEMS).toHaveLength(6);
+  it("PCは通常6項目（百条委特設ON時は7項目）", () => {
+    expect(PC_NAV_ITEMS).toHaveLength(ENABLE_HYAKUJO_SPECIAL ? 7 : 6);
   });
 
-  it("スマホは5枠（ボトムナビの等分レイアウトの前提）", () => {
-    expect(MOBILE_NAV_ITEMS).toHaveLength(5);
+  it("スマホは通常5枠（百条委特設ON時は6枠）", () => {
+    expect(MOBILE_NAV_ITEMS).toHaveLength(ENABLE_HYAKUJO_SPECIAL ? 6 : 5);
   });
 
   it("リンク先が重複しない", () => {
@@ -108,6 +109,7 @@ describe("ナビ項目の定義", () => {
       "/questions",
       "/committees",
       "/committees/nourin/1",
+      "/hyakujo",
       "/sessions",
       "/sessions/r8-9",
       "/sessions/r8-9/bills",

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getBills } from "@/features/bills/server/loaders/get-bills";
+import { ENABLE_HYAKUJO_SPECIAL } from "@/features/hyakujo/shared/config";
 import { getAllJimuJigyoIds } from "@/features/jimu-jigyo/server/loaders/load-jimu-jigyo-detail";
 import { YEAR_METADATA } from "@/features/jimu-jigyo/server/loaders/load-jimu-jigyo-list";
 import { env } from "@/lib/env";
@@ -50,6 +51,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily" as const,
       priority: 1,
     },
+    ...(ENABLE_HYAKUJO_SPECIAL
+      ? [
+          {
+            url: `${baseUrl}/hyakujo`,
+            lastModified: new Date(),
+            changeFrequency: "daily" as const,
+            priority: 0.9,
+          },
+        ]
+      : []),
     ...billUrls,
     ...jimuJigyoUrls,
   ];

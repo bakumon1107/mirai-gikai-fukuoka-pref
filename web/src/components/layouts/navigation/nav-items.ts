@@ -1,3 +1,5 @@
+import { ENABLE_HYAKUJO_SPECIAL } from "@/features/hyakujo/shared/config";
+
 /**
  * グローバルナビの項目定義（設計書 5.1 / 5.2 節）。
  *
@@ -28,13 +30,14 @@ export type NavItem = {
 /** 一般質問の実体ページ（`/questions` はここへリダイレクトされる） */
 const SESSION_QUESTIONS_RE = /^\/sessions\/[^/]+\/questions(\/|$)/;
 
-/** PC の横並びナビ（6項目） */
+/** PC の横並びナビ（通常6項目、百条委特設ON時は7項目） */
 export const PC_NAV_ITEMS: NavItem[] = [
   { href: "/", label: "ホーム" },
   // 「代表質問・一般質問」はピルに長すぎるため短縮する（設計書 5.7 節）
   // /questions は最新会期の質問ページへリダイレクトされるので、そちらも現在地にする
   { href: "/questions", label: "質問", alsoActiveOn: SESSION_QUESTIONS_RE },
   { href: "/committees", label: "委員会" },
+  ...(ENABLE_HYAKUJO_SPECIAL ? [{ href: "/hyakujo", label: "百条委" }] : []),
   // 議案一覧の専用ルートが無いため定例会一覧を入口にする。
   // ただし配下の質問ページは「質問」の担当なので拾わない
   { href: "/sessions", label: "議案", excludes: SESSION_QUESTIONS_RE },
@@ -43,13 +46,16 @@ export const PC_NAV_ITEMS: NavItem[] = [
 ];
 
 /**
- * スマホのボトムナビ（5枠）。アイコン名は lucide-react のコンポーネント名。
+ * スマホのボトムナビ（通常5枠、百条委特設ON時は6枠）。アイコン名は lucide-react のコンポーネント名。
  *
  * PC と違い「質問」の枠が無く、議案も質問も「定例会」に畳んでいるため
  * `/sessions` 配下はすべて「定例会」が現在地でよい（設計書 5.2 節）。
  */
 export const MOBILE_NAV_ITEMS: (NavItem & { icon: MobileNavIcon })[] = [
   { href: "/", label: "ホーム", icon: "home" },
+  ...(ENABLE_HYAKUJO_SPECIAL
+    ? [{ href: "/hyakujo", label: "百条委", icon: "scale" as const }]
+    : []),
   { href: "/press-conferences", label: "会見", icon: "megaphone" },
   { href: "/committees", label: "委員会", icon: "users" },
   { href: "/sessions", label: "定例会", icon: "landmark" },
@@ -58,6 +64,7 @@ export const MOBILE_NAV_ITEMS: (NavItem & { icon: MobileNavIcon })[] = [
 
 export type MobileNavIcon =
   | "home"
+  | "scale"
   | "megaphone"
   | "users"
   | "landmark"
