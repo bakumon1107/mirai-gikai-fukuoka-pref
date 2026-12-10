@@ -33,6 +33,7 @@ const TOPIC_BADGE_STYLES: Record<HyakujoTopic, string> = {
 };
 
 export function HyakujoExchangeCard({ exchange }: HyakujoExchangeCardProps) {
+  const [detailOpen, setDetailOpen] = useState(false);
   const [transcriptOpen, setTranscriptOpen] = useState(false);
 
   const timestampUrl = buildYouTubeTimestampUrl(
@@ -87,107 +88,138 @@ export function HyakujoExchangeCard({ exchange }: HyakujoExchangeCardProps) {
         </p>
       </div>
 
-      {/* 2カラムやり取りブロック：質問（スカイ系）・答弁（エメラルド／ティール系） */}
-      <div className="mt-4 grid gap-3 md:grid-cols-2">
-        <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-4">
-          <div className="mb-2 flex items-start gap-2">
-            <MessageSquare className="mt-0.5 size-4 shrink-0 text-sky-700" />
-            <div>
-              <span className="inline-block rounded bg-sky-100 px-1.5 py-0.5 text-[11px] font-bold text-sky-900">
-                質問
-              </span>
-              <p className="mt-1 text-xs font-bold text-mirai-text sm:text-sm">
-                {exchange.question.speaker}
-              </p>
-              <p className="text-[11px] text-mirai-text-subtle">
-                {exchange.question.faction}
-              </p>
-            </div>
-          </div>
-          <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-mirai-text sm:text-sm">
-            {exchange.question.points.map((point) => (
-              <li key={point} className="flex items-start gap-2">
-                <span
-                  aria-hidden
-                  className="mt-2 size-1.5 shrink-0 rounded-full bg-sky-600"
-                />
-                <span>{point}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="rounded-xl border border-teal-200 bg-teal-50/70 p-4">
-          <div className="mb-2 flex items-start gap-2">
-            <MessageSquareQuote className="mt-0.5 size-4 shrink-0 text-teal-700" />
-            <div>
-              <span className="inline-block rounded bg-teal-100 px-1.5 py-0.5 text-[11px] font-bold text-teal-900">
-                答弁
-              </span>
-              <p className="mt-1 text-xs font-bold text-mirai-text sm:text-sm">
-                {exchange.answer.speaker}
-              </p>
-              <p className="text-[11px] text-mirai-text-subtle">
-                {exchange.answer.role}
-              </p>
-            </div>
-          </div>
-          <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-mirai-text sm:text-sm">
-            {exchange.answer.points.map((point) => (
-              <li key={point} className="flex items-start gap-2">
-                <span
-                  aria-hidden
-                  className="mt-2 size-1.5 shrink-0 rounded-full bg-teal-600"
-                />
-                <span>{point}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      {/* その後（note がある場合のみ） */}
-      {exchange.note && (
-        <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-xs leading-relaxed text-amber-950 sm:text-sm">
-          <Pin className="mt-0.5 size-4 shrink-0 text-amber-700" />
-          <div>
-            <span className="font-bold">その後・補足：</span>
-            <span>{exchange.note}</span>
-          </div>
-        </div>
-      )}
-
-      {/* 文字起こし原文アコーディオン（デフォルト閉じ） */}
+      {/* 質問・答弁の詳細アコーディオン（デフォルト閉じ） */}
       <Collapsible
-        open={transcriptOpen}
-        onOpenChange={setTranscriptOpen}
-        className="mt-4 border-t border-pref-divider pt-3"
+        open={detailOpen}
+        onOpenChange={setDetailOpen}
+        className="mt-3 border-t border-pref-divider pt-2.5"
       >
         <CollapsibleTrigger asChild>
           <Button
             type="button"
             variant="ghost"
             size="sm"
-            className="h-8 w-full justify-between rounded-lg px-2 text-xs font-medium text-mirai-text-subtle hover:bg-pref-surface-tint hover:text-pref-accent-deep"
+            className="h-8 w-full justify-between rounded-lg px-2 text-xs font-bold text-pref-accent-deep hover:bg-pref-surface-tint"
           >
-            <span className="flex items-center gap-1.5">
-              <FileText className="size-3.5" />
-              <span>文字起こし原文を見る（出典：{exchange.videoSource}）</span>
+            <span>
+              {detailOpen
+                ? "質問・答弁の詳細を閉じる"
+                : `質問・答弁の詳細を見る（${exchange.question.speaker} ⇄ ${exchange.answer.speaker}）`}
             </span>
-            {transcriptOpen ? (
+            {detailOpen ? (
               <ChevronUp className="size-4" />
             ) : (
               <ChevronDown className="size-4" />
             )}
           </Button>
         </CollapsibleTrigger>
-        <CollapsibleContent className="mt-2 rounded-xl bg-mirai-surface-grouped p-4">
-          <p className="mb-1.5 text-[11px] font-bold text-mirai-text-subtle">
-            出典：{exchange.videoSource}（{exchange.timestamp}〜付近）
-          </p>
-          <p className="whitespace-pre-line text-xs leading-relaxed text-mirai-text-secondary">
-            {exchange.rawTranscript}
-          </p>
+
+        <CollapsibleContent className="pt-3">
+          {/* 2カラムやり取りブロック：質問（スカイ系）・答弁（エメラルド／ティール系） */}
+          <div className="grid gap-3 md:grid-cols-2">
+            <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-4">
+              <div className="mb-2 flex items-start gap-2">
+                <MessageSquare className="mt-0.5 size-4 shrink-0 text-sky-700" />
+                <div>
+                  <span className="inline-block rounded bg-sky-100 px-1.5 py-0.5 text-[11px] font-bold text-sky-900">
+                    質問
+                  </span>
+                  <p className="mt-1 text-xs font-bold text-mirai-text sm:text-sm">
+                    {exchange.question.speaker}
+                  </p>
+                  <p className="text-[11px] text-mirai-text-subtle">
+                    {exchange.question.faction}
+                  </p>
+                </div>
+              </div>
+              <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-mirai-text sm:text-sm">
+                {exchange.question.points.map((point) => (
+                  <li key={point} className="flex items-start gap-2">
+                    <span
+                      aria-hidden
+                      className="mt-2 size-1.5 shrink-0 rounded-full bg-sky-600"
+                    />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-xl border border-teal-200 bg-teal-50/70 p-4">
+              <div className="mb-2 flex items-start gap-2">
+                <MessageSquareQuote className="mt-0.5 size-4 shrink-0 text-teal-700" />
+                <div>
+                  <span className="inline-block rounded bg-teal-100 px-1.5 py-0.5 text-[11px] font-bold text-teal-900">
+                    答弁
+                  </span>
+                  <p className="mt-1 text-xs font-bold text-mirai-text sm:text-sm">
+                    {exchange.answer.speaker}
+                  </p>
+                  <p className="text-[11px] text-mirai-text-subtle">
+                    {exchange.answer.role}
+                  </p>
+                </div>
+              </div>
+              <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-mirai-text sm:text-sm">
+                {exchange.answer.points.map((point) => (
+                  <li key={point} className="flex items-start gap-2">
+                    <span
+                      aria-hidden
+                      className="mt-2 size-1.5 shrink-0 rounded-full bg-teal-600"
+                    />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* その後（note がある場合のみ） */}
+          {exchange.note && (
+            <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-xs leading-relaxed text-amber-950 sm:text-sm">
+              <Pin className="mt-0.5 size-4 shrink-0 text-amber-700" />
+              <div>
+                <span className="font-bold">その後・補足：</span>
+                <span>{exchange.note}</span>
+              </div>
+            </div>
+          )}
+
+          {/* 文字起こし原文アコーディオン（デフォルト閉じ） */}
+          <Collapsible
+            open={transcriptOpen}
+            onOpenChange={setTranscriptOpen}
+            className="mt-3 border-t border-pref-divider pt-2.5"
+          >
+            <CollapsibleTrigger asChild>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="h-8 w-full justify-between rounded-lg px-2 text-xs font-medium text-mirai-text-subtle hover:bg-pref-surface-tint hover:text-pref-accent-deep"
+              >
+                <span className="flex items-center gap-1.5">
+                  <FileText className="size-3.5" />
+                  <span>
+                    文字起こし原文を見る（出典：{exchange.videoSource}）
+                  </span>
+                </span>
+                {transcriptOpen ? (
+                  <ChevronUp className="size-4" />
+                ) : (
+                  <ChevronDown className="size-4" />
+                )}
+              </Button>
+            </CollapsibleTrigger>
+            <CollapsibleContent className="mt-2 rounded-xl bg-mirai-surface-grouped p-4">
+              <p className="mb-1.5 text-[11px] font-bold text-mirai-text-subtle">
+                出典：{exchange.videoSource}（{exchange.timestamp}〜付近）
+              </p>
+              <p className="whitespace-pre-line text-xs leading-relaxed text-mirai-text-secondary">
+                {exchange.rawTranscript}
+              </p>
+            </CollapsibleContent>
+          </Collapsible>
         </CollapsibleContent>
       </Collapsible>
     </article>

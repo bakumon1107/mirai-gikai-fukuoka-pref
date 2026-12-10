@@ -21,8 +21,11 @@ const MEDIA_BADGE_STYLES: Record<HyakujoMediaKey, string> = {
   other: "bg-mirai-surface-grouped text-mirai-text-secondary",
 };
 
+const INITIAL_VISIBLE_NEWS_COUNT = 6;
+
 export function HyakujoRssSidebar({ items }: HyakujoRssSidebarProps) {
   const [selectedMedia, setSelectedMedia] = useState<string>("all");
+  const [showAllNews, setShowAllNews] = useState(false);
 
   const mediaOptions = useMemo(() => {
     const unique = new Set<string>();
@@ -36,6 +39,11 @@ export function HyakujoRssSidebar({ items }: HyakujoRssSidebarProps) {
     if (selectedMedia === "all") return items;
     return items.filter((item) => item.media === selectedMedia);
   }, [items, selectedMedia]);
+
+  const visibleItems = showAllNews
+    ? filteredItems
+    : filteredItems.slice(0, INITIAL_VISIBLE_NEWS_COUNT);
+  const remainingCount = filteredItems.length - visibleItems.length;
 
   return (
     <div className="space-y-6">
@@ -88,39 +96,56 @@ export function HyakujoRssSidebar({ items }: HyakujoRssSidebarProps) {
           </div>
         )}
 
-        {/* 記事リスト（PCでは2カラムグリッド） */}
-        {filteredItems.length > 0 ? (
-          <ul className="mt-4 grid gap-3 md:grid-cols-2">
-            {filteredItems.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group block h-full rounded-xl border border-pref-divider bg-pref-surface-sub p-3.5 transition-colors hover:border-pref-pill-bg hover:bg-pref-surface-tint"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={cn(
-                        "inline-block rounded-full px-2 py-0.5 text-[11px] font-bold",
-                        MEDIA_BADGE_STYLES[item.mediaKey]
+        {/* 記事リスト（PCでは2カラムグリッド・初期6件表示） */}
+        {visibleItems.length > 0 ? (
+          <>
+            <ul className="mt-4 grid gap-3 md:grid-cols-2">
+              {visibleItems.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block h-full rounded-xl border border-pref-divider bg-pref-surface-sub p-3.5 transition-colors hover:border-pref-pill-bg hover:bg-pref-surface-tint"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={cn(
+                          "inline-block rounded-full px-2 py-0.5 text-[11px] font-bold",
+                          MEDIA_BADGE_STYLES[item.mediaKey]
+                        )}
+                      >
+                        {item.media}
+                      </span>
+                      {item.dateLabel && (
+                        <time className="text-[11px] text-mirai-text-muted">
+                          {item.dateLabel}
+                        </time>
                       )}
-                    >
-                      {item.media}
-                    </span>
-                    {item.dateLabel && (
-                      <time className="text-[11px] text-mirai-text-muted">
-                        {item.dateLabel}
-                      </time>
-                    )}
-                  </div>
-                  <p className="mt-1.5 line-clamp-2 text-xs font-medium leading-relaxed text-mirai-text group-hover:text-pref-accent group-hover:underline sm:text-sm">
-                    {item.title}
-                  </p>
-                </a>
-              </li>
-            ))}
-          </ul>
+                    </div>
+                    <p className="mt-1.5 line-clamp-2 text-xs font-medium leading-relaxed text-mirai-text group-hover:text-pref-accent group-hover:underline sm:text-sm">
+                      {item.title}
+                    </p>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            {filteredItems.length > INITIAL_VISIBLE_NEWS_COUNT && (
+              <div className="mt-4 text-center">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setShowAllNews((prev) => !prev)}
+                  className="border-pref-pill-bg bg-pref-surface-tint text-xs font-bold text-pref-accent-deep hover:bg-pref-pill-bg/60"
+                >
+                  {showAllNews
+                    ? "ニュースを折りたたむ"
+                    : `もっと見る（残り ${remainingCount}件）`}
+                </Button>
+              </div>
+            )}
+          </>
         ) : (
           <p className="mt-4 rounded-xl bg-mirai-surface-grouped p-4 text-xs leading-relaxed text-mirai-text-subtle">
             現在表示できる関連ニュースを取得できませんでした。時間をおいて再度ご覧ください。

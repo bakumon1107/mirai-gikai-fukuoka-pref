@@ -3,6 +3,8 @@
 import {
   Calendar,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Clock,
   ExternalLink,
   HelpCircle,
@@ -11,7 +13,13 @@ import {
   UserCheck,
   Zap,
 } from "lucide-react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 import type { HyakujoSession } from "../../shared/types";
 import { isSafeHttpUrl } from "../../shared/utils/build-youtube-url";
 
@@ -20,6 +28,7 @@ interface HyakujoSessionRecapProps {
 }
 
 export function HyakujoSessionRecap({ session }: HyakujoSessionRecapProps) {
+  const [recapOpen, setRecapOpen] = useState(false);
   const safeYoutubeUrl = isSafeHttpUrl(session.youtubeUrl)
     ? session.youtubeUrl
     : "";
@@ -93,83 +102,20 @@ export function HyakujoSessionRecap({ session }: HyakujoSessionRecapProps) {
         </div>
       </div>
 
-      {/* 下段：この回の中身総括 */}
-      <div className="mt-5 space-y-4">
-        <h3 className="font-rounded text-base font-bold text-mirai-text">
-          この回の中身総括（何がわかり、どこが対立したか）
-        </h3>
-
-        <div className="grid gap-3">
-          {/* 確認できた事実 */}
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
-            <div className="mb-2 flex items-center gap-2 text-sm font-bold text-emerald-900">
-              <CheckCircle2 className="size-4 shrink-0 text-emerald-600" />
-              <span>確認できた事実</span>
-            </div>
-            <ul className="space-y-1.5 text-xs leading-relaxed text-mirai-text sm:text-sm">
-              {session.recap.confirmed.map((item) => (
-                <li key={item} className="flex items-start gap-2">
-                  <span
-                    aria-hidden
-                    className="mt-2 size-1.5 shrink-0 rounded-full bg-emerald-600"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* 食い違い・主な争点 */}
-          <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-4">
-            <div className="mb-2 flex items-center gap-2 text-sm font-bold text-rose-900">
-              <Zap className="size-4 shrink-0 text-rose-600" />
-              <span>食い違い・主な争点</span>
-            </div>
-            <ul className="space-y-1.5 text-xs leading-relaxed text-mirai-text sm:text-sm">
-              {session.recap.conflicts.map((item) => (
-                <li key={item} className="flex items-start gap-2">
-                  <span
-                    aria-hidden
-                    className="mt-2 size-1.5 shrink-0 rounded-full bg-rose-600"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* 未解明・残された課題 */}
-          <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4">
-            <div className="mb-2 flex items-center gap-2 text-sm font-bold text-amber-900">
-              <HelpCircle className="size-4 shrink-0 text-amber-600" />
-              <span>未解明・残された課題</span>
-            </div>
-            <ul className="space-y-1.5 text-xs leading-relaxed text-mirai-text sm:text-sm">
-              {session.recap.unresolved.map((item) => (
-                <li key={item} className="flex items-start gap-2">
-                  <span
-                    aria-hidden
-                    className="mt-2 size-1.5 shrink-0 rounded-full bg-amber-600"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        {/* 証人ごとの主張ひとことまとめ */}
+      {/* 下段：証人ごとの主張まとめ＋詳しい総括（折りたたみ） */}
+      <div className="mt-4 space-y-4">
+        {/* 証人ごとの主張ひとことまとめ（ある回のみすぐ表示） */}
         {stanceSummary.length > 0 && (
           <div className="rounded-xl border border-pref-pill-bg bg-pref-surface-tint p-4">
             <div className="mb-3 flex items-center gap-2 text-sm font-bold text-pref-accent-deep">
               <UserCheck className="size-4 shrink-0 text-pref-accent" />
               <span>この回の証人ごとの主張ひとことまとめ</span>
             </div>
-            <div className="grid gap-3 md:grid-cols-2">
+            <div className="grid gap-2.5 md:grid-cols-2">
               {stanceSummary.map((item) => (
                 <div
                   key={item.name}
-                  className="rounded-lg border border-pref-divider bg-white p-3.5"
+                  className="rounded-lg border border-pref-divider bg-white p-3"
                 >
                   <p className="text-xs font-bold text-pref-accent-deep sm:text-sm">
                     {item.name}
@@ -182,6 +128,94 @@ export function HyakujoSessionRecap({ session }: HyakujoSessionRecapProps) {
             </div>
           </div>
         )}
+
+        <Collapsible
+          open={recapOpen}
+          onOpenChange={setRecapOpen}
+          className="rounded-xl border border-pref-divider bg-pref-surface-sub"
+        >
+          <CollapsibleTrigger asChild>
+            <Button
+              type="button"
+              variant="ghost"
+              className="flex h-auto w-full items-center justify-between gap-2 rounded-xl px-4 py-3 text-left text-xs font-bold text-pref-accent-deep hover:bg-pref-surface-tint sm:text-sm"
+            >
+              <span>
+                この回の詳しい総括を見る（確認できた事実{" "}
+                {session.recap.confirmed.length}・争点{" "}
+                {session.recap.conflicts.length}・課題{" "}
+                {session.recap.unresolved.length}）
+              </span>
+              <span className="flex shrink-0 items-center gap-1 text-xs font-medium">
+                <span>{recapOpen ? "閉じる" : "開く"}</span>
+                {recapOpen ? (
+                  <ChevronUp className="size-4" />
+                ) : (
+                  <ChevronDown className="size-4" />
+                )}
+              </span>
+            </Button>
+          </CollapsibleTrigger>
+
+          <CollapsibleContent className="space-y-3 border-t border-pref-divider p-4">
+            {/* 確認できた事実 */}
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
+              <div className="mb-2 flex items-center gap-2 text-sm font-bold text-emerald-900">
+                <CheckCircle2 className="size-4 shrink-0 text-emerald-600" />
+                <span>確認できた事実</span>
+              </div>
+              <ul className="space-y-1.5 text-xs leading-relaxed text-mirai-text sm:text-sm">
+                {session.recap.confirmed.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <span
+                      aria-hidden
+                      className="mt-2 size-1.5 shrink-0 rounded-full bg-emerald-600"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* 食い違い・主な争点 */}
+            <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-4">
+              <div className="mb-2 flex items-center gap-2 text-sm font-bold text-rose-900">
+                <Zap className="size-4 shrink-0 text-rose-600" />
+                <span>食い違い・主な争点</span>
+              </div>
+              <ul className="space-y-1.5 text-xs leading-relaxed text-mirai-text sm:text-sm">
+                {session.recap.conflicts.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <span
+                      aria-hidden
+                      className="mt-2 size-1.5 shrink-0 rounded-full bg-rose-600"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* 未解明・残された課題 */}
+            <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4">
+              <div className="mb-2 flex items-center gap-2 text-sm font-bold text-amber-900">
+                <HelpCircle className="size-4 shrink-0 text-amber-600" />
+                <span>未解明・残された課題</span>
+              </div>
+              <ul className="space-y-1.5 text-xs leading-relaxed text-mirai-text sm:text-sm">
+                {session.recap.unresolved.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <span
+                      aria-hidden
+                      className="mt-2 size-1.5 shrink-0 rounded-full bg-amber-600"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </CollapsibleContent>
+        </Collapsible>
       </div>
     </section>
   );

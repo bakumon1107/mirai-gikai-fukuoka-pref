@@ -22,7 +22,7 @@ interface HyakujoOverviewBoxProps {
 }
 
 export function HyakujoOverviewBox({ overview }: HyakujoOverviewBoxProps) {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
 
   return (
     <Collapsible
