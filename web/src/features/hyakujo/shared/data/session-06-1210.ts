@@ -63,7 +63,6 @@ export const SESSION_06_1210: HyakujoSession = {
   duration: "6時間54分",
   verificationSources: [
     "RKB毎日放送NEWS 配信アーカイブ（基準タイムスタンプ・自動字幕）",
-    "福岡TNCニュース 配信アーカイブ（映像照合）",
     "福岡県議会 公式名簿・委員会構成（固有名詞補正）",
     "報道各社記事クロスチェック（西日本新聞・読売新聞・毎日新聞・TNC・FNN等）",
   ],
