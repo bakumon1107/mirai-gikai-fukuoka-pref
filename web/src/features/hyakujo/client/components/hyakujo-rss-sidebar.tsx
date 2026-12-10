@@ -38,9 +38,9 @@ export function HyakujoRssSidebar({ items }: HyakujoRssSidebarProps) {
   }, [items, selectedMedia]);
 
   return (
-    <aside className="space-y-5">
+    <div className="space-y-6">
       {/* 関連ニュース（主要メディア RSS） */}
-      <section className="rounded-2xl border border-mirai-border/60 bg-white p-5 shadow-xs">
+      <section className="rounded-2xl border border-mirai-border/60 bg-white p-5 shadow-xs sm:p-6">
         <div className="flex items-center justify-between gap-2">
           <h2 className="flex items-center gap-2 font-rounded text-base font-bold text-mirai-text">
             <Newspaper className="size-4 text-pref-accent" />
@@ -88,16 +88,16 @@ export function HyakujoRssSidebar({ items }: HyakujoRssSidebarProps) {
           </div>
         )}
 
-        {/* 記事リスト */}
+        {/* 記事リスト（PCでは2カラムグリッド） */}
         {filteredItems.length > 0 ? (
-          <ul className="mt-4 divide-y divide-pref-divider">
+          <ul className="mt-4 grid gap-3 md:grid-cols-2">
             {filteredItems.map((item) => (
-              <li key={item.id} className="py-3 first:pt-0 last:pb-0">
+              <li key={item.id}>
                 <a
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block rounded-lg transition-colors"
+                  className="group block h-full rounded-xl border border-pref-divider bg-pref-surface-sub p-3.5 transition-colors hover:border-pref-pill-bg hover:bg-pref-surface-tint"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
@@ -134,19 +134,19 @@ export function HyakujoRssSidebar({ items }: HyakujoRssSidebarProps) {
       </section>
 
       {/* 動画出典・公式リンク集 */}
-      <section className="rounded-2xl border border-mirai-border/60 bg-white p-5 shadow-xs">
+      <section className="rounded-2xl border border-mirai-border/60 bg-white p-5 shadow-xs sm:p-6">
         <h2 className="flex items-center gap-2 font-rounded text-base font-bold text-mirai-text">
           <Tv className="size-4 text-pref-accent" />
           <span>動画出典・公式リンク集</span>
         </h2>
-        <ul className="mt-3 space-y-2.5">
+        <ul className="mt-3 grid gap-2.5 md:grid-cols-2">
           {HYAKUJO_SOURCE_LINKS.map((link) => (
             <li key={link.url}>
               <a
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-start justify-between gap-2 rounded-xl border border-pref-divider bg-pref-surface-sub p-3 transition-colors hover:border-pref-pill-bg hover:bg-pref-surface-tint"
+                className="group flex h-full items-start justify-between gap-2 rounded-xl border border-pref-divider bg-pref-surface-sub p-3.5 transition-colors hover:border-pref-pill-bg hover:bg-pref-surface-tint"
               >
                 <div className="min-w-0">
                   <p className="text-xs font-bold text-pref-accent-deep group-hover:underline sm:text-sm">
@@ -162,6 +162,6 @@ export function HyakujoRssSidebar({ items }: HyakujoRssSidebarProps) {
           ))}
         </ul>
       </section>
-    </aside>
+    </div>
   );
 }
