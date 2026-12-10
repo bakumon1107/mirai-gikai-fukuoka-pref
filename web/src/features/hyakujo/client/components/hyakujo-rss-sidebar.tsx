@@ -48,7 +48,7 @@ export function HyakujoRssSidebar({ items }: HyakujoRssSidebarProps) {
   return (
     <div className="space-y-6">
       {/* 関連ニュース（主要メディア RSS） */}
-      <section className="rounded-2xl border border-mirai-border/60 bg-white p-5 shadow-xs sm:p-6">
+      <section className="overflow-hidden rounded-2xl border border-mirai-border/60 bg-white p-4 shadow-xs sm:p-6">
         <div className="flex items-center justify-between gap-2">
           <h2 className="flex items-center gap-2 font-rounded text-base font-bold text-mirai-text">
             <Newspaper className="size-4 text-pref-accent" />
@@ -69,7 +69,7 @@ export function HyakujoRssSidebar({ items }: HyakujoRssSidebarProps) {
               aria-pressed={selectedMedia === "all"}
               onClick={() => setSelectedMedia("all")}
               className={cn(
-                "h-7 rounded-full px-2.5 text-xs font-medium",
+                "h-auto min-h-7 max-w-full whitespace-normal rounded-full px-2.5 py-1 text-left text-xs font-medium",
                 selectedMedia === "all"
                   ? "bg-pref-pill-bg text-pref-pill-text hover:bg-pref-pill-bg"
                   : "bg-mirai-surface-grouped text-mirai-text-secondary hover:bg-pref-surface-tint"
@@ -86,7 +86,7 @@ export function HyakujoRssSidebar({ items }: HyakujoRssSidebarProps) {
                 aria-pressed={selectedMedia === media}
                 onClick={() => setSelectedMedia(media)}
                 className={cn(
-                  "h-7 rounded-full px-2.5 text-xs font-medium",
+                  "h-auto min-h-7 max-w-full whitespace-normal rounded-full px-2.5 py-1 text-left text-xs font-medium",
                   selectedMedia === media
                     ? "bg-pref-pill-bg text-pref-pill-text hover:bg-pref-pill-bg"
                     : "bg-mirai-surface-grouped text-mirai-text-secondary hover:bg-pref-surface-tint"
@@ -103,7 +103,7 @@ export function HyakujoRssSidebar({ items }: HyakujoRssSidebarProps) {
           <>
             <ul className="mt-4 grid gap-3 md:grid-cols-2">
               {visibleItems.map((item) => (
-                <li key={item.id}>
+                <li key={item.id} className="min-w-0">
                   <a
                     href={item.url}
                     target="_blank"
@@ -125,7 +125,7 @@ export function HyakujoRssSidebar({ items }: HyakujoRssSidebarProps) {
                         </time>
                       )}
                     </div>
-                    <p className="mt-1.5 line-clamp-2 text-xs font-medium leading-relaxed text-mirai-text group-hover:text-pref-accent group-hover:underline sm:text-sm">
+                    <p className="mt-1.5 line-clamp-2 break-words text-xs font-medium leading-relaxed text-mirai-text group-hover:text-pref-accent group-hover:underline sm:text-sm">
                       {item.title}
                     </p>
                   </a>
@@ -161,14 +161,14 @@ export function HyakujoRssSidebar({ items }: HyakujoRssSidebarProps) {
       </section>
 
       {/* 動画出典・公式リンク集 */}
-      <section className="rounded-2xl border border-mirai-border/60 bg-white p-5 shadow-xs sm:p-6">
+      <section className="overflow-hidden rounded-2xl border border-mirai-border/60 bg-white p-4 shadow-xs sm:p-6">
         <h2 className="flex items-center gap-2 font-rounded text-base font-bold text-mirai-text">
           <Tv className="size-4 text-pref-accent" />
           <span>動画出典・公式リンク集</span>
         </h2>
         <ul className="mt-3 grid gap-2.5 md:grid-cols-2">
           {HYAKUJO_SOURCE_LINKS.map((link) => (
-            <li key={link.url}>
+            <li key={link.url} className="min-w-0">
               <a
                 href={link.url}
                 target="_blank"

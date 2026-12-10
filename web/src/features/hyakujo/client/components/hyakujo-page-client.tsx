@@ -109,7 +109,7 @@ export function HyakujoPageClient({
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pb-16 pt-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-5xl overflow-x-clip px-4 pb-16 pt-6 sm:px-6 lg:px-8">
       {/* ヒーロー＆導入エリア */}
       <div className="space-y-4">
         <Breadcrumb
@@ -120,18 +120,18 @@ export function HyakujoPageClient({
           ]}
         />
 
-        <section className="rounded-[24px] bg-pref-hero p-5 sm:rounded-[28px] sm:p-8">
+        <section className="rounded-[24px] bg-pref-hero p-4 sm:rounded-[28px] sm:p-8">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-pref-pill-bg px-3 py-1 text-xs font-bold text-pref-pill-text">
-              <Sparkles className="size-3.5" />
+            <span className="inline-flex max-w-full items-center gap-1 rounded-full bg-pref-pill-bg px-3 py-1 text-xs font-bold text-pref-pill-text">
+              <Sparkles className="size-3.5 shrink-0" />
               <span>特設コーナー</span>
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-medium text-pref-accent-deep">
-              <Radio className="size-3.5 text-rose-600" />
+            <span className="inline-flex max-w-full items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-medium text-pref-accent-deep">
+              <Radio className="size-3.5 shrink-0 text-rose-600" />
               <span>報道各社YouTube文字起こし速報版</span>
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-mirai-surface-warm px-3 py-1 text-xs font-medium text-pref-beige-text">
-              <Clock className="size-3.5" />
+            <span className="inline-flex max-w-full items-center gap-1 rounded-full bg-mirai-surface-warm px-3 py-1 text-xs font-medium text-pref-beige-text">
+              <Clock className="size-3.5 shrink-0" />
               <span>最終更新：{overview.lastUpdated}</span>
             </span>
           </div>
@@ -174,13 +174,13 @@ export function HyakujoPageClient({
                   onClick={() => handleSelectSession(session.id)}
                   aria-pressed={isSelected}
                   className={cn(
-                    "h-auto w-full flex-col items-start gap-1 whitespace-normal rounded-2xl border px-4 py-3 text-left transition-all",
+                    "h-auto min-w-0 w-full flex-col items-start gap-1 whitespace-normal rounded-2xl border px-3 py-2.5 text-left transition-all sm:px-4 sm:py-3",
                     isSelected
                       ? "border-pref-accent bg-white shadow-sm ring-1 ring-pref-accent/20 hover:bg-white"
                       : "border-mirai-border/60 bg-pref-surface-sub text-mirai-text-secondary hover:border-pref-pill-bg hover:bg-white"
                   )}
                 >
-                  <span className="flex w-full items-center justify-between gap-2">
+                  <span className="flex w-full flex-wrap items-center justify-between gap-1">
                     <span
                       className={cn(
                         "text-xs font-bold",
@@ -190,15 +190,15 @@ export function HyakujoPageClient({
                       {session.label}
                     </span>
                     {session.isLatest && (
-                      <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-800">
+                      <span className="shrink-0 rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-800">
                         最新
                       </span>
                     )}
                   </span>
-                  <span className="line-clamp-1 text-sm font-bold text-mirai-text">
+                  <span className="line-clamp-1 w-full text-xs font-bold text-mirai-text sm:text-sm">
                     {session.shortTitle}
                   </span>
-                  <span className="text-[11px] font-normal text-mirai-text-muted">
+                  <span className="w-full text-[11px] font-normal text-mirai-text-muted">
                     {session.date}
                   </span>
                 </Button>
@@ -279,7 +279,7 @@ export function HyakujoPageClient({
                       aria-pressed={selectedWitness === "all"}
                       onClick={() => setSelectedWitness("all")}
                       className={cn(
-                        "h-8 rounded-full px-3 text-xs font-medium",
+                        "h-auto min-h-8 max-w-full whitespace-normal rounded-full px-3 py-1 text-left text-xs font-medium",
                         selectedWitness === "all"
                           ? "bg-pref-pill-bg text-pref-pill-text hover:bg-pref-pill-bg"
                           : "bg-mirai-surface-grouped text-mirai-text-secondary hover:bg-pref-surface-tint"
@@ -296,7 +296,7 @@ export function HyakujoPageClient({
                         aria-pressed={selectedWitness === witness}
                         onClick={() => setSelectedWitness(witness)}
                         className={cn(
-                          "h-8 rounded-full px-3 text-xs font-medium",
+                          "h-auto min-h-8 max-w-full whitespace-normal rounded-full px-3 py-1 text-left text-xs font-medium",
                           selectedWitness === witness
                             ? "bg-pref-pill-bg text-pref-pill-text hover:bg-pref-pill-bg"
                             : "bg-mirai-surface-grouped text-mirai-text-secondary hover:bg-pref-surface-tint"
@@ -323,7 +323,7 @@ export function HyakujoPageClient({
                       aria-pressed={selectedQuestioner === "all"}
                       onClick={() => setSelectedQuestioner("all")}
                       className={cn(
-                        "h-8 rounded-full px-3 text-xs font-medium",
+                        "h-auto min-h-8 max-w-full whitespace-normal rounded-full px-3 py-1 text-left text-xs font-medium",
                         selectedQuestioner === "all"
                           ? "bg-pref-pill-bg text-pref-pill-text hover:bg-pref-pill-bg"
                           : "bg-mirai-surface-grouped text-mirai-text-secondary hover:bg-pref-surface-tint"
@@ -340,7 +340,7 @@ export function HyakujoPageClient({
                         aria-pressed={selectedQuestioner === questioner}
                         onClick={() => setSelectedQuestioner(questioner)}
                         className={cn(
-                          "h-8 rounded-full px-3 text-xs font-medium",
+                          "h-auto min-h-8 max-w-full whitespace-normal rounded-full px-3 py-1 text-left text-xs font-medium",
                           selectedQuestioner === questioner
                             ? "bg-pref-pill-bg text-pref-pill-text hover:bg-pref-pill-bg"
                             : "bg-mirai-surface-grouped text-mirai-text-secondary hover:bg-pref-surface-tint"
@@ -367,7 +367,7 @@ export function HyakujoPageClient({
                       aria-pressed={selectedTopic === "all"}
                       onClick={() => setSelectedTopic("all")}
                       className={cn(
-                        "h-8 rounded-full px-3 text-xs font-medium",
+                        "h-auto min-h-8 max-w-full whitespace-normal rounded-full px-3 py-1 text-left text-xs font-medium",
                         selectedTopic === "all"
                           ? "bg-pref-pill-bg text-pref-pill-text hover:bg-pref-pill-bg"
                           : "bg-mirai-surface-grouped text-mirai-text-secondary hover:bg-pref-surface-tint"
@@ -384,7 +384,7 @@ export function HyakujoPageClient({
                         aria-pressed={selectedTopic === topic}
                         onClick={() => setSelectedTopic(topic)}
                         className={cn(
-                          "h-8 rounded-full px-3 text-xs font-medium",
+                          "h-auto min-h-8 max-w-full whitespace-normal rounded-full px-3 py-1 text-left text-xs font-medium",
                           selectedTopic === topic
                             ? "bg-pref-pill-bg text-pref-pill-text hover:bg-pref-pill-bg"
                             : "bg-mirai-surface-grouped text-mirai-text-secondary hover:bg-pref-surface-tint"

@@ -53,7 +53,7 @@ export function HyakujoExchangeCard({ exchange }: HyakujoExchangeCardProps) {
   );
 
   return (
-    <article className="rounded-2xl border border-mirai-border/60 bg-white p-5 shadow-xs transition-shadow hover:shadow-sm">
+    <article className="overflow-hidden rounded-2xl border border-mirai-border/60 bg-white p-4 shadow-xs transition-shadow hover:shadow-sm sm:p-5">
       {/* カード上部：テーマタグ・証人バッジ・出典動画ボタン */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
@@ -76,7 +76,7 @@ export function HyakujoExchangeCard({ exchange }: HyakujoExchangeCardProps) {
             asChild
             variant="outline"
             size="sm"
-            className="h-8 border-pref-pill-bg bg-pref-surface-tint px-3 text-xs font-bold text-pref-accent-deep hover:bg-pref-pill-bg/60"
+            className="h-auto min-h-8 max-w-full whitespace-normal border-pref-pill-bg bg-pref-surface-tint px-3 py-1 text-xs font-bold text-pref-accent-deep hover:bg-pref-pill-bg/60"
           >
             <a href={timestampUrl} target="_blank" rel="noopener noreferrer">
               <Play className="size-3 fill-current" />
@@ -112,7 +112,7 @@ export function HyakujoExchangeCard({ exchange }: HyakujoExchangeCardProps) {
             size="sm"
             className="h-auto min-h-8 w-full justify-between gap-2 whitespace-normal rounded-lg px-2 py-1.5 text-left text-xs font-bold text-pref-accent-deep hover:bg-pref-surface-tint"
           >
-            <span className="min-w-0 leading-relaxed">
+            <span className="min-w-0 break-words leading-relaxed">
               {detailOpen
                 ? "質問・答弁の詳細を閉じる"
                 : `質問・答弁の詳細を見る（${formatSpeakerPreview(exchange.question.speaker)} ⇄ ${formatSpeakerPreview(exchange.answer.speaker)}）`}
@@ -175,13 +175,13 @@ export function HyakujoExchangeCard({ exchange }: HyakujoExchangeCardProps) {
                       <span className="mt-0.5 inline-flex shrink-0 items-center justify-center rounded-full bg-sky-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
                         {showNumber ? `Q${index + 1}` : "Q"}
                       </span>
-                      <span>{qPoint}</span>
+                      <span className="min-w-0 break-words">{qPoint}</span>
                     </div>
                     <div className="flex items-start gap-2 rounded-lg border border-teal-200/80 bg-teal-50/80 p-3 text-xs leading-relaxed text-mirai-text sm:text-sm">
                       <span className="mt-0.5 inline-flex shrink-0 items-center justify-center rounded-full bg-teal-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
                         {showNumber ? `A${index + 1}` : "A"}
                       </span>
-                      <span>{aPoint}</span>
+                      <span className="min-w-0 break-words">{aPoint}</span>
                     </div>
                   </div>
                 );
@@ -202,7 +202,7 @@ export function HyakujoExchangeCard({ exchange }: HyakujoExchangeCardProps) {
                       <span className="mt-0.5 inline-flex shrink-0 items-center justify-center rounded-full bg-sky-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
                         Q{index + 1}
                       </span>
-                      <span>{point}</span>
+                      <span className="min-w-0 break-words">{point}</span>
                     </li>
                   ))}
                 </ul>
@@ -221,7 +221,7 @@ export function HyakujoExchangeCard({ exchange }: HyakujoExchangeCardProps) {
                       <span className="mt-0.5 inline-flex shrink-0 items-center justify-center rounded-full bg-teal-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
                         A{index + 1}
                       </span>
-                      <span>{point}</span>
+                      <span className="min-w-0 break-words">{point}</span>
                     </li>
                   ))}
                 </ul>
@@ -233,7 +233,7 @@ export function HyakujoExchangeCard({ exchange }: HyakujoExchangeCardProps) {
           {exchange.note && (
             <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-xs leading-relaxed text-amber-950 sm:text-sm">
               <Pin className="mt-0.5 size-4 shrink-0 text-amber-700" />
-              <div>
+              <div className="min-w-0 break-words">
                 <span className="font-bold">その後・補足：</span>
                 <span>{exchange.note}</span>
               </div>
@@ -260,17 +260,17 @@ export function HyakujoExchangeCard({ exchange }: HyakujoExchangeCardProps) {
                   </span>
                 </span>
                 {transcriptOpen ? (
-                  <ChevronUp className="size-4" />
+                  <ChevronUp className="size-4 shrink-0" />
                 ) : (
-                  <ChevronDown className="size-4" />
+                  <ChevronDown className="size-4 shrink-0" />
                 )}
               </Button>
             </CollapsibleTrigger>
             <CollapsibleContent className="mt-2 rounded-xl bg-mirai-surface-grouped p-4">
-              <p className="mb-1.5 text-[11px] font-bold text-mirai-text-subtle">
+              <p className="mb-1.5 break-words text-[11px] font-bold text-mirai-text-subtle">
                 出典：{exchange.videoSource}（{exchange.timestamp}〜付近）
               </p>
-              <p className="whitespace-pre-line text-xs leading-relaxed text-mirai-text-secondary">
+              <p className="whitespace-pre-line break-words text-xs leading-relaxed text-mirai-text-secondary">
                 {exchange.rawTranscript}
               </p>
             </CollapsibleContent>
