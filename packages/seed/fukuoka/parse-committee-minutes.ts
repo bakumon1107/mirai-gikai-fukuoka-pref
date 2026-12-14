@@ -393,19 +393,36 @@ export function extractTopics(speeches: Speech[]): MeetingTopic[] {
       .slice(i + 1)
       .find((d) => d.voiceNo > decl.voiceNo);
     const endVoiceNo = next ? next.voiceNo : lastVoiceNo;
-    const speakerLabels: string[] = [];
-    for (const s of speeches) {
-      if (
-        s.voiceNo >= startVoiceNo &&
-        s.voiceNo <= endVoiceNo &&
-        s.speakerLabel &&
-        !speakerLabels.includes(s.speakerLabel)
-      ) {
-        speakerLabels.push(s.speakerLabel);
-      }
-    }
+    const speakerLabels = collectSpeakerLabels(
+      speeches,
+      startVoiceNo,
+      endVoiceNo
+    );
     return { order: i + 1, title: decl.title, startVoiceNo, endVoiceNo, speakerLabels };
   });
+}
+
+/**
+ * 発言番号の範囲（両端を含む）で発言した人のラベルを、登場順・重複なしで返す。
+ * 機械抽出の議題と手動議題（AIパッチの manualTopics）の両方で使う。
+ */
+export function collectSpeakerLabels(
+  speeches: Speech[],
+  startVoiceNo: number,
+  endVoiceNo: number
+): string[] {
+  const labels: string[] = [];
+  for (const s of speeches) {
+    if (
+      s.voiceNo >= startVoiceNo &&
+      s.voiceNo <= endVoiceNo &&
+      s.speakerLabel &&
+      !labels.includes(s.speakerLabel)
+    ) {
+      labels.push(s.speakerLabel);
+    }
+  }
+  return labels;
 }
 
 /** 発言一覧から原文全文（プレーンテキスト）を組み立てる */

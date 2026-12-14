@@ -5,6 +5,7 @@ import {
   buildSourceUrl,
   classifySpeaker,
   CURRENT_COMMITTEES,
+  collectSpeakerLabels,
   committeeFromTitle,
   decodeEntities,
   extractCsrfToken,
@@ -324,6 +325,39 @@ describe("extractTopics", () => {
       speech(2, "井上順吾委員", "委員長の職務を務めます。"),
     ];
     expect(extractTopics(speeches)).toEqual([]);
+  });
+});
+
+describe("collectSpeakerLabels", () => {
+  const speech = (voiceNo: number, speakerLabel: string | null): Speech => ({
+    voiceNo,
+    speakerLabel,
+    speakerType: speakerLabel ? classifySpeaker(speakerLabel) : "unknown",
+    text: "",
+  });
+  const speeches = [
+    speech(1, null),
+    speech(2, "吉田浩一委員長"),
+    speech(3, "徳田農林水産部長"),
+    speech(4, "浦伊三夫委員"),
+    speech(5, "徳田農林水産部長"),
+    speech(6, "桐明和久委員"),
+  ];
+
+  it("範囲（両端を含む）の発言者を登場順・重複なしで返す", () => {
+    expect(collectSpeakerLabels(speeches, 2, 5)).toEqual([
+      "吉田浩一委員長",
+      "徳田農林水産部長",
+      "浦伊三夫委員",
+    ]);
+  });
+
+  it("話者ラベルのない発言（冒頭の開会部分など）は含めない", () => {
+    expect(collectSpeakerLabels(speeches, 1, 2)).toEqual(["吉田浩一委員長"]);
+  });
+
+  it("範囲に発言がなければ空配列を返す", () => {
+    expect(collectSpeakerLabels(speeches, 10, 20)).toEqual([]);
   });
 });
 
