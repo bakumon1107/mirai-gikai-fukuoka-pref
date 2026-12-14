@@ -19,7 +19,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createAdminClient } from "../shared/helper";
-import type { Speech } from "./parse-committee-minutes";
+import { collectSpeakerLabels, type Speech } from "./parse-committee-minutes";
 
 const TARGET_YEAR = 2026;
 
@@ -46,6 +46,17 @@ type AiPatch = {
     endVoiceNo: number;
   }[];
 };
+
+/** 議題の speakers カラム（seed-committee-meetings.ts と同じ形） */
+function speakersOf(
+  speeches: Speech[],
+  startVoiceNo: number,
+  endVoiceNo: number
+): { label: string }[] {
+  return collectSpeakerLabels(speeches, startVoiceNo, endVoiceNo).map(
+    (label) => ({ label })
+  );
+}
 
 async function main(): Promise<void> {
   const supabase = createAdminClient();
@@ -116,6 +127,7 @@ async function main(): Promise<void> {
           topic_order: t.topicOrder,
           title: t.title,
           summary: t.summary,
+          speakers: speakersOf(speeches, t.startVoiceNo, t.endVoiceNo),
           start_voice_no: t.startVoiceNo,
           end_voice_no: t.endVoiceNo,
         }));
@@ -128,6 +140,25 @@ async function main(): Promise<void> {
           );
         }
         insertedManual = rows.length;
+      } else {
+        // 以前の版で speakers なしに挿入した手動議題を補う。
+        // 範囲が一致する行だけ更新するので、機械抽出の議題は変えない（冪等）。
+        for (const t of patch.manualTopics) {
+          const { error: speakersError } = await supabase
+            .from("committee_meeting_topics")
+            .update({
+              speakers: speakersOf(speeches, t.startVoiceNo, t.endVoiceNo),
+            })
+            .eq("meeting_id", meeting.id)
+            .eq("topic_order", t.topicOrder)
+            .eq("start_voice_no", t.startVoiceNo)
+            .eq("end_voice_no", t.endVoiceNo);
+          if (speakersError) {
+            throw new Error(
+              `手動議題の発言者の更新に失敗 (DocumentID=${patch.documentId}, order=${t.topicOrder}): ${speakersError.message}`
+            );
+          }
+        }
       }
     }
 
