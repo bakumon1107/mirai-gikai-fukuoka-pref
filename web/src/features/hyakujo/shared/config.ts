@@ -18,14 +18,15 @@ export const HYAKUJO_TOPICS: readonly HyakujoTopic[] = [
 ] as const;
 
 export const HYAKUJO_OVERVIEW: HyakujoOverviewConfig = {
-  lastUpdated: "2026年12月10日 20:00",
-  latestBadgeNote: "12/10 第6回・初の証人尋問（4名）を反映",
+  lastUpdated: "2026年12月18日 9:00",
+  latestBadgeNote:
+    "12/16 第7回・12/18証人の時間割、12/21証人追加、遮蔽措置の協議を反映",
   theme1Description:
     "福岡県議会の正副議長など役職選任をめぐり、高額な金銭授受やゴルフ会・料亭会食の費用負担が「慣例」として求められていたのではないかという疑惑を調査しています。",
   theme2Description:
     "県議の海外活動に係る視察の目的・費用や、関連する公文書の偽造・改ざん問題の経緯と責任の所在を調査しています。",
   currentProgress:
-    "第6回（12/10）から報道各社のライブ配信が許可され、初の証人尋問（4名）を実施。次回第7回（12/18）では海外活動に関する証人尋問（6名）、年明け1月8日・15日にも証人出頭要請が予定されています。",
+    "第6回（12/10）で初の証人尋問（4名）を実施。第7回（12/16）では12月21日の証人に川崎俊丸元県議を追加し、元職員3名の守秘義務の一部解除が報告されました。安武弘光前法務監のプライバシー保護（遮蔽措置）は12月17日の百条委員会で判断する予定です。12月18日に海外活動に関する証人尋問（6名）、21日・25日にも証人尋問が予定されています。",
 };
 
 export const HYAKUJO_RSS_FEEDS: readonly HyakujoRssFeedConfig[] = [
@@ -74,7 +75,7 @@ export const HYAKUJO_SOURCE_LINKS: readonly HyakujoSourceLink[] = [
   {
     label: "福岡テレQニュース（YouTube）",
     description:
-      "第1回〜第4回・12/7緊急調査会ノーカット配信アーカイブおよび関連ニュース",
+      "第1回〜第4回・12/7緊急調査会・第7回（12/16）ノーカット配信アーカイブおよび関連ニュース",
     url: "https://www.youtube.com/@tvqnews_fukuoka",
   },
   {
