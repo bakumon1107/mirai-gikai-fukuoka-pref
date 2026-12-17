@@ -123,6 +123,11 @@ describe("isCutOffFragmentSpeech", () => {
     expect(isCutOffFragmentSpeech(speech("　それは‥‥\n"))).toBe(true);
   });
 
+  it("省略記号を含めて15文字までを対象にする", () => {
+    expect(isCutOffFragmentSpeech(speech(`${"あ".repeat(13)}……`))).toBe(true); // 15文字
+    expect(isCutOffFragmentSpeech(speech(`${"あ".repeat(14)}……`))).toBe(false); // 16文字
+  });
+
   it("文として完結した発言や長い発言は判定しない", () => {
     expect(isCutOffFragmentSpeech(speech("はい。お酒にしか使えません。"))).toBe(
       false

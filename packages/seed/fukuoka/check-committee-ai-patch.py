@@ -43,15 +43,21 @@ TRAILING_CALL_RE = re.compile(
 
 # normalize-speeches.ts の CUT_OFF_FRAGMENT_RE と同じ。「令和……」のような言いかけだけの発言は、
 # わかりやすい表現モードでは表示しないので simpleText は不要
-CUT_OFF_FRAGMENT_RE = re.compile(r"^[^。？！\n]{1,15}(…|‥)+$")
+CUT_OFF_FRAGMENT_RE = re.compile(r"^[^。？！\n…‥]+[…‥]+$")
+CUT_OFF_FRAGMENT_MAX_LENGTH = 15  # 省略記号も含めた全体の文字数
 
 
 def is_name_call(s):
     return s.get("speakerType") == "chairperson" and bool(NAME_CALL_RE.match(s["text"].strip()))
 
 
+def is_cut_off_fragment(s):
+    text = s["text"].strip()
+    return len(text) <= CUT_OFF_FRAGMENT_MAX_LENGTH and bool(CUT_OFF_FRAGMENT_RE.match(text))
+
+
 def needs_simple_text(s):
-    return not is_name_call(s) and not CUT_OFF_FRAGMENT_RE.match(s["text"].strip())
+    return not is_name_call(s) and not is_cut_off_fragment(s)
 
 
 def norm_bracket(x):
@@ -85,13 +91,15 @@ def kanji_to_int(s):
 def source_numbers(text):
     nums = set()
     text = re.sub(r"[ 　]", "", text.translate(FW))  # 「午 前 十 時」のような字間の空白を詰める
-    for m in re.finditer(r"[〇零一二三四五六七八九十百千万億兆]+(?:・[〇零一二三四五六七八九]+)?", text):
-        tok = m.group(0)
-        if "・" in tok:
-            a, b = tok.split("・")
-            nums.add(f"{kanji_to_int(a)}.{''.join(str(KDIG[c]) for c in b)}")
-        else:
-            nums.add(str(kanji_to_int(tok)))
+    for m in re.finditer(r"([〇零一二三四五六七八九十百千万億兆]+)・([〇零一二三四五六七八九]+)([万億兆]?)", text):
+        # 「三・八万円」→ 3.8 と 38000 の両方
+        a, b, unit = m.groups()
+        dec = f"{kanji_to_int(a)}.{''.join(str(KDIG[c]) for c in b)}"
+        nums.add(dec)
+        if unit:
+            nums.add(str(round(float(dec) * KBIG[unit])))
+    for m in re.finditer(r"[〇零一二三四五六七八九十百千万億兆]+", text):
+        nums.add(str(kanji_to_int(m.group(0))))
     for m in re.finditer(r"\d[\d,]*(?:\.\d+)?", text):
         nums.add(m.group(0).replace(",", ""))
     return nums
@@ -118,7 +126,33 @@ def check(raw, patch, auto):
     speeches = {s["voiceNo"]: s for s in raw["speeches"]}
     errors, warnings = [], []
 
-    # --- 形式 ---
+    # --- 形式（適用スクリプトが前提にする項目と型。崩れていたら以降の検査はしない） ---
+    shape = []
+    if not isinstance(patch, dict):
+        return ["パッチが JSON オブジェクトでない"], []
+    for key in ("topicSummaries", "speechSimpleTexts"):
+        if not isinstance(patch.get(key), list):
+            shape.append(f"{key} が配列でない（なければ [] を書く）")
+    if "manualTopics" in patch and not isinstance(patch["manualTopics"], list):
+        shape.append("manualTopics が配列でない")
+    for key, fields in (
+        ("topicSummaries", {"topicOrder": int, "summary": str}),
+        ("speechSimpleTexts", {"voiceNo": int, "simpleText": str}),
+        ("manualTopics", {"topicOrder": int, "title": str, "summary": str, "startVoiceNo": int, "endVoiceNo": int}),
+    ):
+        items = patch.get(key)
+        if not isinstance(items, list):
+            continue
+        for i, item in enumerate(items):
+            if not isinstance(item, dict):
+                shape.append(f"{key}[{i}] がオブジェクトでない")
+                continue
+            for f, typ in fields.items():
+                if not isinstance(item.get(f), typ) or isinstance(item.get(f), bool):
+                    shape.append(f"{key}[{i}].{f} がない・型が違う")
+    if shape:
+        return shape, []
+
     if patch.get("documentId") != raw["documentId"]:
         errors.append(f"documentId が原文と違う: {patch.get('documentId')} / {raw['documentId']}")
     if not isinstance(patch.get("meetingSummary"), str) or not patch["meetingSummary"].strip():
@@ -215,7 +249,10 @@ def check(raw, patch, auto):
             return True
         if val < 10000:
             return False
-        return any(abs(s - val) <= val * 0.01 for s in src_vals if s >= 10000)
+        # 「11万人を超え」「約27億円」のような上2桁だけの概数は10％、それ以外は1％まで許す
+        digits = f"{val:.0f}".rstrip("0")
+        tolerance = 0.1 if len(digits) <= 2 else 0.01
+        return any(abs(s - val) <= val * tolerance for s in src_vals if s >= 10000)
 
     topics = patch.get("manualTopics") or patch.get("topicSummaries", [])
     summaries = [patch.get("meetingSummary", "")] + [t.get("summary", "") for t in topics]
@@ -227,7 +264,8 @@ def check(raw, patch, auto):
                 val = float(n)
             except ValueError:
                 continue
-            if val < 10 or n in src_nums or n.rstrip("0").rstrip(".") in src_nums or near_source(val):
+            # 「12.0」と「12」の同値は near_source が扱う（末尾の0を文字列で削ると 1200→12 と誤一致する）
+            if val < 10 or n in src_nums or near_source(val):
                 continue
             unmatched.setdefault(n, []).append(where)
     for n, wheres in sorted(unmatched.items(), key=lambda kv: float(kv[0])):
@@ -255,6 +293,9 @@ def report(doc_id, errors, warnings):
 
 def main(argv):
     if argv[:1] == ["--dir"]:
+        if len(argv) < 2 or not os.path.isdir(os.path.join(argv[1], "ai")):
+            print(f"検査対象のフォルダ（<年>/ai/ を含む）が見つからない: {argv[1:2]}")
+            return 2
         year_dir = argv[1]
         raws = {}
         for p in glob.glob(os.path.join(year_dir, "*.json")):
@@ -262,7 +303,11 @@ def main(argv):
             if m:
                 raws[int(m.group(1))] = p
         failed = 0
-        for p in sorted(glob.glob(os.path.join(year_dir, "ai", "*.json"))):
+        patches = sorted(glob.glob(os.path.join(year_dir, "ai", "*.json")))
+        if not patches:
+            print(f"AIパッチが1件もない: {year_dir}/ai/")
+            return 2
+        for p in patches:
             doc_id = int(os.path.basename(p)[:-5])
             if doc_id not in raws:
                 print(f"{doc_id}: 原文ファイルが見つからない")
@@ -271,6 +316,7 @@ def main(argv):
             errors, warnings = check(load(raws[doc_id]), load(p), None)
             report(doc_id, errors, warnings)
             failed += bool(errors)
+        print(f"検査 {len(patches)} 件 / エラーあり {failed} 件")
         return 1 if failed else 0
 
     report_path = None
