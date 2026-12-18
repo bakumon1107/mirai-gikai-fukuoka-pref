@@ -18,14 +18,15 @@ export const HYAKUJO_TOPICS: readonly HyakujoTopic[] = [
 ] as const;
 
 export const HYAKUJO_OVERVIEW: HyakujoOverviewConfig = {
-  lastUpdated: "2026年12月10日 20:00",
-  latestBadgeNote: "12/10 第6回・初の証人尋問（4名）を反映",
+  lastUpdated: "2026年12月18日 22:00",
+  latestBadgeNote:
+    "12/18 第8回・海外活動に関する証人尋問（6名）と1月の証人・知事出頭要請の決定を反映",
   theme1Description:
     "福岡県議会の正副議長など役職選任をめぐり、高額な金銭授受やゴルフ会・料亭会食の費用負担が「慣例」として求められていたのではないかという疑惑を調査しています。",
   theme2Description:
     "県議の海外活動に係る視察の目的・費用や、関連する公文書の偽造・改ざん問題の経緯と責任の所在を調査しています。",
   currentProgress:
-    "第6回（12/10）から報道各社のライブ配信が許可され、初の証人尋問（4名）を実施。次回第7回（12/18）では海外活動に関する証人尋問（6名）、年明け1月8日・15日にも証人出頭要請が予定されています。",
+    "第6回（12/10）で金銭授受疑惑の証人尋問（4名）、第8回（12/18）で海外活動に関する証人尋問（6名）を実施しました。第8回では、年明けの1月8日（5名）・15日（4名）の証人と、1月29日に服部誠太郎知事の出頭を求めることを決定。次回第9回は12月21日に蔵内勇夫前議長ら5名の証人尋問（金銭授受）が予定されています。",
 };
 
 export const HYAKUJO_RSS_FEEDS: readonly HyakujoRssFeedConfig[] = [
@@ -74,12 +75,13 @@ export const HYAKUJO_SOURCE_LINKS: readonly HyakujoSourceLink[] = [
   {
     label: "福岡テレQニュース（YouTube）",
     description:
-      "第1回〜第4回・12/7緊急調査会ノーカット配信アーカイブおよび関連ニュース",
+      "第1回〜第4回・12/7緊急調査会・第7回（12/16）・第8回（12/18）ノーカット配信アーカイブおよび関連ニュース",
     url: "https://www.youtube.com/@tvqnews_fukuoka",
   },
   {
     label: "福岡・佐賀 KBC NEWS（YouTube）",
-    description: "第5回（12/9）報道・解説動画および関連ニュース",
+    description:
+      "第5回（12/9）報道・解説動画、第6回・第8回の証人尋問LIVEアーカイブおよび関連ニュース",
     url: "https://www.youtube.com/@KBCnewsCH",
   },
   {
