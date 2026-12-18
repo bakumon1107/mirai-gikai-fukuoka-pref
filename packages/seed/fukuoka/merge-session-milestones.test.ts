@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   hasAnyMilestone,
+  isSameMilestones,
   mergeSessionMilestones,
 } from "./merge-session-milestones";
 import type { SessionMilestones } from "./parse-session-schedule";
@@ -82,6 +83,42 @@ describe("mergeSessionMilestones", () => {
     expect(merged?.representativeQuestions).toEqual(
       early.representativeQuestions
     );
+  });
+});
+
+describe("isSameMilestones", () => {
+  it("DBがキーを並べ替えて返しても同じ内容なら true", () => {
+    // jsonb は billVote を先頭に、範囲を to → from の順に並べて返す
+    const fromDb = JSON.parse(
+      '{"billVote":"2026-10-01","generalQuestions":{"to":"2026-09-25","from":"2026-09-18"},"standingCommittees":{"to":"2026-09-30","from":"2026-09-28"},"representativeQuestions":{"to":"2026-09-17","from":"2026-09-15"}}'
+    ) as SessionMilestones;
+
+    expect(JSON.stringify(fromDb)).not.toBe(JSON.stringify(FULL));
+    expect(isSameMilestones(fromDb, FULL)).toBe(true);
+  });
+
+  it("日付が1つでも違えば false", () => {
+    expect(
+      isSameMilestones(FULL, { ...FULL, billVote: "2026-10-02" })
+    ).toBe(false);
+    expect(
+      isSameMilestones(FULL, {
+        ...FULL,
+        generalQuestions: { from: "2026-09-18", to: "2026-09-24" },
+      })
+    ).toBe(false);
+  });
+
+  it("項目の有無が違えば false", () => {
+    expect(isSameMilestones(FULL, { ...FULL, standingCommittees: null })).toBe(
+      false
+    );
+  });
+
+  it("片方だけ null なら false、両方 null なら true", () => {
+    expect(isSameMilestones(FULL, null)).toBe(false);
+    expect(isSameMilestones(null, FULL)).toBe(false);
+    expect(isSameMilestones(null, null)).toBe(true);
   });
 });
 

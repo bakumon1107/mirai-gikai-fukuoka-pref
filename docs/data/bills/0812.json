@@ -1,0 +1,394 @@
+{
+  "sessionName": "令和8年12月定例会",
+  "dbSessionName": "令和8年 12月定例会",
+  "sessionKey": "0812",
+  "startDate": "2026-12-01",
+  "endDate": "2026-12-22",
+  "scheduleMilestones": {
+    "representativeQuestions": {
+      "from": "2026-12-07",
+      "to": "2026-12-09"
+    },
+    "generalQuestions": {
+      "from": "2026-12-11",
+      "to": "2026-12-15"
+    },
+    "standingCommittees": {
+      "from": "2026-12-16",
+      "to": "2026-12-18"
+    },
+    "billVote": "2026-12-22"
+  },
+  "councilUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/menu-0812.html",
+  "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html",
+  "voteResultUrl": null,
+  "scrapedAt": "2026-12-08T05:33:33.067Z",
+  "billCount": 40,
+  "declaredInitialCount": 40,
+  "bills": [
+    {
+      "billNumber": "第181号",
+      "billType": "bill",
+      "name": "令和8年度福岡県一般会計補正予算（第5号）",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第182号",
+      "billType": "bill",
+      "name": "令和8年度福岡県県営埠頭施設整備運営事業特別会計補正予算（第1号）",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第183号",
+      "billType": "bill",
+      "name": "令和8年度福岡県工業用地造成事業会計補正予算（第1号）",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第184号",
+      "billType": "bill",
+      "name": "福岡県条例の形式を左横書きに改正する条例の制定について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第185号",
+      "billType": "bill",
+      "name": "福岡県職員の給与に関する条例等の一部を改正する条例の制定について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第186号",
+      "billType": "bill",
+      "name": "福岡県特別職の職員の給与等に関する条例の一部を改正する条例の制定について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第187号",
+      "billType": "bill",
+      "name": "福岡県地域未来基金条例の制定について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第188号",
+      "billType": "bill",
+      "name": "福岡県議会議員及び福岡県知事の選挙に係る電磁的記録式投票機を用いて行う投票に関する条例の制定について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第189号",
+      "billType": "bill",
+      "name": "福岡県労働者支援事務所設置条例の一部を改正する条例の制定について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第190号",
+      "billType": "bill",
+      "name": "福岡県農林事務所設置条例の一部を改正する条例の制定について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第191号",
+      "billType": "bill",
+      "name": "福岡県公立学校職員の給与に関する条例等の一部を改正する条例の制定について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第192号",
+      "billType": "bill",
+      "name": "福岡県警察の組織及び定員に関する条例の一部を改正する条例の制定について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第193号",
+      "billType": "bill",
+      "name": "福岡県警察職員の給与に関する条例の一部を改正する条例の制定について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第194号",
+      "billType": "bill",
+      "name": "工事請負契約の締結についての議決内容の一部変更について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第195号",
+      "billType": "bill",
+      "name": "工事請負契約の締結についての議決内容の一部変更について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第196号",
+      "billType": "bill",
+      "name": "工事請負契約の締結についての議決内容の一部変更について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第197号",
+      "billType": "bill",
+      "name": "工事請負契約の締結について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第198号",
+      "billType": "bill",
+      "name": "工事請負契約の締結についての議決内容の一部変更について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第199号",
+      "billType": "bill",
+      "name": "工事請負契約の締結についての議決内容の一部変更について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第200号",
+      "billType": "bill",
+      "name": "工事請負契約の締結についての議決内容の一部変更について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第201号",
+      "billType": "bill",
+      "name": "工事請負契約の締結についての議決内容の一部変更について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第202号",
+      "billType": "bill",
+      "name": "工事請負契約の締結についての議決内容の一部変更について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第203号",
+      "billType": "bill",
+      "name": "工事請負契約の締結についての議決内容の一部変更について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第204号",
+      "billType": "bill",
+      "name": "工事請負契約の締結についての議決内容の一部変更について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第205号",
+      "billType": "bill",
+      "name": "工事請負契約の締結についての議決内容の一部変更について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第206号",
+      "billType": "bill",
+      "name": "工事請負契約の締結についての議決内容の一部変更について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第207号",
+      "billType": "bill",
+      "name": "工事請負契約の締結についての議決内容の一部変更について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第208号",
+      "billType": "bill",
+      "name": "工事請負契約の締結について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第209号",
+      "billType": "bill",
+      "name": "工事請負契約の締結について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第210号",
+      "billType": "bill",
+      "name": "工事請負契約の締結について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第211号",
+      "billType": "bill",
+      "name": "工事請負契約の締結について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第212号",
+      "billType": "bill",
+      "name": "工事請負契約の締結について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第213号",
+      "billType": "bill",
+      "name": "当せん金付証票の発売について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第214号",
+      "billType": "bill",
+      "name": "福岡県立あまぎ水の文化村の指定管理者の指定について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第215号",
+      "billType": "bill",
+      "name": "福岡県立北九州勤労青少年文化センターの指定管理者の指定について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第216号",
+      "billType": "bill",
+      "name": "福岡県障がい者就労支援ホームあけぼの園の指定管理者の指定について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第217号",
+      "billType": "bill",
+      "name": "福岡県平尾台自然観察センターの指定管理者の指定について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第218号",
+      "billType": "bill",
+      "name": "福岡県立四王寺県民の森等の指定管理者の指定について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第219号",
+      "billType": "bill",
+      "name": "都市公園の指定管理者の指定について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    },
+    {
+      "billNumber": "第220号",
+      "billType": "bill",
+      "name": "旧福岡県公会堂貴賓館等の指定管理者の指定について",
+      "submittedDate": "2026-12-01",
+      "status": "submitted",
+      "statusNote": "採決結果ページ未掲載",
+      "sourceUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/gian-0812.html"
+    }
+  ],
+  "warnings": [
+    "採決結果ページが未掲載です: https://www.gikai.pref.fukuoka.lg.jp/site/honkaigi/saiketsu-0812.html",
+    "議決結果が確定しない議案 40件（要確認）: 第181号・第182号・第183号・第184号・第185号・第186号・第187号・第188号・第189号・第190号・第191号・第192号・第193号・第194号・第195号・第196号・第197号・第198号・第199号・第200号・第201号・第202号・第203号・第204号・第205号・第206号・第207号・第208号・第209号・第210号・第211号・第212号・第213号・第214号・第215号・第216号・第217号・第218号・第219号・第220号"
+  ]
+}

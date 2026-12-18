@@ -129,6 +129,34 @@ describe("parseSessionSchedule の節目抽出", () => {
     expect(result.endDate).toBe("2025-12-19");
   });
 
+  it("「議案採決」の行が無く「常任委員長報告・採決」だけの会期でも採決日を取る", () => {
+    // 令和8年12月定例会は 12/22 の議事日程が「常任委員長報告・採決」のみで、
+    // 「議案採決」の行が無い
+    const result = parseSessionSchedule(fixture("gikainittei-0812.html"));
+
+    expect(result.startDate).toBe("2026-12-01");
+    expect(result.endDate).toBe("2026-12-22");
+    expect(result.milestones).toEqual({
+      representativeQuestions: { from: "2026-12-07", to: "2026-12-09" },
+      generalQuestions: { from: "2026-12-11", to: "2026-12-15" },
+      standingCommittees: { from: "2026-12-16", to: "2026-12-18" },
+      billVote: "2026-12-22",
+    });
+    expect(result.warnings).toEqual([]);
+  });
+
+  it("「決算特別委員長報告・採決」を議案の採決日として数えない", () => {
+    const html = `<div id="main">
+      <p>令和8年9月第18回定例会会期日程</p>
+      <p>9月9日(水曜日)</p><p>開会</p>
+      <p>10月16日(金曜日)</p><p>決算特別委員長報告・採決</p><p>閉会</p>
+    </div>`;
+
+    const result = parseSessionSchedule(html);
+
+    expect(result.milestones.billVote).toBeNull();
+  });
+
   it("令和7年12月定例会の質問日程を取る", () => {
     const { milestones } = parseSessionSchedule(
       fixture("gikainittei-0712.html")

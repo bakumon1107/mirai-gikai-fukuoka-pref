@@ -83,12 +83,17 @@ function normalize(line: string): string {
  * **完全一致で見る。** 部分一致にすると「決算関係議案報告上程」が
  * 「議案」に、「決算特別委員長報告・採決」が「採決」に引っかかる。
  * 実ページで両方とも出てくる（令和8年9月定例会）。
+ *
+ * 採決は「議案採決」の行がある会期と、「常任委員長報告・採決」の行だけで
+ * 表す会期がある（令和8年12月定例会）。後者も付託議案の採決なので
+ * 採決日として扱う。「決算特別委員長報告・採決」は決算認定の採決で
+ * 議案の採決日ではないため、ここには入れない。
  */
 const MILESTONE_LINES = {
   representativeQuestions: ["代表質問"],
   generalQuestions: ["一般質問"],
   standingCommittees: ["常任委員会"],
-  billVote: ["議案採決"],
+  billVote: ["議案採決", "常任委員長報告・採決"],
 } as const;
 
 type MilestoneKey = keyof typeof MILESTONE_LINES;
