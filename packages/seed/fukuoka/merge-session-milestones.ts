@@ -38,6 +38,39 @@ export function mergeSessionMilestones(
   return hasAnyMilestone(merged) ? merged : null;
 }
 
+/**
+ * 2つの節目が同じ内容か。
+ *
+ * **キーの並び順に依存させない。** DBの jsonb はキーを並べ替えて返す
+ * （`billVote` が先頭、範囲は `to` → `from` の順）。`JSON.stringify` で
+ * 比べると、値が同じでも「変わった」と判定し、毎回同じ値で上書きしてしまう。
+ */
+export function isSameMilestones(
+  a: SessionMilestones | null,
+  b: SessionMilestones | null
+): boolean {
+  if (a === null || b === null) return a === b;
+
+  return (
+    isSameRange(a.representativeQuestions, b.representativeQuestions) &&
+    isSameRange(a.generalQuestions, b.generalQuestions) &&
+    isSameRange(a.standingCommittees, b.standingCommittees) &&
+    (a.billVote ?? null) === (b.billVote ?? null)
+  );
+}
+
+type MilestoneRange = SessionMilestones["representativeQuestions"];
+
+function isSameRange(
+  a: MilestoneRange | undefined,
+  b: MilestoneRange | undefined
+): boolean {
+  const left = a ?? null;
+  const right = b ?? null;
+  if (left === null || right === null) return left === right;
+  return left.from === right.from && left.to === right.to;
+}
+
 /** 1項目でも値があるか */
 export function hasAnyMilestone(milestones: SessionMilestones): boolean {
   return (

@@ -22,7 +22,10 @@ import { readdir, readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createAdminClient } from "@mirai-gikai/supabase";
-import { mergeSessionMilestones } from "./merge-session-milestones";
+import {
+  isSameMilestones,
+  mergeSessionMilestones,
+} from "./merge-session-milestones";
 import type { SessionMilestones } from "./parse-session-schedule";
 
 /** docs/data/bills/*.json の必要部分 */
@@ -171,8 +174,10 @@ async function main() {
       existingMilestones,
       session.scheduleMilestones ?? null
     );
-    const milestonesChanged =
-      JSON.stringify(existingMilestones) !== JSON.stringify(nextMilestones);
+    const milestonesChanged = !isSameMilestones(
+      existingMilestones,
+      nextMilestones
+    );
 
     const startSame = existing.start_date === session.startDate;
     const endSame = (existing.end_date ?? null) === nextEndDate;
