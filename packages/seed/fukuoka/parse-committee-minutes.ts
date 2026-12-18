@@ -425,6 +425,22 @@ export function collectSpeakerLabels(
   return labels;
 }
 
+/**
+ * AIパッチの simpleText を発言に反映する。パッチを正とし、パッチにない発言の
+ * 既存 simpleText は取り除く（発言番号のずれを直したとき、旧番号に古い文が残らないように）。
+ */
+export function mergeSimpleTexts<T extends Speech & { simpleText?: string }>(
+  speeches: T[],
+  simpleTexts: { voiceNo: number; simpleText: string }[]
+): T[] {
+  const byVoiceNo = new Map(simpleTexts.map((s) => [s.voiceNo, s.simpleText]));
+  return speeches.map((s) => {
+    const { simpleText: _old, ...rest } = s;
+    const simpleText = byVoiceNo.get(s.voiceNo);
+    return (simpleText ? { ...rest, simpleText } : rest) as T;
+  });
+}
+
 /** 発言一覧から原文全文（プレーンテキスト）を組み立てる */
 export function buildRawText(speeches: Speech[]): string {
   return speeches

@@ -88,6 +88,19 @@ export function normalizeSpeeches(
   return result;
 }
 
+// 「令和……」のように、言いかけで遮られて句点もなく途切れた短い発言
+const CUT_OFF_FRAGMENT_RE = /^[^。？！\n…‥]+[…‥]+$/;
+// 省略記号も含めた全体の文字数の上限
+const CUT_OFF_FRAGMENT_MAX_LENGTH = 15;
+
+/** 言いかけで途切れただけの発言か（わかりやすい表現では表示しない） */
+export function isCutOffFragmentSpeech(speech: CommitteeSpeech): boolean {
+  const text = speech.text.trim();
+  return (
+    text.length <= CUT_OFF_FRAGMENT_MAX_LENGTH && CUT_OFF_FRAGMENT_RE.test(text)
+  );
+}
+
 /** 次の発言者を指名しただけの発言か（チャットでは小さく中央表示する） */
 export function isNameCallSpeech(speech: CommitteeSpeech): boolean {
   return speech.speakerType === "chairperson" && NAME_CALL_RE.test(speech.text);

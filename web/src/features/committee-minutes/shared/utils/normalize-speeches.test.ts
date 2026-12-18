@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import type { CommitteeSpeech } from "../types";
-import { isNameCallSpeech, normalizeSpeeches } from "./normalize-speeches";
+import {
+  isCutOffFragmentSpeech,
+  isNameCallSpeech,
+  normalizeSpeeches,
+} from "./normalize-speeches";
 
 describe("normalizeSpeeches", () => {
   it("先頭ブロックの日時記録を除去し、埋め込まれた発言を分割する", () => {
@@ -103,5 +107,38 @@ describe("isNameCallSpeech", () => {
     expect(isNameCallSpeech(speech("山田空港事業課長。", "member"))).toBe(
       false
     );
+  });
+});
+
+describe("isCutOffFragmentSpeech", () => {
+  const speech = (text: string): CommitteeSpeech => ({
+    voiceNo: 73,
+    speakerLabel: "木村団体指導課長",
+    speakerType: "executive",
+    text,
+  });
+
+  it("言いかけで途切れた短い発言を判定する", () => {
+    expect(isCutOffFragmentSpeech(speech("令和……"))).toBe(true);
+    expect(isCutOffFragmentSpeech(speech("　それは‥‥\n"))).toBe(true);
+  });
+
+  it("省略記号を含めて15文字までを対象にする", () => {
+    expect(isCutOffFragmentSpeech(speech(`${"あ".repeat(13)}……`))).toBe(true); // 15文字
+    expect(isCutOffFragmentSpeech(speech(`${"あ".repeat(14)}……`))).toBe(false); // 16文字
+  });
+
+  it("文として完結した発言や長い発言は判定しない", () => {
+    expect(isCutOffFragmentSpeech(speech("はい。お酒にしか使えません。"))).toBe(
+      false
+    );
+    expect(
+      isCutOffFragmentSpeech(speech("そうですね。令和……")) // 句点を含む
+    ).toBe(false);
+    expect(
+      isCutOffFragmentSpeech(
+        speech("令和八年度中に策定する計画の中で検討してまいりたいと……")
+      )
+    ).toBe(false);
   });
 });
