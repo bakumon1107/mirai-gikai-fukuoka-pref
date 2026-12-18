@@ -5,7 +5,10 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import type { CommitteeSpeech } from "../../shared/types";
 import type { TranscriptSection } from "../../shared/utils/build-transcript-sections";
-import { isNameCallSpeech } from "../../shared/utils/normalize-speeches";
+import {
+  isCutOffFragmentSpeech,
+  isNameCallSpeech,
+} from "../../shared/utils/normalize-speeches";
 import { splitSpeechSegments } from "../../shared/utils/split-speech-segments";
 
 type Props = {
@@ -145,13 +148,16 @@ export function ChatTranscript({ sections }: Props) {
                 ? `${section.topic.topicOrder}. ${section.topic.title}`
                 : "開会・はじめの手続き"}
             </h2>
-            {section.speeches.map((speech, i) => (
-              <SpeechBubbles
-                key={`${speech.voiceNo}-${i}`}
-                speech={speech}
-                detailMode={detailMode}
-              />
-            ))}
+            {section.speeches
+              // 「令和……」のような言いかけだけの発言は、原文モードでのみ出す
+              .filter((speech) => detailMode || !isCutOffFragmentSpeech(speech))
+              .map((speech, i) => (
+                <SpeechBubbles
+                  key={`${speech.voiceNo}-${i}`}
+                  speech={speech}
+                  detailMode={detailMode}
+                />
+              ))}
           </section>
         ))}
       </div>

@@ -19,7 +19,11 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createAdminClient } from "../shared/helper";
-import { collectSpeakerLabels, type Speech } from "./parse-committee-minutes";
+import {
+  collectSpeakerLabels,
+  mergeSimpleTexts,
+  type Speech,
+} from "./parse-committee-minutes";
 
 const TARGET_YEAR = 2026;
 
@@ -77,14 +81,11 @@ async function main(): Promise<void> {
       );
     }
 
-    // 発言にsimpleTextをマージする
-    const simpleByVoiceNo = new Map(
-      patch.speechSimpleTexts.map((s) => [s.voiceNo, s.simpleText])
+    // 発言にsimpleTextを反映する（パッチにない発言の古いsimpleTextは消す）
+    const speeches = mergeSimpleTexts(
+      meeting.speeches as Speech[],
+      patch.speechSimpleTexts
     );
-    const speeches = (meeting.speeches as Speech[]).map((s) => {
-      const simpleText = simpleByVoiceNo.get(s.voiceNo);
-      return simpleText ? { ...s, simpleText } : s;
-    });
 
     const { error: updateError } = await supabase
       .from("committee_meetings")

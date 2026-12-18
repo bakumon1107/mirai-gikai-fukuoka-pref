@@ -10,6 +10,7 @@ import {
   decodeEntities,
   extractCsrfToken,
   extractDocName,
+  mergeSimpleTexts,
   extractHitCount,
   extractSessionId,
   extractPaginationInfo,
@@ -557,5 +558,40 @@ describe("extractPaginationInfo", () => {
     expect(p.token).toBeNull();
     expect(p.hasNext).toBe(false);
     expect(p.nextPage).toBeNull();
+  });
+});
+
+describe("mergeSimpleTexts", () => {
+  const sp = (voiceNo: number, simpleText?: string) => ({
+    voiceNo,
+    speakerLabel: "松永教育庁副教育長",
+    speakerType: "executive" as const,
+    text: `原文${voiceNo}`,
+    ...(simpleText ? { simpleText } : {}),
+  });
+
+  it("パッチの simpleText を発言番号で反映する", () => {
+    const result = mergeSimpleTexts(
+      [sp(1), sp(2)],
+      [{ voiceNo: 2, simpleText: "わかりやすい2" }]
+    );
+    expect(result).toEqual([sp(1), sp(2, "わかりやすい2")]);
+  });
+
+  it("パッチにない発言の古い simpleText は取り除く（番号ずれの修正）", () => {
+    const result = mergeSimpleTexts(
+      [sp(66, "ずれて入った答弁"), sp(67)],
+      [{ voiceNo: 67, simpleText: "答弁" }]
+    );
+    expect(result).toEqual([sp(66), sp(67, "答弁")]);
+    expect("simpleText" in result[0]).toBe(false);
+  });
+
+  it("既存の simpleText はパッチの内容で上書きする", () => {
+    const result = mergeSimpleTexts(
+      [sp(1, "古い")],
+      [{ voiceNo: 1, simpleText: "新しい" }]
+    );
+    expect(result[0].simpleText).toBe("新しい");
   });
 });
