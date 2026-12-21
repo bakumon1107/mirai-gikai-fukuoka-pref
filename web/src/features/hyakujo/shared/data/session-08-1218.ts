@@ -9,7 +9,6 @@ export const SESSION_08_1218: HyakujoSession = {
   label: "第8回（12/18）",
   shortTitle: "海外活動の証人尋問（6名）",
   date: "2026年12月18日（金）",
-  isLatest: true,
   title:
     "第8回百条委員会・海外活動の証人尋問（志方学・山野浩司 元議会事務局長、安武弘光 元法務監、秋田章二・松尾統章・香原勝司 各県議）",
   summary:
