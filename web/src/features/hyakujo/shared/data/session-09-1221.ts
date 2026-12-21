@@ -1,4 +1,5 @@
 import type { HyakujoExchange, HyakujoSession } from "../types";
+import { INTERVIEWS_09_1221 } from "./interviews/interviews-09-1221";
 import {
   COMMITTEE_EXCHANGES,
   COMMITTEE_WITNESS,
@@ -108,6 +109,7 @@ export const SESSION_09_1221: HyakujoSession = {
     "報道各社記事クロスチェック（FBS・KBC・共同通信配信記事・NetIB-News 等。人名・金額・証言要旨）",
     "既存開催回データ（第4回・第6回・第7回・第8回）による固有名詞・委員構成の補正",
   ],
+  interviews: INTERVIEWS_09_1221,
   witnesses: [
     INOUE_WITNESS,
     HATANAKA_WITNESS,

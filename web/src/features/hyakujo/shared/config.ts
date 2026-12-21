@@ -18,9 +18,9 @@ export const HYAKUJO_TOPICS: readonly HyakujoTopic[] = [
 ] as const;
 
 export const HYAKUJO_OVERVIEW: HyakujoOverviewConfig = {
-  lastUpdated: "2026年12月21日 21:00",
+  lastUpdated: "2026年12月21日 23:30",
   latestBadgeNote:
-    "12/21 第9回・蔵内勇夫前議長ら5名の証人尋問（金銭授受）を反映",
+    "12/21 第9回・蔵内勇夫前議長ら5名の証人尋問（金銭授受）と、尋問後の取材・会見を反映",
   theme1Description:
     "福岡県議会の正副議長など役職選任をめぐり、高額な金銭授受やゴルフ会・料亭会食の費用負担が「慣例」として求められていたのではないかという疑惑を調査しています。",
   theme2Description:
