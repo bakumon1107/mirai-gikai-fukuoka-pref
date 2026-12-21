@@ -20,7 +20,9 @@ jobs:
       # Supabase CLI セットアップ
       - uses: supabase/setup-cli@b60b5899c73b63a2d2d651b1e90db8d4c9392f51 # v1.6.0
         with:
-            version: latest
+            # latest にすると既定動作の変更で本番反映が止まるため固定する
+            # （db push の既定の接続先がローカルに変わり、2026年11月以降失敗していた）
+            version: 3.7.0
 
       # Supabase プロジェクトへリンク（ノンインタラクティブ）
       - name: Supabase link
@@ -38,11 +40,15 @@ jobs:
       # 本番へpushすると認証のリダイレクト先がlocalhostに書き換わり、
       # マジックリンク・パスワードリセットが壊れる。
       # 本番のプロジェクト設定はSupabaseダッシュボードで管理する。
+      #
+      # --remote: リンク済みの本番プロジェクトを対象にする（既定はローカル）
+      # --yes: 本番への適用確認プロンプトにCIで答えるために必要
       - name: Supabase db push
         run: |
-          supabase db push --include-all
+          supabase db push --remote --include-all --yes --password "$SUPABASE_DB_PASSWORD"
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
 
       # 成功したら Vercel デプロイを開始
       # --fail が無いとHTTPエラーでもジョブが成功扱いになる
