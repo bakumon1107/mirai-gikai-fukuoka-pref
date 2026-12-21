@@ -88,10 +88,14 @@ describe("HYAKUJO_SESSIONS 整合性チェック", () => {
         expect(isSafeHttpUrl(interview.videoUrl)).toBe(true);
         expect(interview.points.length).toBeGreaterThan(0);
 
-        const duration = /^(\d+)分(\d+)秒$/.exec(interview.duration);
+        const duration = /^(?:(\d+)時間)?(\d+)分(\d+)秒$/.exec(
+          interview.duration
+        );
         expect(duration).not.toBeNull();
         const durationSeconds =
-          Number(duration?.[1]) * 60 + Number(duration?.[2]);
+          Number(duration?.[1] ?? 0) * 3600 +
+          Number(duration?.[2]) * 60 +
+          Number(duration?.[3]);
 
         let prevSeconds = -1;
         for (const point of interview.points) {

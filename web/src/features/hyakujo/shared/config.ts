@@ -18,7 +18,7 @@ export const HYAKUJO_TOPICS: readonly HyakujoTopic[] = [
 ] as const;
 
 export const HYAKUJO_OVERVIEW: HyakujoOverviewConfig = {
-  lastUpdated: "2026年12月21日 22:30",
+  lastUpdated: "2026年12月21日 23:30",
   latestBadgeNote:
     "12/21 第9回・蔵内勇夫前議長ら5名の証人尋問（金銭授受）と、尋問後の取材・会見を反映",
   theme1Description:
