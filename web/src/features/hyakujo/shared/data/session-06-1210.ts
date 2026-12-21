@@ -1,4 +1,5 @@
 import type { HyakujoSession } from "../types";
+import { INTERVIEWS_06_1210 } from "./interviews/interviews-06-1210";
 
 const RKB_VIDEO_URL = "https://www.youtube.com/watch?v=h9Fxq4HaaPY";
 const RKB_VIDEO_SOURCE = "RKB毎日放送NEWS YouTube配信";
@@ -65,6 +66,7 @@ export const SESSION_06_1210: HyakujoSession = {
     "福岡県議会 公式名簿・委員会構成（固有名詞補正）",
     "報道各社記事クロスチェック（西日本新聞・読売新聞・毎日新聞・TNC・FNN等）",
   ],
+  interviews: INTERVIEWS_06_1210,
   witnesses: [
     "中尾正幸 元県議",
     "吉松源昭 県議",

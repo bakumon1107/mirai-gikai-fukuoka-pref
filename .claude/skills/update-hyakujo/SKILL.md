@@ -48,6 +48,7 @@ description: >-
 - **証人・対象者リスト**: `witnesses` に当回の全証人・対象者を漏れなく列挙する（絞り込みチップに使用）
 - **検証ソース開示**: `verificationSources` に突合した配信・報道記事・公式資料を列挙する
 - **総括（`recap`）**: `confirmed`（確認できた事実）、`conflicts`（食い違い・争点）、`unresolved`（未解明課題）、証人尋問回は `stanceSummary`（証人ごとの主張ひとことまとめ）を記載する
+- **尋問後の取材・会見（`interviews`）**: 証人が尋問後に受けた取材・会見の動画があれば `shared/data/interviews/interviews-XX-MMDD.ts` に1人1件で追加する。宣誓証言ではないため、証言のカードや `recap` には混ぜない。証言に無い話題は `tag: "new"`、ほかの証言や本人の過去の説明と食い違う内容は `tag: "conflict"` を付ける。推測で第三者を名指しした発言は載せない
 
 ### 3. レジストリと設定の更新
 

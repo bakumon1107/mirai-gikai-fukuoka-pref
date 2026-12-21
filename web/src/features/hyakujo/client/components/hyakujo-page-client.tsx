@@ -27,6 +27,7 @@ import {
   filterHyakujoExchanges,
 } from "../../shared/utils/filter-exchanges";
 import { HyakujoExchangeCard } from "./hyakujo-exchange-card";
+import { HyakujoInterviews } from "./hyakujo-interviews";
 import { HyakujoOverviewBox } from "./hyakujo-overview-box";
 import { HyakujoRssSidebar } from "./hyakujo-rss-sidebar";
 import { HyakujoSessionRecap } from "./hyakujo-session-recap";
@@ -214,6 +215,9 @@ export function HyakujoPageClient({
               key={activeSession.id}
               session={activeSession}
             />
+
+            {/* 尋問後の取材・会見（ある回のみ） */}
+            <HyakujoInterviews interviews={activeSession.interviews ?? []} />
 
             {/* 絞り込み・検索パネル */}
             <section

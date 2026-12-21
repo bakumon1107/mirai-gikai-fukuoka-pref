@@ -1,4 +1,5 @@
 import type { HyakujoSession } from "../types";
+import { INTERVIEWS_08_1218 } from "./interviews/interviews-08-1218";
 
 const TVQ_VIDEO_URL = "https://www.youtube.com/watch?v=aFuQE2jFuzs";
 const TVQ_VIDEO_SOURCE = "福岡テレQニュース YouTube配信（ノーカット）";
@@ -80,6 +81,7 @@ export const SESSION_08_1218: HyakujoSession = {
     "報道各社記事クロスチェック（共同通信配信記事・KBC・TNC・NetIB-News 等。事務局元幹部3名の不正の認定、1月29日の知事証人尋問、香原県議の議長在任期間）",
     "既存開催回データ（第4回・第7回の証人予定、委員構成）による固有名詞補正",
   ],
+  interviews: INTERVIEWS_08_1218,
   witnesses: [
     "志方学 元議会事務局長",
     "山野浩司 元議会事務局長",

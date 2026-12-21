@@ -39,6 +39,35 @@ export interface HyakujoExchange {
   rawTranscript: string;
 }
 
+/**
+ * new: 委員会の尋問では出ていない話題
+ * conflict: ほかの証人の証言や、本人の過去の説明と食い違う内容
+ */
+export type HyakujoInterviewPointTag = "new" | "conflict";
+
+export interface HyakujoInterviewPoint {
+  /** 出典動画の開始位置（`HH:MM:SS`） */
+  at: string;
+  text: string;
+  tag?: HyakujoInterviewPointTag;
+}
+
+/** 尋問後の取材・会見（委員会の外での発言。宣誓証言ではない） */
+export interface HyakujoInterview {
+  id: string;
+  /** `witnesses` と同じ表記（例: 「井上順吾 県議」） */
+  speaker: string;
+  /** 役職経験など、speaker に含まれない肩書だけを書く */
+  role?: string;
+  headline: string;
+  videoSource: string;
+  videoUrl: string;
+  /** 動画全体の長さ */
+  duration: string;
+  points: readonly HyakujoInterviewPoint[];
+  note?: string;
+}
+
 export interface HyakujoSession {
   id: string;
   sessionNumber: number;
@@ -56,6 +85,8 @@ export interface HyakujoSession {
   verificationSources?: string[];
   witnesses: string[];
   exchanges: HyakujoExchange[];
+  /** 尋問後の取材・会見。ある回のみ設定する */
+  interviews?: readonly HyakujoInterview[];
 }
 
 export interface HyakujoOverviewConfig {

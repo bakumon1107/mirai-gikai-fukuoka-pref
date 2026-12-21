@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { parseTimestamp } from "../utils/build-exchanges";
+import { isSafeHttpUrl } from "../utils/build-youtube-url";
 import { getInitialHyakujoSessionId, HYAKUJO_SESSIONS } from "./sessions";
 
 function parseTimestampToSeconds(timestamp: string): number {
@@ -63,6 +65,41 @@ describe("HYAKUJO_SESSIONS 整合性チェック", () => {
       // やり取り側に存在する witness がすべてフィルターへ登録されていること
       for (const witness of exchangeWitnesses) {
         expect(declaredWitnesses.has(witness)).toBe(true);
+      }
+    }
+  });
+
+  it("interviews の id が一意で、発言者がその回の証人に含まれる", () => {
+    const interviewIds = new Set<string>();
+
+    for (const session of HYAKUJO_SESSIONS) {
+      for (const interview of session.interviews ?? []) {
+        expect(interviewIds.has(interview.id)).toBe(false);
+        interviewIds.add(interview.id);
+        expect(session.witnesses).toContain(interview.speaker);
+      }
+    }
+    expect(interviewIds.size).toBeGreaterThan(0);
+  });
+
+  it("interviews の動画URLが安全で、要点の時刻が動画内に昇順で並んでいる", () => {
+    for (const session of HYAKUJO_SESSIONS) {
+      for (const interview of session.interviews ?? []) {
+        expect(isSafeHttpUrl(interview.videoUrl)).toBe(true);
+        expect(interview.points.length).toBeGreaterThan(0);
+
+        const duration = /^(\d+)分(\d+)秒$/.exec(interview.duration);
+        expect(duration).not.toBeNull();
+        const durationSeconds =
+          Number(duration?.[1]) * 60 + Number(duration?.[2]);
+
+        let prevSeconds = -1;
+        for (const point of interview.points) {
+          const seconds = parseTimestamp(point.at);
+          expect(seconds).toBeGreaterThan(prevSeconds);
+          expect(seconds).toBeLessThan(durationSeconds);
+          prevSeconds = seconds;
+        }
       }
     }
   });
