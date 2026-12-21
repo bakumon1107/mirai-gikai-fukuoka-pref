@@ -73,6 +73,15 @@ export const USHIJIMA = {
   questioner: "牛島慶二郎 委員",
   faction: "新風会",
 } as const;
+/** 指名の音声が確認できず、発言の流れから推定した質問者 */
+export const HORI_PRESUMED = {
+  questioner: "堀大助 委員長（推定）",
+  faction: HORI.faction,
+} as const;
+export const INOUE_M_PRESUMED = {
+  questioner: "井上正文 委員（推定）",
+  faction: INOUE_M.faction,
+} as const;
 export const UNKNOWN_MEMBER = {
   questioner: "委員（氏名不明）",
   faction: "百条委員会委員",

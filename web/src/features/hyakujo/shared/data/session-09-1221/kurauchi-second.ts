@@ -3,8 +3,9 @@ import {
   ARAI,
   GOTO,
   HORI,
+  HORI_PRESUMED,
   IKI,
-  INOUE_M,
+  INOUE_M_PRESUMED,
   KANZAKI,
   KURAUCHI_DEFAULTS,
   KURIHARA,
@@ -20,8 +21,9 @@ export const KURAUCHI_SECOND_EXCHANGES = buildExchanges(KURAUCHI_DEFAULTS, [
     id: "qa-1221-83",
     at: "06:41:25",
     topic: "海外視察・公文書改ざん",
-    ...INOUE_M,
-    headline: "海外視察でのゴルフの回数は「記憶がない」",
+    ...INOUE_M_PRESUMED,
+    headline:
+      "海外視察でのゴルフは事実と認め、回数は資料がなく答えられないと説明",
     summary:
       "海外視察でのゴルフの回数を重ねて問われ、やったことは事実だが、正確な資料がなく回数は答えられないと説明。公費の返還は、百条委員会や第三者委員会、県の監査請求で指摘されればきちんと対応すると述べた。",
     qa: [
@@ -70,7 +72,7 @@ export const KURAUCHI_SECOND_EXCHANGES = buildExchanges(KURAUCHI_DEFAULTS, [
     id: "qa-1221-85",
     at: "06:48:45",
     ...KANZAKI,
-    headline: "11月5日の会見に安武氏が同席した理由は「私がお願いした」",
+    headline: "11月5日の会見への安武氏の同席は、自分が頼んだと説明",
     summary:
       "県議辞職後の11月5日の記者会見に、県議会事務局を退職した安武弘光元法務監が同席した理由を問われ、自分から要請したと説明。記者との窓口がなく、事務所への放火で逮捕者も出ており、安全確保のため会場の手配などを頼んだと述べた。",
     qa: [
@@ -171,7 +173,7 @@ export const KURAUCHI_SECOND_EXCHANGES = buildExchanges(KURAUCHI_DEFAULTS, [
     at: "07:02:45",
     ...KANZAKI,
     headline:
-      "「お包み」を渡した会合の具体例を求められ、「資料もなく分からない」",
+      "「お包み」を渡した会合の具体例を求められ、資料がなく分からないと回答",
     summary:
       "招待された場合も相応のお包みを渡しているとの説明について、いつ誰に渡したか具体例を求められたが、県議団の公式な会合を挙げるにとどまった。割り勘はあるとし、会派に大金を寄付する文化は「聞いたことありません」と述べた。",
     qa: [
@@ -224,7 +226,7 @@ export const KURAUCHI_SECOND_EXCHANGES = buildExchanges(KURAUCHI_DEFAULTS, [
     id: "qa-1221-91",
     at: "07:11:45",
     ...KANZAKI,
-    headline: "「吉松・江藤両氏に10万円ずつ、私がお包みを渡した」と証言",
+    headline: "吉松・江藤両氏へのお包みは10万円ずつ「私が渡しました」と証言",
     summary:
       "「私が江藤県議と吉松県議にそれぞれ10万円渡した」と証言。当初は「当日」としたが、すぐに会合の前に議会で渡したと思うと述べた。中尾氏の証言との食い違いは「中尾氏に聞いていただかないと分かりません」と答えた。",
     qa: [
@@ -278,10 +280,11 @@ export const KURAUCHI_SECOND_EXCHANGES = buildExchanges(KURAUCHI_DEFAULTS, [
   {
     id: "qa-1221-93",
     at: "07:19:45",
-    ...HORI,
-    headline: "10万円を渡した理由は「自分の流儀」「友情を固める」",
+    ...HORI_PRESUMED,
+    headline:
+      "10万円を渡した理由は「私の流儀」、友情や信頼関係を深めるためと説明",
     summary:
-      "吉松・江藤両氏に10万円を渡した理由は「そういう席が持たれるので、自分の流儀に基づいて行った」と説明。結婚記念日や還暦など友情や信頼関係を深める会合では必ず渡しているとした。会食の目的は「定かでない」とした。",
+      "吉松・江藤両氏に10万円を渡した理由を、そういう席では必ず渡しており「私の流儀に基づいて行った」と説明。結婚記念日や還暦など友情や信頼関係を深める会合では必ず渡しているとした。会食の目的は「定かでない」とした。",
     qa: [
       [
         "なぜこの2人に渡したのか。",
@@ -299,7 +302,7 @@ export const KURAUCHI_SECOND_EXCHANGES = buildExchanges(KURAUCHI_DEFAULTS, [
   {
     id: "qa-1221-94",
     at: "07:21:25",
-    ...HORI,
+    ...HORI_PRESUMED,
     headline: "お包みは「ポケットマネー」から、金の管理は自分で",
     summary:
       "議員時代の会合の支払いや日程の管理は自分でしていたと証言。お包みは私的な範囲としてポケットマネーから出していたとし、政治団体の収支報告は事務所が全て行い、政治活動に当たらないものは自費で払っていたと思うと述べた。",
@@ -324,7 +327,7 @@ export const KURAUCHI_SECOND_EXCHANGES = buildExchanges(KURAUCHI_DEFAULTS, [
     id: "qa-1221-95",
     at: "07:24:05",
     topic: "海外視察・公文書改ざん",
-    ...HORI,
+    ...HORI_PRESUMED,
     headline:
       "ハワイ島でのゴルフを提案した経緯、「私の方からやろうと申し上げた」",
     summary:
@@ -416,7 +419,7 @@ export const KURAUCHI_SECOND_EXCHANGES = buildExchanges(KURAUCHI_DEFAULTS, [
     id: "qa-1221-99",
     at: "07:33:05",
     ...IKI,
-    headline: "公明党の意見書が2年間通らず、「蔵内氏の一言で戻った」との指摘",
+    headline: "公明党の意見書が2年間通らず、蔵内氏の「一言」で戻ったとの指摘",
     summary:
       "壹岐委員は、2023年の選挙で蔵内氏に反対した公明党の意見書が2年間1本も通らず、蔵内氏が団長を呼んだ後に通るようになったと指摘した。蔵内氏は「公明党の努力だと思います」とし、関与があったと受け取られる環境を作ったことを反省していると述べた。",
     qa: [
@@ -517,7 +520,7 @@ export const KURAUCHI_SECOND_EXCHANGES = buildExchanges(KURAUCHI_DEFAULTS, [
     at: "07:48:40",
     topic: "海外視察・公文書改ざん",
     ...GOTO,
-    headline: "安武氏の参与任用と6月末の退職、「体調不良と後で聞いた」",
+    headline: "安武氏の参与任用と6月末の退職、理由は体調不良と後で聞いたと説明",
     summary:
       "安武氏の参与任用は公募でなく声かけだったとの指摘に、人事の最終決定者は議長だが、上がってきた案件に異を唱えたことはないと思うと答えた。6月末の退職は体調不良が理由だと後で聞いたとし、身分について言及したことはないと述べた。",
     qa: [
@@ -567,7 +570,7 @@ export const KURAUCHI_SECOND_EXCHANGES = buildExchanges(KURAUCHI_DEFAULTS, [
     topic: "海外視察・公文書改ざん",
     ...ARAI,
     headline:
-      "海外視察の基準見直しを議長就任後に始めた、「知らなかったは通用しない」",
+      "海外視察の基準見直しを議長就任後に始めた、知らなかったでは通用しないと反省",
     summary:
       "議長に就いて海外視察の目的や成果、費用などの基準見直しを始めたと説明。なぜもっと早く問題に気づかなかったのかと問われ、契約や事務処理は把握していなかったが、「知らなかったと言ってそれが通用する時代ではない」と反省を述べた。",
     qa: [
