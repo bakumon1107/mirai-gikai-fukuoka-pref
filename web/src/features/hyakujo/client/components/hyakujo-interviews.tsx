@@ -173,7 +173,7 @@ function InterviewItem({ interview }: { interview: HyakujoInterview }) {
           </p>
         )}
         <p className="mt-2 text-xs text-mirai-text-muted">
-          出典：{interview.videoSource}（自動の文字起こしをもとに要約）
+          出典：{interview.videoSource}（動画の内容を要約）
         </p>
       </CollapsibleContent>
     </Collapsible>
