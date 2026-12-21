@@ -82,7 +82,7 @@ describe("HYAKUJO_SESSIONS 整合性チェック", () => {
     expect(interviewIds.size).toBeGreaterThan(0);
   });
 
-  it("interviews の動画URLが安全で、要点の時刻が動画内に昇順で並んでいる", () => {
+  it("interviews の動画URLが安全で、要点の時刻が動画の長さに収まっている", () => {
     for (const session of HYAKUJO_SESSIONS) {
       for (const interview of session.interviews ?? []) {
         expect(isSafeHttpUrl(interview.videoUrl)).toBe(true);
@@ -97,13 +97,23 @@ describe("HYAKUJO_SESSIONS 整合性チェック", () => {
           Number(duration?.[2]) * 60 +
           Number(duration?.[3]);
 
-        let prevSeconds = -1;
         for (const point of interview.points) {
-          const seconds = parseTimestamp(point.at);
-          expect(seconds).toBeGreaterThan(prevSeconds);
-          expect(seconds).toBeLessThan(durationSeconds);
-          prevSeconds = seconds;
+          expect(parseTimestamp(point.at)).toBeLessThan(durationSeconds);
         }
+        // 表示の key に使うため、同じ取材の中で時刻が重複しないこと
+        expect(new Set(interview.points.map((p) => p.at)).size).toBe(
+          interview.points.length
+        );
+      }
+    }
+  });
+
+  it("interviews の要点は、尋問では出ていない話題が先に並んでいる", () => {
+    for (const session of HYAKUJO_SESSIONS) {
+      for (const interview of session.interviews ?? []) {
+        const isNew = interview.points.map((p) => p.tag === "new");
+        const newCount = isNew.filter(Boolean).length;
+        expect(isNew.slice(0, newCount).every(Boolean)).toBe(true);
       }
     }
   });

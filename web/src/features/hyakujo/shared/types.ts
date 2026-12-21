@@ -64,6 +64,7 @@ export interface HyakujoInterview {
   videoUrl: string;
   /** 動画全体の長さ */
   duration: string;
+  /** 重要な順。尋問では出ていない話題（tag: "new"）を先に並べる */
   points: readonly HyakujoInterviewPoint[];
   note?: string;
 }
