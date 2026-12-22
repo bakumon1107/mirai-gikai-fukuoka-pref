@@ -6,11 +6,16 @@ export const INTERVIEWS_06_1210: readonly HyakujoInterview[] = [
     id: "interview-1210-yoshimatsu",
     speaker: "吉松源昭 県議",
     headline:
-      "「間違いなく金銭は私は渡してます」と改めて主張、告発は「私の罪滅ぼし」",
+      "金銭の要求は「脅迫だったと思ってます」、弁護士に相談したが訴えは断念",
     videoSource: TVQ_INTERVIEW_SOURCE,
     videoUrl: "https://www.youtube.com/watch?v=kdWbdL93dks",
     duration: "17分16秒",
     points: [
+      {
+        at: "00:05:40",
+        tag: "new",
+        text: "金銭の要求は「脅迫だったと思ってます」と述べた。今年7月の告発時に脅迫罪で訴えられないか弁護士に相談したが、この証拠では難しいと言われ断念したと説明した。",
+      },
       {
         at: "00:00:20",
         tag: "conflict",
@@ -24,11 +29,6 @@ export const INTERVIEWS_06_1210: readonly HyakujoInterview[] = [
       {
         at: "00:04:00",
         text: "県議に復帰した後、自民党の会派に戻れなかった時のことを説明。お金を持っていかないと戻してくれないのだと自分は受け取ったが、「お金を持ってこいとは言われていません」とも述べ、あくまで自分の受け止めだとした。",
-      },
-      {
-        at: "00:05:40",
-        tag: "new",
-        text: "金銭の要求は「脅迫だったと思ってます」と述べた。今年7月の告発時に脅迫罪で訴えられないか弁護士に相談したが、この証拠では難しいと言われ断念したと説明した。",
       },
       {
         at: "00:06:40",
