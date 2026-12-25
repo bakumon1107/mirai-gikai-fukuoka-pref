@@ -37,7 +37,6 @@ export const SESSION_09_1221: HyakujoSession = {
   label: "第9回（12/21）",
   shortTitle: "蔵内前議長ら5名の証人尋問（金銭授受）",
   date: "2026年12月21日（月）",
-  isLatest: true,
   title:
     "第9回百条委員会・金銭授受の証人尋問（井上順吾 県議、畑中茂広・川崎俊丸・新村雅彦 各元県議、蔵内勇夫 前議長）",
   summary:
