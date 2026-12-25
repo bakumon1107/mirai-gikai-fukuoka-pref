@@ -248,13 +248,17 @@ export function parseListPage(html: string): {
 /** 発言者ラベルから種別を判定する */
 export function classifySpeaker(label: string): SpeakerType {
   if (label.endsWith("委員長")) return "chairperson";
+  // 代表監査委員・監査委員は説明する側（執行部扱い）
+  if (label.endsWith("監査委員")) return "executive";
   if (label.endsWith("委員")) return "member";
+  // 議会運営委員会などで提案理由を説明・答弁する委員外の議員
+  if (label.endsWith("議員")) return "member";
   return "executive";
 }
 
 // 発言者ラベルの末尾に来る役職語尾。ラベルの区切り判定に使う
 const ROLE_SUFFIX_RE =
-  /(委員長|副委員長|委員|知事|副知事|教育長|本部長|書記|課長|部長|局長|次長|室長|所長|理事|参事|監|議長|副議長)$/;
+  /(委員長|副委員長|委員|議員|知事|副知事|教育長|本部長|書記|課長|部長|局長|次長|室長|所長|理事|参事|監|議長|副議長)$/;
 
 /**
  * 発言本文の冒頭から発言者ラベルを取り出す。

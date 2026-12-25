@@ -170,6 +170,15 @@ describe("splitSpeakerLabel", () => {
     });
   });
 
+  it("姓と名の間に空白がある「議員」ラベルを1つにまとめる", () => {
+    expect(
+      splitSpeakerLabel("◯神崎　聡議員　提案理由を説明いたします。")
+    ).toEqual({
+      speakerLabel: "神崎聡議員",
+      body: "提案理由を説明いたします。",
+    });
+  });
+
   it("◯で始まらないテキストはラベルなしとして返す", () => {
     const text = "　　　午後四時一分　開会";
     expect(splitSpeakerLabel(text)).toEqual({
@@ -196,6 +205,15 @@ describe("classifySpeaker", () => {
 
   it("委員をmemberと判定する", () => {
     expect(classifySpeaker("堀大助委員")).toBe("member");
+  });
+
+  it("委員外の議員をmemberと判定する", () => {
+    expect(classifySpeaker("神崎聡議員")).toBe("member");
+  });
+
+  it("代表監査委員・監査委員はexecutiveと判定する", () => {
+    expect(classifySpeaker("木本代表監査委員")).toBe("executive");
+    expect(classifySpeaker("山田監査委員")).toBe("executive");
   });
 
   it("執行部（課長・部長・知事等）をexecutiveと判定する", () => {

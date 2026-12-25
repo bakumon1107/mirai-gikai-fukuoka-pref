@@ -7,15 +7,19 @@ const RECORD_LINE_RE =
 
 // 「山田空港事業課長。」のような、次の発言者を指名しただけの発言
 const NAME_CALL_RE =
-  /^[^\n]{1,30}(課長|部長|局長|次長|室長|理事|監|所長|委員|知事|副知事|教育長|本部長|書記)。$/;
+  /^[^\n]{1,30}(課長|部長|局長|次長|室長|理事|監|所長|委員|議員|知事|副知事|教育長|本部長|書記)。$/;
 
 // 発言者ラベルの末尾に来る役職語尾
 const ROLE_SUFFIX_RE =
-  /(委員長|副委員長|委員|知事|副知事|教育長|本部長|書記|課長|部長|局長|次長|室長|所長|理事|参事|監|議長|副議長)$/;
+  /(委員長|副委員長|委員|議員|知事|副知事|教育長|本部長|書記|課長|部長|局長|次長|室長|所長|理事|参事|監|議長|副議長)$/;
 
 function classifySpeaker(label: string): SpeakerType {
   if (label.endsWith("委員長")) return "chairperson";
+  // 代表監査委員・監査委員は説明する側（執行部扱い）
+  if (label.endsWith("監査委員")) return "executive";
   if (label.endsWith("委員")) return "member";
+  // 議会運営委員会などで提案理由を説明・答弁する委員外の議員
+  if (label.endsWith("議員")) return "member";
   return "executive";
 }
 
@@ -75,13 +79,16 @@ export function normalizeSpeeches(
     for (const chunk of chunks) {
       const text = chunk.lines.join("\n").trim();
       if (text.length === 0) continue;
-      result.push({
-        voiceNo: speech.voiceNo,
-        speakerLabel: chunk.label,
-        speakerType: chunk.label ? classifySpeaker(chunk.label) : "unknown",
-        text,
-        simpleText: speech.simpleText,
-      });
+      // 先頭ブロック内の「◯中牟田　伸二委員長」のような分断ラベルも修復する
+      result.push(
+        repairSplitLabel({
+          voiceNo: speech.voiceNo,
+          speakerLabel: chunk.label,
+          speakerType: chunk.label ? classifySpeaker(chunk.label) : "unknown",
+          text,
+          simpleText: speech.simpleText,
+        })
+      );
     }
   }
 
