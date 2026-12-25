@@ -31,8 +31,11 @@ description: 福岡県議会 会議録検索システム（dbsr.jp）から委�
 4. `GET /<session>?Template=document&Id=<Id>` … 本文HTML。発言は `<p class="voice__text">◯話者　本文<br/>…</p>`、発言番号は `data-voice_code` 属性、会議名は `command__docname`、開催日は一覧の `開催日:YYYY-MM-DD`。
 
 ### 委員会コード（CabinetName[]）→ slug（`NEW_SITE_COMMITTEES`）
-`sc`=総務企画地域振興 / `ko_2`=厚生環境 / `cl`=商工労働 / `nr`=農林水産 / `ke`=県土整備 / `kt`=建築都市 / `bu`=文教 / `pl`=警察。
-特別委員会のコードはこの一覧に未収録。新規に扱うときは `?Template=search-top` の `CabinetName` セレクトを確認して追加する。
+- 常任委員会: `sc`=総務企画地域振興 / `ko_2`=厚生環境 / `cl`=商工労働 / `nr`=農林水産 / `ke`=県土整備 / `kt`=建築都市 / `bu`=文教 / `pl`=警察
+- 調査特別委員会: `ai`=空港・交通インフラ / `kz`=子育て支援・人財育成 / `se`=再生可能エネルギー等 / `im`=国際化・多文化共生社会 / `wh`=ワンヘルス・地方分権等 / `si`=スポーツ立県
+- その他: `gu`=議会運営（議案審査のある会議のみ収録） / `y`=予算特別 / `k`=決算特別
+
+改選・改組で委員会が増減したら `?Template=search-top` の `CabinetName` セレクト（`＊` 付きは廃止済み）と突き合わせ、`NEW_SITE_COMMITTEES` と web の `committee-type.ts`（slug→種別）を両方更新する。**一覧に無い委員会は cron の自動検知でも拾われない**ので、漏れが疑われたらまずサイトの年別件数と `docs/data/committee-minutes/<年>/` を照合する。
 
 ### 🔑 DocumentId再採番とオフセット採番（重要な落とし穴）
 リニューアルで**実Idが再採番**され、旧サイト由来の既存 `source_document_id` と**衝突する**（例: 新サイトの総務企画地域振興 Id=4580 ＝ 旧サイトの厚生環境委員会 4580）。`source_document_id` は `integer not null unique` で、ページURL `/committees/<slug>/<id>` のキーも兼ねるため衝突は致命的。

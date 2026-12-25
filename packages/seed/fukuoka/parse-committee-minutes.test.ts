@@ -514,6 +514,20 @@ describe("NEW_SITE_COMMITTEES / NEW_SITE_ID_OFFSET", () => {
       expect(meta?.currentName).toBe(c.currentName);
     }
   });
+  it("議会運営・予算特別・決算特別委員会のコードを含む", () => {
+    const pick = (code: string) =>
+      NEW_SITE_COMMITTEES.find((c) => c.code === code);
+    expect(pick("gu")).toMatchObject({
+      slug: "gikai-unei",
+      type: "management",
+    });
+    expect(pick("y")).toMatchObject({ slug: "yosan", type: "budget" });
+    expect(pick("k")).toMatchObject({ slug: "kessan", type: "audit" });
+  });
+  it("委員会コードに重複がない", () => {
+    const codes = NEW_SITE_COMMITTEES.map((c) => c.code);
+    expect(new Set(codes).size).toBe(codes.length);
+  });
   it("オフセットで実Idとsource_document_idが分離される", () => {
     expect(4580 + NEW_SITE_ID_OFFSET).toBe(1004580);
     expect(NEW_SITE_ID_OFFSET).toBeGreaterThanOrEqual(1_000_000);

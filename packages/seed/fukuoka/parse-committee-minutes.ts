@@ -566,6 +566,29 @@ export const NEW_SITE_COMMITTEES: {
     slug: "sports-rikken",
     type: "special",
   },
+  // 議会運営委員会（議案審査のある会議のみ収録されている）
+  {
+    code: "gu",
+    dbsrName: "議会運営委員会",
+    currentName: "議会運営委員会",
+    slug: "gikai-unei",
+    type: "management",
+  },
+  // 予算・決算特別委員会
+  {
+    code: "y",
+    dbsrName: "予算特別委員会",
+    currentName: "予算特別委員会",
+    slug: "yosan",
+    type: "budget",
+  },
+  {
+    code: "k",
+    dbsrName: "決算特別委員会",
+    currentName: "決算特別委員会",
+    slug: "kessan",
+    type: "audit",
+  },
 ];
 
 /** 検索フォーム(search-top)からCSRFトークン(_token)を取り出す */
