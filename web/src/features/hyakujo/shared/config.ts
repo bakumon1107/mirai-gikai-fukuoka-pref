@@ -18,15 +18,15 @@ export const HYAKUJO_TOPICS: readonly HyakujoTopic[] = [
 ] as const;
 
 export const HYAKUJO_OVERVIEW: HyakujoOverviewConfig = {
-  lastUpdated: "2026年12月22日 00:15",
+  lastUpdated: "2026年12月25日 23:30",
   latestBadgeNote:
-    "12/21 第9回・蔵内勇夫前議長ら5名の証人尋問（金銭授受）と、尋問後の取材・会見を反映",
+    "12/25 第10回・栗原渉衆院議員ら元議長4名の証人尋問（金銭授受・海外活動）と、尋問後の取材を反映",
   theme1Description:
     "福岡県議会の正副議長など役職選任をめぐり、高額な金銭授受やゴルフ会・料亭会食の費用負担が「慣例」として求められていたのではないかという疑惑を調査しています。",
   theme2Description:
     "県議の海外活動に係る視察の目的・費用や、関連する公文書の偽造・改ざん問題の経緯と責任の所在を調査しています。",
   currentProgress:
-    "第6回（12/10）と第9回（12/21）で金銭授受疑惑の証人尋問（4名・5名）、第8回（12/18）で海外活動に関する証人尋問（6名）を実施しました。第9回では、蔵内勇夫前議長が500万円の受け取りを否定し、新村雅彦元副議長の証言と対立しました。次回第10回は12月25日に栗原渉・原口剣生・松本國寛・桐明和久の4氏の証人尋問が予定されています。年明けは1月8日・15日の証人尋問と、1月29日の服部誠太郎知事の出頭が予定されています。",
+    "第6回（12/10）と第9回（12/21）で金銭授受疑惑の証人尋問（4名・5名）、第8回（12/18）で海外活動に関する証人尋問（6名）、第10回（12/25）で元議長4名への金銭授受と海外活動の証人尋問を実施しました。第10回では、松本國寛県議が吉松県議の証言する1000万円の受け取りを否定し、桐明和久県議は議長内定後の幹部との宴席で20万〜30万円を負担したと証言しました。次回第11回は1月8日（金）10時からで、年明けは1月15日の証人尋問と、1月29日の服部誠太郎知事の出頭も予定されています。",
 };
 
 export const HYAKUJO_RSS_FEEDS: readonly HyakujoRssFeedConfig[] = [
@@ -65,8 +65,8 @@ export const HYAKUJO_SOURCE_LINKS: readonly HyakujoSourceLink[] = [
   {
     label: "FBS福岡放送ニュース（YouTube）",
     description:
-      "第9回百条委員会（12/21）・証人尋問 LIVEアーカイブ（基準ソース）",
-    url: "https://www.youtube.com/watch?v=dPks0aol-wQ",
+      "第10回百条委員会（12/25）・証人尋問 LIVEアーカイブ（基準ソース）",
+    url: "https://www.youtube.com/watch?v=_IVeOr0RVhI",
   },
   {
     label: "RKB毎日放送NEWS（YouTube）",
@@ -81,13 +81,13 @@ export const HYAKUJO_SOURCE_LINKS: readonly HyakujoSourceLink[] = [
   {
     label: "福岡テレQニュース（YouTube）",
     description:
-      "第1回〜第4回・12/7緊急調査会・第7回（12/16）・第8回（12/18）ノーカット配信アーカイブ、第9回（12/21）の証人別動画および関連ニュース",
+      "第1回〜第4回・12/7緊急調査会・第7回（12/16）・第8回（12/18）ノーカット配信アーカイブ、第9回（12/21）・第10回（12/25）の証人別動画・尋問後の取材動画および関連ニュース",
     url: "https://www.youtube.com/@tvqnews_fukuoka",
   },
   {
     label: "福岡・佐賀 KBC NEWS（YouTube）",
     description:
-      "第5回（12/9）報道・解説動画、第6回・第8回・第9回の証人尋問アーカイブおよび関連ニュース",
+      "第5回（12/9）報道・解説動画、第6回・第8回・第9回・第10回の証人尋問アーカイブおよび関連ニュース",
     url: "https://www.youtube.com/@KBCnewsCH",
   },
   {

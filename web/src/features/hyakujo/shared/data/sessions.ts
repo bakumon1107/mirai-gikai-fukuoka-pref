@@ -9,6 +9,7 @@ import { SESSION_06_1210 } from "./session-06-1210";
 import { SESSION_07_1216 } from "./session-07-1216";
 import { SESSION_08_1218 } from "./session-08-1218";
 import { SESSION_09_1221 } from "./session-09-1221";
+import { SESSION_10_1225 } from "./session-10-1225";
 
 /**
  * 百条委員会の全開催回データ（開催回番号の昇順）。
@@ -25,6 +26,7 @@ export const HYAKUJO_SESSIONS: readonly HyakujoSession[] = [
   SESSION_07_1216,
   SESSION_08_1218,
   SESSION_09_1221,
+  SESSION_10_1225,
 ].sort((a, b) => a.sessionNumber - b.sessionNumber);
 
 /**
