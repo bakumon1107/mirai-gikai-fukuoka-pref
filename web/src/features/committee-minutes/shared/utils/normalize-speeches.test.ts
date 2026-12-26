@@ -64,6 +64,48 @@ describe("normalizeSpeeches", () => {
     });
   });
 
+  it("先頭ブロック内で姓名が空白で分断されたラベルも修復する", () => {
+    const speeches: CommitteeSpeech[] = [
+      {
+        voiceNo: 1,
+        speakerLabel: null,
+        speakerType: "unknown",
+        text: "令和八年十月十六日（金曜日）\n◯中牟田　伸二委員長　ただいまから開会いたします。",
+      },
+    ];
+    expect(normalizeSpeeches(speeches)[0]).toMatchObject({
+      speakerLabel: "中牟田伸二委員長",
+      speakerType: "chairperson",
+      text: "ただいまから開会いたします。",
+    });
+  });
+
+  it("委員外の議員は委員側、代表監査委員は説明する側として修復する", () => {
+    const speeches: CommitteeSpeech[] = [
+      {
+        voiceNo: 3,
+        speakerLabel: "神崎",
+        speakerType: "executive",
+        text: "聡議員　提案理由を説明いたします。",
+      },
+      {
+        voiceNo: 9,
+        speakerLabel: "木本",
+        speakerType: "executive",
+        text: "代表監査委員　審査の概要を説明いたします。",
+      },
+    ];
+    const result = normalizeSpeeches(speeches);
+    expect(result[0]).toMatchObject({
+      speakerLabel: "神崎聡議員",
+      speakerType: "member",
+    });
+    expect(result[1]).toMatchObject({
+      speakerLabel: "木本代表監査委員",
+      speakerType: "executive",
+    });
+  });
+
   it("ラベル付きの発言はそのまま保持する", () => {
     const speeches: CommitteeSpeech[] = [
       {
@@ -92,6 +134,7 @@ describe("isNameCallSpeech", () => {
   it("指名だけの発言を判定する", () => {
     expect(isNameCallSpeech(speech("山田空港事業課長。"))).toBe(true);
     expect(isNameCallSpeech(speech("秋田交通政策課長。"))).toBe(true);
+    expect(isNameCallSpeech(speech("吉松議員。"))).toBe(true);
   });
 
   it("指名以外の発言は判定しない", () => {
