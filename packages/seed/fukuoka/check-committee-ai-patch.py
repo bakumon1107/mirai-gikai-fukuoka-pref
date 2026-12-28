@@ -32,8 +32,9 @@ import os
 import re
 import sys
 
-# 主な質疑の上限。1議題3〜5組・1文ずつを目安に、はみ出したものを止める
-MAX_EXCHANGES = 5
+# 主な質疑の上限。話題が多い会議は組数が増えてよいが、1組ずつは短い要約にする。
+# 組数の上限は、発言をそのまま並べたようなパッチを止めるための歯止め
+MAX_EXCHANGES = 20
 MAX_QUESTION_LENGTH = 80
 MAX_ANSWER_LENGTH = 120
 
@@ -381,7 +382,7 @@ def main(argv):
             m = re.search(r"_(\d+)\.json$", p)
             if m:
                 raws[int(m.group(1))] = p
-        failed = 0
+        failed = skipped = 0
         patches = sorted(glob.glob(os.path.join(year_dir, "ai", "*.json")))
         if not patches:
             print(f"AIパッチが1件もない: {year_dir}/ai/")
@@ -389,13 +390,14 @@ def main(argv):
         for p in patches:
             doc_id = int(os.path.basename(p)[:-5])
             if doc_id not in raws:
-                print(f"{doc_id}: 原文ファイルが見つからない")
-                failed += 1
+                # 原文はコミットしないので、手元にない会議は検査できない（失敗にはしない）
+                print(f"{doc_id}: 原文が手元にないため検査を飛ばした")
+                skipped += 1
                 continue
             errors, warnings = check(load(raws[doc_id]), load(p), None)
             report(doc_id, errors, warnings)
             failed += bool(errors)
-        print(f"検査 {len(patches)} 件 / エラーあり {failed} 件")
+        print(f"検査 {len(patches) - skipped} 件 / エラーあり {failed} 件 / 原文なしで未検査 {skipped} 件")
         return 1 if failed else 0
 
     report_path = None

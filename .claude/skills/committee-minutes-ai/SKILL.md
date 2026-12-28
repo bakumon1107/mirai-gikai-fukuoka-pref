@@ -1,21 +1,21 @@
 ---
 name: committee-minutes-ai
-description: 委員会議事録の「わかりやすい表現」「会議・議題の要約」をAI生成してDBに反映する。委員会アーカイブ（/committees）のコンテンツ作成を依頼されたら使用。
+description: 委員会議事録の「主な質疑」「会議・議題の要約」をAI生成してDBに反映する。委員会アーカイブ（/committees）のコンテンツ作成を依頼されたら使用。
 ---
 
-# 委員会議事録のわかりやすい表現・要約生成スキル
+# 委員会議事録の主な質疑・要約生成スキル
 
 委員会議事録アーカイブ（`/committees` ページ群）の市民向けコンテンツを生成し、DBに反映する手順。設計の背景は `docs/20260718_1330_委員会議事録アーカイブ設計.md` を参照。
 
 ## 全体像
 
 ```
-docs/data/committee-minutes/<年>/<開催日>_<スラッグ>_<DocumentID>.json  ← スクレイパー出力（原文）
+docs/data/committee-minutes/<年>/<開催日>_<スラッグ>_<DocumentID>.json  ← スクレイパー出力（原文。.gitignore 対象でコミットしない）
         ↓ ①このスキルでAI生成
-docs/data/committee-minutes/<年>/ai/<DocumentID>.json                 ← パッチファイル
+docs/data/committee-minutes/<年>/ai/<DocumentID>.json                 ← パッチファイル（コミットするのはこれだけ）
         ↓ ②ユーザー確認（必須！）
         ↓ ③適用スクリプト
-committee_meetings.summary / committee_meeting_topics.summary / speeches[].simpleText
+committee_meetings.summary / committee_meeting_topics.summary・exchanges
 ```
 
 - 生成済み・未生成の確認: `ls docs/data/committee-minutes/2026/ai/` と元データの差分を見る
@@ -29,7 +29,7 @@ committee_meetings.summary / committee_meeting_topics.summary / speeches[].simpl
 {
   "documentId": 6618,
   "meetingSummary": "会議全体の要約（2〜3文）",
-  "topicSummaries": [{ "topicOrder": 1, "summary": "議題の要約（2〜4文）" }],
+  "topicSummaries": [{ "topicOrder": 1, "summary": "何が報告され、どう決まったか（1〜2文）" }],
   "topicExchanges": [
     {
       "topicOrder": 1,
@@ -50,7 +50,7 @@ committee_meetings.summary / committee_meeting_topics.summary / speeches[].simpl
 
 ### 主な質疑（topicExchanges）の書き方
 
-- **1議題3〜5組**（検査の上限は5組）。質疑が少なければ1〜2組でよく、質疑のない議題は `exchanges: []` にする。全議題ぶん書く
+- **1つの話題につき1組**。話題が多ければ組数は増えてよい（大事なのは1組ずつが短い要約であること。検査の上限は20組）。質疑のない議題は `exchanges: []` にする。全議題ぶん書く
 - 県民の生活や県の方針に関わる問答を優先し、開会・採決・指名・資料の確認などの進行は省く。同じ話題の再質問は1組にまとめる
 - `question` は80字以内、`answer` は120字以内。常体（「〜か。」「〜している。」）で書く。議題の要約（です・ます調）とは文体を分ける
 - 答弁を伴わない意見・要望は `answer: null`（画面では「意見」と表示）。同じ発言の中に質問と要望があれば分ける
@@ -63,7 +63,7 @@ committee_meetings.summary / committee_meeting_topics.summary / speeches[].simpl
 2. 会議・議題の要約はです・ます調、主な質疑は常体で統一する
 3. **数値は必ず原文と照合**する。漢数字は算用数字に直す（二千六百十八万人→約2,618万人）。「2万6,000円とか2万7,000円」のように原文が省略した単位は補い、**期間・時点・比較対象・範囲**（「11月末時点の暫定値」「前年同期比」「この1週間で」「県内の被害の約8割」等）は落とさない。**国の目標と県の目標**、全体と内訳を取り違えない
 4. 中国語簡体字・繁体字（议・务・该 等）を混入させない
-5. 要約は「何が報告され、何が決まり、どんな質問が出たか」を優先。結論を先に。会議全体の要約は2〜3文
+5. 会議全体の要約は2〜3文で「何が報告され、何が決まり、どんな質問が出たか」を結論から。**議題の要約は1〜2文で「何が報告され、どう決まったか」だけ**にし、質疑の中身は主な質疑に任せる
 6. 発言者の言い切りの強さを変えない。「たぶん…と思います」「〜と考えている」などのぼかしは残し、断定に書き換えない。原文にない因果関係・包含関係（「AはBの一部」等）を作らない
 
 ### 機械検査（必須）
@@ -115,5 +115,5 @@ cd /path/to/worktree && npx dotenv -e .env -- pnpm --filter web dev  # port 3002
 ## 既知の注意点
 
 - 発言者名が「◯堀\n大助委員」のように改行で分断された過去データがある。パッチ生成時は文脈から正しい発言者（この例では堀大助委員＝委員）として扱うこと
-- 予算特別委員会の部局別審査日は議題が「◯款…の審査」1件のみ。質疑が多く5組に収まらないので、話題ごとの `manualTopics` に分けてから主な質疑を書く
+- 予算特別委員会の部局別審査日は議題が「◯款…の審査」1件のみ。質疑が多く1議題では読みづらいので、話題ごとの `manualTopics` に分けてから主な質疑を書く
 - 議題ゼロの会議（正副委員長互選など）は `topicSummaries: []` とし、`meetingSummary` に手続き内容を1文で書く
