@@ -4,10 +4,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
-import { RawTranscriptView } from "@/features/general-questions/server/components/raw-transcript-view";
+import { GroupedQuestionTopics } from "@/features/general-questions/client/components/grouped-question-topics";
 import { QuestionChatView } from "@/features/general-questions/client/components/question-chat-view";
-import { QuestionViewToggle } from "@/features/general-questions/client/components/question-view-toggle";
 import { getGeneralQuestionById } from "@/features/general-questions/server/loaders/get-general-question-by-id";
+import {
+  groupQuestionTopics,
+  shouldGroupTopics,
+} from "@/features/general-questions/shared/utils/group-question-topics";
 import { questionTypeLabel } from "@/features/general-questions/shared/utils/question-type-label";
 import { getCouncilSessionById } from "@/features/council-sessions/server/loaders/get-council-session-by-id";
 
@@ -78,16 +81,8 @@ export default async function GeneralQuestionDetailPage({ params }: Props) {
         </p>
       )}
 
-      {question.raw_text && question.topics.length > 0 ? (
-        <QuestionViewToggle
-          topics={question.topics}
-          rawText={question.raw_text}
-          answerRawText={question.answer_raw_text}
-          questionerName={question.questioner_name}
-          questionerNumber={question.questioner_number}
-        />
-      ) : question.raw_text ? (
-        <RawTranscriptView rawText={question.raw_text} />
+      {shouldGroupTopics(question.topics) ? (
+        <GroupedQuestionTopics groups={groupQuestionTopics(question.topics)} />
       ) : (
         <QuestionChatView topics={question.topics} />
       )}
@@ -101,8 +96,11 @@ export default async function GeneralQuestionDetailPage({ params }: Props) {
             className="inline-flex items-center gap-2 text-sm text-primary hover:underline"
           >
             <ExternalLink className="w-4 h-4" />
-            公式会議録を見る
+            公式の議事録を見る
           </Link>
+          <p className="mt-2 text-xs text-mirai-text-muted">
+            このページは議事録をもとにした要約です。発言の全文は、福岡県議会の会議録検索システムで確認できます。
+          </p>
         </div>
       )}
     </Container>

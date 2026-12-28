@@ -15,10 +15,14 @@ Usage:
           topicSummaries の番号が自動抽出の議題と一致しない
   - 中国語の簡体字の混入
   - 原文の〔…〕行（場内の様子）が simpleText に残っていない
+  - 主な質疑（topicExchanges）: 議題との不一致・6組以上・長すぎる文・根拠の発言番号がない/議題の範囲外
+  simpleText の検査は speechSimpleTexts がある旧形式のパッチだけに行う。
+  topicExchanges か speechSimpleTexts のどちらかは必須。
 警告（終了コードには影響しない。原文を見直し、正しければ理由を申し送る）:
   - simpleText の末尾が次の発言者への指名（「〇〇委員、どうぞ。」）なのに、原文の発言にはその指名がない
     （次の発言の中身が混ざっているサイン）
   - simpleText・要約の数値（10以上）が原文の数値に見当たらない
+  - 主な質疑の数値（10以上）が、根拠の発言に見当たらない
   - 会議全体の要約が4文以上
 """
 
@@ -28,8 +32,12 @@ import os
 import re
 import sys
 
-# web/src/features/committee-minutes/shared/utils/normalize-speeches.ts の NAME_CALL_RE と同じ。
-# UIはこれに当たる委員長の発言を「▷ 〇〇課長。」と小さく表示し、simpleText を使わない。
+# 主な質疑の上限。1議題3〜5組・1文ずつを目安に、はみ出したものを止める
+MAX_EXCHANGES = 5
+MAX_QUESTION_LENGTH = 80
+MAX_ANSWER_LENGTH = 120
+
+# 次の発言者を指名しただけの委員長の発言。simpleText は不要
 NAME_CALL_RE = re.compile(
     r"^[^\n]{1,30}(課長|部長|局長|次長|室長|理事|監|所長|委員|知事|副知事|教育長|本部長|書記)。$"
 )
@@ -41,8 +49,7 @@ TRAILING_CALL_RE = re.compile(
 )
 
 
-# normalize-speeches.ts の CUT_OFF_FRAGMENT_RE と同じ。「令和……」のような言いかけだけの発言は、
-# わかりやすい表現モードでは表示しないので simpleText は不要
+# 「令和……」のような言いかけだけの発言。simpleText は不要
 CUT_OFF_FRAGMENT_RE = re.compile(r"^[^。？！\n…‥]+[…‥]+$")
 CUT_OFF_FRAGMENT_MAX_LENGTH = 15  # 省略記号も含めた全体の文字数
 
@@ -122,6 +129,61 @@ def simple_numbers(text):
     return nums
 
 
+def check_exchanges(patch, speeches, ranges):
+    """主な質疑を検査する。ranges は {topicOrder: (開始, 終了)}（範囲が分からない議題は None）"""
+    errors, warnings = [], []
+    seen = set()
+    for t in patch["topicExchanges"]:
+        order = t.get("topicOrder") if isinstance(t, dict) else None
+        if order not in ranges or not isinstance(t.get("exchanges"), list):
+            errors.append(f"topicExchanges の議題番号か形が正しくない: {order}")
+            continue
+        if order in seen:
+            errors.append(f"議題{order}: topicExchanges が重複している")
+        seen.add(order)
+        if len(t["exchanges"]) > MAX_EXCHANGES:
+            errors.append(f"議題{order}: 主な質疑が{len(t['exchanges'])}組ある（{MAX_EXCHANGES}組まで）")
+        questions = set()
+        for i, x in enumerate(t["exchanges"], 1):
+            where = f"議題{order}の質疑{i}"
+            if not isinstance(x, dict):
+                errors.append(f"{where}: オブジェクトでない")
+                continue
+            q, a, src = x.get("question"), x.get("answer"), x.get("sourceVoiceNos")
+            if not isinstance(q, str) or not q.strip():
+                errors.append(f"{where}: question がない")
+                continue
+            if q in questions:
+                errors.append(f"{where}: 同じ question が議題の中にある")
+            questions.add(q)
+            # 意見・要望は answer を null と明示する（書き忘れと区別する）
+            if "answer" not in x or not (a is None or (isinstance(a, str) and a.strip())):
+                errors.append(f"{where}: answer がない（意見・要望なら null を書く）")
+                continue
+            if len(q) > MAX_QUESTION_LENGTH:
+                errors.append(f"{where}: question が{len(q)}字（{MAX_QUESTION_LENGTH}字まで）")
+            if a and len(a) > MAX_ANSWER_LENGTH:
+                errors.append(f"{where}: answer が{len(a)}字（{MAX_ANSWER_LENGTH}字まで）")
+            if not isinstance(src, list) or not src or any(v not in speeches for v in src):
+                errors.append(f"{where}: sourceVoiceNos がない・存在しない発言番号がある: {src}")
+                continue
+            if ranges[order]:
+                start, end = ranges[order]
+                outside = [v for v in src if not start <= v <= end]
+                if outside:
+                    errors.append(f"{where}: 根拠の発言 {outside} が議題の範囲 {start}-{end} の外")
+            src_nums = set()
+            for v in src:
+                src_nums |= source_numbers(speeches[v]["text"])
+            for n in sorted(simple_numbers(q + "\n" + (a or ""))):
+                if float(n) >= 10 and n not in src_nums:
+                    warnings.append(f"{where}: 数値 {n} が根拠の発言 {src} に見当たらない")
+    missing = sorted(set(ranges) - seen)
+    if missing:
+        errors.append(f"topicExchanges がない議題: {missing}（質疑がなければ exchanges を [] にする）")
+    return errors, warnings
+
+
 def check(raw, patch, auto):
     speeches = {s["voiceNo"]: s for s in raw["speeches"]}
     errors, warnings = [], []
@@ -130,9 +192,13 @@ def check(raw, patch, auto):
     shape = []
     if not isinstance(patch, dict):
         return ["パッチが JSON オブジェクトでない"], []
-    for key in ("topicSummaries", "speechSimpleTexts"):
-        if not isinstance(patch.get(key), list):
-            shape.append(f"{key} が配列でない（なければ [] を書く）")
+    if not isinstance(patch.get("topicSummaries"), list):
+        shape.append("topicSummaries が配列でない（なければ [] を書く）")
+    for key in ("speechSimpleTexts", "topicExchanges"):
+        if key in patch and not isinstance(patch[key], list):
+            shape.append(f"{key} が配列でない")
+    if "speechSimpleTexts" not in patch and "topicExchanges" not in patch:
+        shape.append("topicExchanges がない")
     if "manualTopics" in patch and not isinstance(patch["manualTopics"], list):
         shape.append("manualTopics が配列でない")
     for key, fields in (
@@ -170,7 +236,7 @@ def check(raw, patch, auto):
 
     # --- 指名だけの発言（「○○課長。」）以外は simpleText 必須。指名だけには付けない ---
     missing = [v for v, s in speeches.items() if v not in texts and needs_simple_text(s)]
-    if missing:
+    if "speechSimpleTexts" in patch and missing:
         errors.append(f"simpleText がない発言（指名だけではない）: {missing}")
     # 指名だけの発言は UI が原文を「▷」で出すので simpleText は使われない。付けても害はないが、
     # 原文より大幅に長い simpleText は次の発言の中身がずれて入っている
@@ -222,6 +288,19 @@ def check(raw, patch, auto):
             want = [t["topicOrder"] for t in auto]
             if got != want:
                 errors.append(f"topicSummaries の番号 {got} が自動抽出の議題 {want} と一致しない")
+
+    # --- 主な質疑 ---
+    if "topicExchanges" in patch:
+        if patch.get("manualTopics"):
+            ranges = {t["topicOrder"]: (t["startVoiceNo"], t["endVoiceNo"]) for t in patch["manualTopics"]}
+        else:
+            ranges = {t["topicOrder"]: None for t in patch["topicSummaries"]}
+            for t in auto or []:
+                if t["topicOrder"] in ranges and "startVoiceNo" in t:
+                    ranges[t["topicOrder"]] = (t["startVoiceNo"], t["endVoiceNo"])
+        ex_errors, ex_warnings = check_exchanges(patch, speeches, ranges)
+        errors += ex_errors
+        warnings += ex_warnings
 
     # --- 簡体字 ---
     bad = sorted(set(SIMPLIFIED_RE.findall(json.dumps(patch, ensure_ascii=False))))
