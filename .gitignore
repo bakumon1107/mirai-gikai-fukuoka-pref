@@ -7,6 +7,13 @@ node_modules
 # sample files
 docs/fukuoka/sample/
 
+# 本会議の会議録原文（手元の作業用。公式の議事録を参照する方針のためコミットしない）
+docs/data/*定例会*.txt
+docs/data/*臨時会*.txt
+# 委員会の会議録原文も同じ（既に追跡中のファイルには影響しない。ai/ の要約は対象外）
+docs/data/committee-minutes/*/*.json
+*:Zone.Identifier
+
 # env files
 .env
 .env.*

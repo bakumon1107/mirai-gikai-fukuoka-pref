@@ -1,6 +1,6 @@
 ---
 name: committee-minutes-scrape
-description: 福岡県議会 会議録検索システム（dbsr.jp）から委員会議事録の原文を取得してJSON化・DB投入する。新しい委員会の議事が追加されたときの掲載作業に使用。取得後のわかりやすい表現・要約生成は committee-minutes-ai スキルへ続く。
+description: 福岡県議会 会議録検索システム（dbsr.jp）から委員会議事録の原文を取得してJSON化・DB投入する。新しい委員会の議事が追加されたときの掲載作業に使用。取得後の主な質疑・要約生成は committee-minutes-ai スキルへ続く。
 ---
 
 # 委員会議事録スクレイピング・掲載スキル（新dbsr.jp対応）
@@ -12,12 +12,15 @@ description: 福岡県議会 会議録検索システム（dbsr.jp）から委�
 ```text
 ① スクレイプ   scrape-committee-minutes.ts   → docs/data/committee-minutes/<年>/<開催日>_<slug>_<source_document_id>.json（原文）
 ② seed        seed-committee-meetings.ts    → committee_meetings / committee_meeting_topics（原文＋機械抽出議題）
-③ AI生成      committee-minutes-ai スキル    → docs/data/committee-minutes/<年>/ai/<source_document_id>.json（要約・議題要約・simpleText）
+③ AI生成      committee-minutes-ai スキル    → docs/data/committee-minutes/<年>/ai/<source_document_id>.json（要約・議題要約・主な質疑）
 ④ ユーザー確認（必須）→ ⑤ apply-committee-ai-content.ts でDB反映
 ⑥ 公開        publish_status を published に更新（本番＋ローカル）
 ```
 
 - 実行ディレクトリはすべて `packages/seed`。
+- **原文（①の JSON）はコミットしない**（`.gitignore` 対象）。リポジトリに入れるのは `ai/` のパッチだけで、サイトでは公式の議事録へリンクする。
+- 毎朝の自動取り込み（cron）が作った下書き PR を「登録して」と言われたら、原文は PR に入っていない。手元の `~/.local/state/committee-minutes-watch/pending/` から対象の原文を worktree の `docs/data/committee-minutes/<年>/` にコピーしてから②へ進む。pending の原文は「取得済み」の目印も兼ねるので消さない。
+- 手作業でスクレイプした会議を登録したときも、原文を上の `pending/` に置く（置かないと cron が新着として取り直す）。
 - **本番DBへは慎重に**：ローカルで①〜⑥を通してから、本番は「seed → （必要なら議題調整）→ apply → publish」を `--env-file=<リポジトリルート>/.env.production` で実行する。参照ページは既にデプロイ済みなので「先にDBを整えてから公開」で安全。
 
 ## ⚠️ 新サイト（Laravel版・2026年リニューアル）の要点
@@ -66,12 +69,12 @@ npx tsx --env-file=/…/.env.production fukuoka/seed-committee-meetings.ts  # �
 
 ### 議題（committee_meeting_topics）の調整
 `extractTopics` は「◯◯を議題といたします」等の宣言を機械抽出する。**質疑が長い会議や「その他」に実質的な議論がある場合、粗い1議題になりがち**。実態に合わせて手動議題にしたいときは：
-1. 対象会議の自動議題を削除（`committee_meeting_topics` を `meeting_id` で delete）。
-2. AIパッチに `manualTopics`（`topicOrder/title/summary/startVoiceNo/endVoiceNo`）を書く。`apply-committee-ai-content.ts` は**議題0件のときだけ**手動議題を挿入する冪等仕様。
+1. AIパッチに `manualTopics`（`topicOrder/title/summary/startVoiceNo/endVoiceNo`）を書く。
+2. `apply-committee-ai-content.ts` が既存の議題を番号ごとに置き換え、足りない分を追加する（冪等）。先に自動議題を削除する必要はない。手動議題のほうが既存の議題より少ない会議では、行を消さずに中止する。
 
 ## ③〜⑤ AI生成・確認・反映 → **committee-minutes-ai スキル** を参照
 
-要約・議題要約・わかりやすい表現（simpleText）の生成とDB反映は別スキル。パッチの `documentId` は **オフセット後の `source_document_id`**（例 `1004580`）にすること。**DB反映前のユーザー確認は必須**。
+要約・議題要約・主な質疑の生成とDB反映は別スキル。パッチの `documentId` は **オフセット後の `source_document_id`**（例 `1004580`）にすること。**DB反映前のユーザー確認は必須**。
 
 ## ⑥ 公開
 
@@ -83,5 +86,6 @@ npx tsx --env-file=/…/.env.production fukuoka/seed-committee-meetings.ts  # �
 - [ ] `source_document_id` はオフセット後（実Id+1,000,000）／`source_url` は実Idのリンク
 - [ ] 重複会議を作っていない（開催日＋slugで既存と照合）
 - [ ] 議題が実態に合っている（粗ければ手動議題に）
-- [ ] AI生成物はユーザー確認済み（数値照合・簡体字なし・です/ます）
+- [ ] AI生成物はユーザー確認済み（数値照合・簡体字なし・要約はです/ます、主な質疑は常体）
+- [ ] 原文の JSON をコミットしていない（`git status` で `ai/` だけになっている）
 - [ ] ローカルで通してから本番へ／公開は対象id明示

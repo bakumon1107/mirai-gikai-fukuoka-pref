@@ -1,0 +1,50 @@
+import "server-only";
+import type { CommitteeExchange } from "../../shared/types";
+
+type Props = {
+  exchanges: CommitteeExchange[];
+};
+
+function Label({ children, tone }: { children: string; tone: "q" | "a" }) {
+  return (
+    <span
+      className={`mt-0.5 h-fit w-fit shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${
+        tone === "q"
+          ? "bg-mirai-gradient-start text-primary-accent"
+          : "bg-white text-mirai-text-secondary border border-mirai-border"
+      }`}
+    >
+      {children}
+    </span>
+  );
+}
+
+/** 議題の主な質疑を「問・答」の組で並べる。答弁のないものは「意見」として出す */
+export function ExchangeList({ exchanges }: Props) {
+  if (exchanges.length === 0) return null;
+
+  return (
+    <div className="flex flex-col gap-3">
+      <h4 className="text-xs font-bold text-mirai-text-secondary">主な質疑</h4>
+      <ul className="flex flex-col gap-3">
+        {exchanges.map((exchange) => (
+          <li
+            key={exchange.question}
+            className="flex flex-col gap-2 rounded-xl bg-mirai-surface-grouped px-4 py-3 text-sm leading-relaxed"
+          >
+            <div className="flex gap-2">
+              <Label tone="q">{exchange.answer ? "問" : "意見"}</Label>
+              <p className="font-medium text-mirai-text">{exchange.question}</p>
+            </div>
+            {exchange.answer && (
+              <div className="flex gap-2">
+                <Label tone="a">答</Label>
+                <p className="text-mirai-text-secondary">{exchange.answer}</p>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

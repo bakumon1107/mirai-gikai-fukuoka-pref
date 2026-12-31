@@ -1,14 +1,8 @@
-/** 発言者の種別 */
-export type SpeakerType = "chairperson" | "member" | "executive" | "unknown";
-
-/** 会議録の1発言 */
-export type CommitteeSpeech = {
-  voiceNo: number;
-  speakerLabel: string | null;
-  speakerType: SpeakerType;
-  text: string;
-  /** 中学生でも伝わる表現に直した本文（Phase 2でAI生成・確認後に格納） */
-  simpleText?: string;
+/** 議題の主な質疑の1組（要約） */
+export type CommitteeExchange = {
+  question: string;
+  /** 答弁の要約。null は答弁を伴わない意見・要望 */
+  answer: string | null;
 };
 
 /** 会議内の1議題 */
@@ -44,9 +38,9 @@ export type CommitteeMeetingSummary = {
   speechCount: number | null;
 };
 
-/** 委員会の開催1回分（詳細用・発言つき） */
-export type CommitteeMeetingDetail = CommitteeMeetingSummary & {
-  speeches: CommitteeSpeech[];
+/** 委員会の開催1回分（詳細用・議題ごとの主な質疑つき） */
+export type CommitteeMeetingDetail = Omit<CommitteeMeetingSummary, "topics"> & {
+  topics: (CommitteeMeetingTopic & { exchanges: CommitteeExchange[] })[];
 };
 
 /** 委員会（アーカイブの単位） */

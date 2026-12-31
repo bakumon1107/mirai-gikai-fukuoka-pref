@@ -75,9 +75,7 @@ export function CommitteeSection({ meetings, isInSession }: Props) {
                 )}
 
                 <span className="mt-auto text-xs font-medium text-pref-accent">
-                  発言のやり取りを読む
-                  {meeting.speechCount !== null &&
-                    `（${meeting.speechCount}発言）`}
+                  議題と主な質疑を読む
                 </span>
               </Link>
             </li>

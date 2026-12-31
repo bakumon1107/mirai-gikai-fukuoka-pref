@@ -476,6 +476,7 @@ export type Database = {
           created_at: string
           discussion_summary: string | null
           end_voice_no: number | null
+          exchanges: Json
           id: string
           meeting_id: string
           speakers: Json
@@ -491,6 +492,7 @@ export type Database = {
           created_at?: string
           discussion_summary?: string | null
           end_voice_no?: number | null
+          exchanges?: Json
           id?: string
           meeting_id: string
           speakers?: Json
@@ -506,6 +508,7 @@ export type Database = {
           created_at?: string
           discussion_summary?: string | null
           end_voice_no?: number | null
+          exchanges?: Json
           id?: string
           meeting_id?: string
           speakers?: Json

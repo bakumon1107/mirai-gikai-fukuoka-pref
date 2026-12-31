@@ -5,8 +5,8 @@ import type {
   CommitteeMeetingDetail,
   CommitteeMeetingSummary,
   CommitteeMeetingTopic,
-  CommitteeSpeech,
 } from "../../shared/types";
+import { parseExchanges } from "../../shared/utils/parse-exchanges";
 
 type TopicRow = {
   id: string;
@@ -17,6 +17,8 @@ type TopicRow = {
   speakers: unknown;
   start_voice_no: number | null;
   end_voice_no: number | null;
+  /** 主な質疑。詳細取得でのみ載せる（マイグレーション適用前は undefined） */
+  exchanges?: unknown;
 };
 
 type MeetingRow = {
@@ -30,7 +32,6 @@ type MeetingRow = {
   summary: string | null;
   /** 生成列。取得していない経路では undefined */
   speech_count?: number | null;
-  speeches: unknown;
   committee_meeting_topics: TopicRow[];
 };
 
@@ -76,7 +77,7 @@ function isMissingTableError(error: { code?: string | null }): boolean {
 }
 
 // speeches（全発言本文）は載せない。件数は生成列 speech_count から取る
-const LIST_SELECT = `
+const MEETING_COLUMNS = `
   id,
   committee_name,
   committee_slug,
@@ -85,7 +86,27 @@ const LIST_SELECT = `
   source_document_id,
   source_url,
   summary,
-  speech_count,
+  speech_count
+` as const;
+
+// 一覧では使わない主な質疑（exchanges）を載せないよう、議題の列を明示する
+const LIST_SELECT = `
+  ${MEETING_COLUMNS},
+  committee_meeting_topics (
+    id,
+    topic_order,
+    title,
+    summary,
+    discussion_summary,
+    speakers,
+    start_voice_no,
+    end_voice_no
+  )
+` as const;
+
+// exchanges を列名で指定すると、マイグレーション適用前の環境で取得が失敗するため * にする
+const DETAIL_SELECT = `
+  ${MEETING_COLUMNS},
   committee_meeting_topics (*)
 ` as const;
 
@@ -128,7 +149,7 @@ export async function findMeetingByDocumentId(
   const supabase = createAdminClient();
   const { data, error } = await supabase
     .from("committee_meetings")
-    .select(`*, committee_meeting_topics (*)`)
+    .select(DETAIL_SELECT)
     .eq("source_document_id", documentId)
     .eq("publish_status", "published")
     .maybeSingle();
@@ -140,11 +161,19 @@ export async function findMeetingByDocumentId(
   if (!data) return null;
 
   const row = data as unknown as MeetingRow;
+  const exchangesByTopicId = new Map(
+    (row.committee_meeting_topics ?? []).map((t) => [
+      t.id,
+      parseExchanges(t.exchanges),
+    ])
+  );
+  const summary = mapSummary(row);
   return {
-    ...mapSummary(row),
-    speeches: Array.isArray(row.speeches)
-      ? (row.speeches as CommitteeSpeech[])
-      : [],
+    ...summary,
+    topics: summary.topics.map((topic) => ({
+      ...topic,
+      exchanges: exchangesByTopicId.get(topic.id) ?? [],
+    })),
   };
 }
 
