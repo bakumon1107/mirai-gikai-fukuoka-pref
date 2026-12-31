@@ -69,8 +69,8 @@ npx tsx --env-file=/…/.env.production fukuoka/seed-committee-meetings.ts  # �
 
 ### 議題（committee_meeting_topics）の調整
 `extractTopics` は「◯◯を議題といたします」等の宣言を機械抽出する。**質疑が長い会議や「その他」に実質的な議論がある場合、粗い1議題になりがち**。実態に合わせて手動議題にしたいときは：
-1. 対象会議の自動議題を削除（`committee_meeting_topics` を `meeting_id` で delete）。
-2. AIパッチに `manualTopics`（`topicOrder/title/summary/startVoiceNo/endVoiceNo`）を書く。`apply-committee-ai-content.ts` は**議題0件のときだけ**手動議題を挿入する冪等仕様。
+1. AIパッチに `manualTopics`（`topicOrder/title/summary/startVoiceNo/endVoiceNo`）を書く。
+2. `apply-committee-ai-content.ts` が既存の議題を番号ごとに置き換え、足りない分を追加する（冪等）。先に自動議題を削除する必要はない。手動議題のほうが既存の議題より少ない会議では、行を消さずに中止する。
 
 ## ③〜⑤ AI生成・確認・反映 → **committee-minutes-ai スキル** を参照
 

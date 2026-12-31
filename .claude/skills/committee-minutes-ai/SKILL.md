@@ -46,7 +46,7 @@ committee_meetings.summary / committee_meeting_topics.summary・exchanges
 - **原文はサイトに載せず、公式の議事録へリンクする**。原文ファイルを新しくコミットしない
 
 - `topicSummaries` は DB の `committee_meeting_topics`（`topic_order`）に対応。議題一覧は元JSONからは分からないため、`curl` でローカルDB REST（`committee_meeting_topics?select=topic_order,title&...`）を引くか、`docker exec supabase_db_mirai-gikai-fukuoka-pref psql` で確認する
-- 機械抽出の議題が実態に合わない（質疑が長いのに1議題・「その他」に実質的な議論がある等）ときは、`topicSummaries: []` にして `manualTopics: [{ "topicOrder", "title", "summary", "startVoiceNo", "endVoiceNo" }]` を書く。適用スクリプトは**議題0件の会議にだけ**手動議題を入れるので、先に自動議題を削除する（committee-minutes-scrape スキル「議題の調整」参照）
+- 機械抽出の議題が実態に合わない（質疑が長いのに1議題・「その他」に実質的な議論がある等）ときは、`topicSummaries: []` にして `manualTopics: [{ "topicOrder", "title", "summary", "startVoiceNo", "endVoiceNo" }]` を書く。適用スクリプトは既存の議題を番号ごとに置き換え、足りない分を追加する。行は削除しないので、手動議題のほうが少ない会議では中止する
 
 ### 主な質疑（topicExchanges）の書き方
 

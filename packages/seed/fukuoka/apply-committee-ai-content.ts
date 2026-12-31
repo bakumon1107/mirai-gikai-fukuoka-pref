@@ -53,7 +53,7 @@ type AiPatch = {
     }[];
   }[];
   // 機械抽出で議題が立たない会議（保留質疑・採決など）に手動で議題を与える。
-  // 会議に既存議題が1件も無いときだけ挿入する（冪等）。
+  // 既存の議題は番号ごとに置き換え、足りない分を追加する（冪等）。
   manualTopics?: {
     topicOrder: number;
     title: string;
@@ -146,57 +146,43 @@ async function main(): Promise<void> {
       }
     }
 
-    // 手動議題: 既存議題が0件のときだけ挿入（冪等）
-    let insertedManual = 0;
+    // 手動議題: 番号ごとに、あれば更新・なければ追加する（冪等）。
+    // 行は削除しない。議案・予算概要とのひも付けは上書きしない
+    let manualCount = 0;
     if (patch.manualTopics && patch.manualTopics.length > 0) {
       const { count, error: countError } = await supabase
         .from("committee_meeting_topics")
         .select("id", { count: "exact", head: true })
-        .eq("meeting_id", meeting.id);
+        .eq("meeting_id", meeting.id)
+        .gt("topic_order", patch.manualTopics.length);
       if (countError) {
         throw new Error(
           `議題数の取得に失敗 (DocumentID=${patch.documentId}): ${countError.message}`
         );
       }
-      if ((count ?? 0) === 0) {
-        const rows = patch.manualTopics.map((t) => ({
-          meeting_id: meeting.id,
-          topic_order: t.topicOrder,
-          title: t.title,
-          summary: t.summary,
-          speakers: speakersOf(speeches, t.startVoiceNo, t.endVoiceNo),
-          start_voice_no: t.startVoiceNo,
-          end_voice_no: t.endVoiceNo,
-        }));
-        const { error: insertError } = await supabase
-          .from("committee_meeting_topics")
-          .insert(rows);
-        if (insertError) {
-          throw new Error(
-            `手動議題の挿入に失敗 (DocumentID=${patch.documentId}): ${insertError.message}`
-          );
-        }
-        insertedManual = rows.length;
-      } else {
-        // 以前の版で speakers なしに挿入した手動議題を補う。
-        // 範囲が一致する行だけ更新するので、機械抽出の議題は変えない（冪等）。
-        for (const t of patch.manualTopics) {
-          const { error: speakersError } = await supabase
-            .from("committee_meeting_topics")
-            .update({
-              speakers: speakersOf(speeches, t.startVoiceNo, t.endVoiceNo),
-            })
-            .eq("meeting_id", meeting.id)
-            .eq("topic_order", t.topicOrder)
-            .eq("start_voice_no", t.startVoiceNo)
-            .eq("end_voice_no", t.endVoiceNo);
-          if (speakersError) {
-            throw new Error(
-              `手動議題の発言者の更新に失敗 (DocumentID=${patch.documentId}, order=${t.topicOrder}): ${speakersError.message}`
-            );
-          }
-        }
+      if ((count ?? 0) > 0) {
+        throw new Error(
+          `手動議題より既存の議題が多いため中止 (DocumentID=${patch.documentId}): 余る${count}件を確認してください`
+        );
       }
+      const rows = patch.manualTopics.map((t) => ({
+        meeting_id: meeting.id,
+        topic_order: t.topicOrder,
+        title: t.title,
+        summary: t.summary,
+        speakers: speakersOf(speeches, t.startVoiceNo, t.endVoiceNo),
+        start_voice_no: t.startVoiceNo,
+        end_voice_no: t.endVoiceNo,
+      }));
+      const { error: upsertError } = await supabase
+        .from("committee_meeting_topics")
+        .upsert(rows, { onConflict: "meeting_id,topic_order" });
+      if (upsertError) {
+        throw new Error(
+          `手動議題の反映に失敗 (DocumentID=${patch.documentId}): ${upsertError.message}`
+        );
+      }
+      manualCount = rows.length;
     }
 
     // 主な質疑。議題の行（手動議題を含む）ができたあとに入れる
@@ -222,7 +208,7 @@ async function main(): Promise<void> {
 
     console.log(
       `反映: DocumentID=${patch.documentId}（議題${patch.topicSummaries.length}件更新` +
-        (insertedManual > 0 ? `・手動議題${insertedManual}件挿入` : "") +
+        (manualCount > 0 ? `・手動議題${manualCount}件反映` : "") +
         `・質疑${exchangeCount}組・発言${patch.speechSimpleTexts?.length ?? 0}件）`
     );
   }
