@@ -136,6 +136,7 @@ async function main(): Promise<void> {
       const { error: updateError } = await supabase
         .from("general_questions")
         .update({ source_url: buildNewSourceUrl(newId) })
+        .is("source_url", null)
         .in(
           "id",
           data.map((q) => q.id)

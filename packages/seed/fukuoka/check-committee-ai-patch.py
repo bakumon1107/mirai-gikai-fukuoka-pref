@@ -5,7 +5,8 @@ Usage:
   python3 check-committee-ai-patch.py --dir docs/data/committee-minutes/2026   # ai/ の全パッチを検査
 
   auto_topics.json は seed 時に機械抽出される議題（[{topicOrder,...}]）。省略すると
-  topicSummaries の番号照合だけを飛ばす（--dir では常に省略扱い）。
+  topicSummaries の番号照合と、自動抽出の議題の範囲検査を飛ばす（--dir では常に省略扱い）。
+  範囲検査を飛ばした議題は警告に出す。
 
 エラー（終了コード1）:
   - 形式の誤り、documentId の不一致、存在しない発言番号への simpleText
@@ -15,7 +16,7 @@ Usage:
           topicSummaries の番号が自動抽出の議題と一致しない
   - 中国語の簡体字の混入
   - 原文の〔…〕行（場内の様子）が simpleText に残っていない
-  - 主な質疑（topicExchanges）: 議題との不一致・6組以上・長すぎる文・根拠の発言番号がない/議題の範囲外
+  - 主な質疑（topicExchanges）: 議題との不一致・21組以上・長すぎる文・根拠の発言番号がない/議題の範囲外
   simpleText の検査は speechSimpleTexts がある旧形式のパッチだけに行う。
   topicExchanges か speechSimpleTexts のどちらかは必須。
 警告（終了コードには影響しない。原文を見直し、正しければ理由を申し送る）:
@@ -130,13 +131,18 @@ def simple_numbers(text):
     return nums
 
 
+def is_int(x):
+    # bool は int の一種なので除く（true が番号 1 として通ってしまう）
+    return isinstance(x, int) and not isinstance(x, bool)
+
+
 def check_exchanges(patch, speeches, ranges):
     """主な質疑を検査する。ranges は {topicOrder: (開始, 終了)}（範囲が分からない議題は None）"""
     errors, warnings = [], []
     seen = set()
     for t in patch["topicExchanges"]:
         order = t.get("topicOrder") if isinstance(t, dict) else None
-        if order not in ranges or not isinstance(t.get("exchanges"), list):
+        if not is_int(order) or order not in ranges or not isinstance(t.get("exchanges"), list):
             errors.append(f"topicExchanges の議題番号か形が正しくない: {order}")
             continue
         if order in seen:
@@ -165,7 +171,7 @@ def check_exchanges(patch, speeches, ranges):
                 errors.append(f"{where}: question が{len(q)}字（{MAX_QUESTION_LENGTH}字まで）")
             if a and len(a) > MAX_ANSWER_LENGTH:
                 errors.append(f"{where}: answer が{len(a)}字（{MAX_ANSWER_LENGTH}字まで）")
-            if not isinstance(src, list) or not src or any(v not in speeches for v in src):
+            if not isinstance(src, list) or not src or any(not is_int(v) or v not in speeches for v in src):
                 errors.append(f"{where}: sourceVoiceNos がない・存在しない発言番号がある: {src}")
                 continue
             if ranges[order]:
@@ -179,6 +185,13 @@ def check_exchanges(patch, speeches, ranges):
             for n in sorted(simple_numbers(q + "\n" + (a or ""))):
                 if float(n) >= 10 and n not in src_nums:
                     warnings.append(f"{where}: 数値 {n} が根拠の発言 {src} に見当たらない")
+    unranged = sorted(
+        t["topicOrder"]
+        for t in patch["topicExchanges"]
+        if isinstance(t, dict) and is_int(t.get("topicOrder")) and t.get("exchanges") and ranges.get(t["topicOrder"], ()) is None
+    )
+    if unranged:
+        warnings.append(f"議題 {unranged}: 議題の範囲が分からないため、根拠の発言が範囲内かは検査していない（auto_topics.json を渡すと検査する）")
     missing = sorted(set(ranges) - seen)
     if missing:
         errors.append(f"topicExchanges がない議題: {missing}（質疑がなければ exchanges を [] にする）")
