@@ -27,10 +27,26 @@ export function isMainPage(pathname: string): boolean {
 export function isWidePage(pathname: string): boolean {
   // トップページは刷新でPC全幅レイアウトになった（設計書 4.2節）
   if (pathname === "/") return true;
-  // 定例会ごとの代表質問・一般質問の一覧
-  if (/^\/sessions\/[^/]+\/questions$/.test(pathname)) return true;
-  return pathname.startsWith("/jimu-jigyo");
+  return WIDE_PAGE_PATTERNS.some((pattern) => pattern.test(pathname));
 }
+
+/**
+ * 幅広ページ。中身は `<Container wide>`（1200px）で包む。
+ * 規約・よくあるご質問などの文章だけのページは、読みやすい700pxのままにする。
+ */
+const WIDE_PAGE_PATTERNS = [
+  /^\/jimu-jigyo/,
+  // 定例会一覧、定例会ごとの議案・代表質問と一般質問
+  /^\/sessions(\/[^/]+\/(bills|questions))?$/,
+  // 質問の詳細
+  /^\/questions\/[^/]+$/,
+  // 委員会一覧、委員会ごとの開催日一覧、会議
+  /^\/committees(\/[^/]+){0,2}$/,
+  /^\/press-conferences(\/[^/]+)?$/,
+  // 予算一覧、年度ごとの予算（部局ごとのページは除く）
+  /^\/budget(\/[^/]+)?$/,
+  /^\/hyakujo$/,
+];
 
 /** インタビューチャットページかどうかを判定 */
 export function isInterviewPage(pathname: string): boolean {

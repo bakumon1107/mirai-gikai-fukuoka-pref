@@ -18,7 +18,7 @@ export function PressConferenceList({ pressConferences }: Props) {
         </p>
       </div>
 
-      <div className="flex flex-col gap-3">
+      <div className="grid gap-3 md:grid-cols-2 pc:gap-4">
         {pressConferences.map((pc) => {
           const announcements = pc.items.filter(
             (item) => item.itemType === "announcement"
@@ -35,7 +35,7 @@ export function PressConferenceList({ pressConferences }: Props) {
             <Link
               key={pc.id}
               href={`/press-conferences/${pc.slug}`}
-              className="group block rounded-2xl border border-mirai-border bg-white hover:border-primary/50 hover:shadow-md transition-all duration-200"
+              className="group flex flex-col rounded-2xl border border-mirai-border bg-white hover:border-primary/50 hover:shadow-md transition-all duration-200"
             >
               <div className="rounded-t-2xl bg-gradient-to-r from-mirai-gradient-start to-mirai-gradient-end px-5 py-3 flex items-center justify-between">
                 <div className="flex items-center gap-2 text-primary-accent">
@@ -47,7 +47,7 @@ export function PressConferenceList({ pressConferences }: Props) {
                 </span>
               </div>
 
-              <div className="px-5 py-4 flex flex-col gap-3">
+              <div className="flex flex-1 flex-col justify-between gap-3 px-5 py-4">
                 {announcements.length > 0 && (
                   <div className="flex flex-col gap-2">
                     <div className="flex items-center gap-1.5 text-xs font-medium text-mirai-text-muted">

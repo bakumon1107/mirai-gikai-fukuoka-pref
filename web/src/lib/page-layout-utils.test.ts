@@ -49,15 +49,34 @@ describe("isWidePage", () => {
     expect(isWidePage("/")).toBe(true);
   });
 
-  it("returns true only for the questions list under a session", () => {
-    expect(isWidePage("/sessions/r8-6/questions")).toBe(true);
-    expect(isWidePage("/sessions/r8-6/bills")).toBe(false);
-    expect(isWidePage("/sessions")).toBe(false);
+  it.each([
+    "/sessions",
+    "/sessions/r8-6/questions",
+    "/sessions/r8-6/bills",
+    "/questions/abc-123",
+    "/committees",
+    "/committees/kessan",
+    "/committees/kessan/1007736",
+    "/press-conferences",
+    "/press-conferences/2026-05-12",
+    "/budget",
+    "/budget/r8-budget",
+    "/hyakujo",
+  ])("returns true for list and detail pages: %s", (pathname) => {
+    expect(isWidePage(pathname)).toBe(true);
   });
 
-  it("returns false for bills and budget pages", () => {
-    expect(isWidePage("/bills/abc-123")).toBe(false);
-    expect(isWidePage("/budget/r8")).toBe(false);
+  it.each([
+    "/bills/abc-123",
+    "/bills/abc-123/interview/chat",
+    "/budget/r8/soumu",
+    "/terms",
+    "/privacy",
+    "/faq",
+    "/search",
+    "/committees-other",
+  ])("returns false for other pages: %s", (pathname) => {
+    expect(isWidePage(pathname)).toBe(false);
   });
 });
 

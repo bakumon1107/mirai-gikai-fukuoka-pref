@@ -28,7 +28,7 @@ export function SessionList({ sessions }: SessionListProps) {
           <h2 className="text-lg font-bold text-mirai-text mb-3 pb-2 border-b border-mirai-border">
             {year}年
           </h2>
-          <ul className="flex flex-col divide-y divide-mirai-border">
+          <ul className="grid gap-3 md:grid-cols-2 pc:grid-cols-3">
             {yearSessions.map((session) => {
               if (!session.slug) return null;
               const period = formatSessionPeriod(session);
@@ -36,7 +36,7 @@ export function SessionList({ sessions }: SessionListProps) {
                 <li key={session.id}>
                   <Link
                     href={`/sessions/${session.slug}/bills`}
-                    className="flex items-center justify-between py-4 px-2 hover:bg-mirai-surface-grouped rounded-lg transition-colors group"
+                    className="group flex items-center justify-between rounded-2xl border border-mirai-border bg-white p-5 transition-all hover:border-primary/50 hover:shadow-md"
                   >
                     <div className="flex flex-col gap-0.5">
                       <span className="font-bold text-mirai-text text-base">

@@ -17,7 +17,8 @@ type Props = {
 };
 
 export function CommitteesView({ archives, meetings }: Props) {
-  const latestMeetings = meetings.slice(0, 4);
+  // PCは3列×2段で6件、スマホは4件まで出す（5件目以降はPC幅だけ）
+  const latestMeetings = meetings.slice(0, 6);
   const archivesByType = COMMITTEE_TYPE_ORDER.map((type) => ({
     type,
     archives: archives.filter((a) => getCommitteeTypeLabel(a.slug) === type),
@@ -47,9 +48,9 @@ export function CommitteesView({ archives, meetings }: Props) {
         <>
           <section className="flex flex-col gap-4">
             <h2 className="text-lg font-bold text-mirai-text">最近の委員会</h2>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {latestMeetings.map((m) => (
-                <li key={m.id}>
+            <ul className="grid gap-3 sm:grid-cols-2 pc:grid-cols-3">
+              {latestMeetings.map((m, i) => (
+                <li key={m.id} className={i >= 4 ? "hidden pc:block" : ""}>
                   <Link
                     href={`/committees/${m.committeeSlug}/${m.sourceDocumentId}`}
                     className="flex h-full flex-col rounded-2xl border border-mirai-border bg-white p-5 hover:border-primary/50 hover:shadow-md transition-all duration-200"
@@ -107,7 +108,7 @@ export function CommitteesView({ archives, meetings }: Props) {
               <h2 className="text-lg font-bold text-mirai-text">
                 {group.type}
               </h2>
-              <ul className="grid gap-3 sm:grid-cols-2">
+              <ul className="grid gap-3 sm:grid-cols-2 pc:grid-cols-3">
                 {group.archives.map((a) => (
                   <li key={a.slug}>
                     <Link
