@@ -115,6 +115,7 @@ export function HyakujoPageClient({
     setSelectedWitness("all");
     setSelectedQuestioner("all");
     setSelectedTopic("all");
+    scrollToExchanges();
   };
 
   return (
@@ -264,7 +265,10 @@ export function HyakujoPageClient({
                       type="button"
                       variant="ghost"
                       size="icon"
-                      onClick={() => setKeyword("")}
+                      onClick={() => {
+                        setKeyword("");
+                        scrollToExchanges();
+                      }}
                       aria-label="検索キーワードをクリア"
                       className="absolute right-1 top-1/2 size-7 -translate-y-1/2 rounded-full text-mirai-text-muted hover:text-mirai-text"
                     >

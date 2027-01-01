@@ -72,7 +72,10 @@ export function DifficultySelector({
 
   return (
     <div className="flex items-center gap-2">
-      <span className="whitespace-nowrap text-xs font-bold" style={labelStyle}>
+      <span
+        className="text-xs font-bold md:whitespace-nowrap"
+        style={labelStyle}
+      >
         {label != null ? (
           label
         ) : (
