@@ -1,9 +1,12 @@
 import "server-only";
 import { ArrowLeft, CalendarDays, ExternalLink } from "lucide-react";
 import Link from "next/link";
+import { MEMBERS } from "@/features/members/shared/data/members";
+import { buildMemberSlugs } from "@/features/members/shared/utils/member-utils";
 import { MeetingTopics } from "../../client/components/meeting-topics";
 import type { CommitteeMeetingDetail } from "../../shared/types";
 import { getCommitteeTypeLabel } from "../../shared/utils/committee-type";
+import { countQuestioners } from "../../shared/utils/filter-topics-by-questioner";
 import { formatJapaneseDate } from "../../shared/utils/format-japanese-date";
 
 type Props = {
@@ -47,7 +50,13 @@ export function MeetingDetailView({ meeting }: Props) {
           </p>
         </div>
       ) : (
-        <MeetingTopics topics={meeting.topics} />
+        <MeetingTopics
+          topics={meeting.topics}
+          memberSlugs={buildMemberSlugs(
+            MEMBERS,
+            countQuestioners(meeting.topics).map((q) => q.name)
+          )}
+        />
       )}
 
       <div className="rounded-2xl border border-mirai-border bg-white p-5">

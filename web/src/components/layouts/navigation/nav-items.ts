@@ -30,7 +30,7 @@ export type NavItem = {
 /** 一般質問の実体ページ（`/questions` はここへリダイレクトされる） */
 const SESSION_QUESTIONS_RE = /^\/sessions\/[^/]+\/questions(\/|$)/;
 
-/** PC の横並びナビ（通常6項目、百条委特設ON時は7項目） */
+/** PC の横並びナビ（通常7項目、百条委特設ON時は8項目）。スマホの「議員」はメニューから */
 export const PC_NAV_ITEMS: NavItem[] = [
   { href: "/", label: "ホーム" },
   // 「代表質問・一般質問」はピルに長すぎるため短縮する（設計書 5.7 節）
@@ -43,6 +43,7 @@ export const PC_NAV_ITEMS: NavItem[] = [
   { href: "/sessions", label: "議案", excludes: SESSION_QUESTIONS_RE },
   { href: "/press-conferences", label: "知事会見" },
   { href: "/budget", label: "予算" },
+  { href: "/members", label: "議員" },
 ];
 
 /**

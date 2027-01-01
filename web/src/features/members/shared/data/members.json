@@ -1,0 +1,1043 @@
+{
+  "asOf": "令和8年12月22日",
+  "members": [
+    {
+      "slug": "arai-humiko",
+      "name": "新井 富美子",
+      "nameKana": "あらい ふみこ",
+      "district": "久留米市・うきは市",
+      "party": "県民の声ふくおか",
+      "termCount": 2,
+      "committees": [
+        "議会運営委員会（理事）",
+        "警察委員会",
+        "国際化・多文化共生社会調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/arai-humiko.html"
+    },
+    {
+      "slug": "iki-yoshirou",
+      "name": "壹岐 和郎",
+      "nameKana": "いき よしろう",
+      "district": "北九州市小倉北区",
+      "party": "公明党福岡県議団",
+      "termCount": 5,
+      "committees": [
+        "議会運営委員会（副委員長）",
+        "総務企画地域振興委員会",
+        "子育て支援・人財育成調査特別委員会（委員長）"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/iki-yoshirou.html"
+    },
+    {
+      "slug": "itahashi-satoshi",
+      "name": "板橋 聡",
+      "nameKana": "いたはし さとし",
+      "district": "みやま市",
+      "party": "自由民主党福岡県議団",
+      "termCount": 4,
+      "committees": [
+        "第89代福岡県議会副議長",
+        "警察委員会",
+        "ワンヘルス・地方分権等調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/itahashi-satoshi.html"
+    },
+    {
+      "slug": "inamata-shinichi",
+      "name": "稲又 進一",
+      "nameKana": "いなまた しんいち",
+      "district": "北九州市門司区",
+      "party": "公明党福岡県議団",
+      "termCount": 1,
+      "committees": ["県土整備委員会", "ワンヘルス・地方分権等調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/inamata-shinichi.html"
+    },
+    {
+      "slug": "inoue-kan",
+      "name": "井上 寛",
+      "nameKana": "いのうえ かん",
+      "district": "久留米市・うきは市",
+      "party": "公明党福岡県議団",
+      "termCount": 1,
+      "committees": [
+        "議会運営委員会（理事）",
+        "農林水産委員会（副委員長）",
+        "空港・交通インフラ調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/inoue-kan.html"
+    },
+    {
+      "slug": "inoue-jungo",
+      "name": "井上 順吾",
+      "nameKana": "いのうえ じゅんご",
+      "district": "大野城市",
+      "party": "自由民主党福岡県議団",
+      "termCount": 6,
+      "committees": [
+        "議会運営委員会",
+        "総務企画地域振興委員会",
+        "スポーツ立県調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/inoue-jungo.html"
+    },
+    {
+      "slug": "inoue-tadatoshi",
+      "name": "井上 忠敏",
+      "nameKana": "いのうえ ただとし",
+      "district": "小郡市・三井郡",
+      "party": "自由民主党福岡県議団",
+      "termCount": 7,
+      "committees": ["建築都市委員会", "国際化・多文化共生社会調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/inoue-tadatoshi.html"
+    },
+    {
+      "slug": "inoue-hirotaka",
+      "name": "井上 博隆",
+      "nameKana": "いのうえ ひろたか",
+      "district": "大野城市",
+      "party": "県政PLUS県議団",
+      "termCount": 4,
+      "committees": ["文教委員会", "空港・交通インフラ調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/inoue-hirotaka.html"
+    },
+    {
+      "slug": "inoue-hiroyuki",
+      "name": "井上 博行",
+      "nameKana": "いのうえ ひろゆき",
+      "district": "福岡市博多区",
+      "party": "自由民主党福岡県議団",
+      "termCount": 3,
+      "committees": [
+        "議会運営委員会（理事）",
+        "総務企画地域振興委員会",
+        "空港・交通インフラ調査特別委員会（委員長）"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/inoue-hiroyuki.html"
+    },
+    {
+      "slug": "inoue-masahumi",
+      "name": "井上 正文",
+      "nameKana": "いのうえ まさふみ",
+      "district": "宗像市",
+      "party": "自由民主党福岡県議団",
+      "termCount": 2,
+      "committees": [
+        "商工労働委員会",
+        "ワンヘルス・地方分権等調査特別委員会（副委員長）"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/inoue-masahumi.html"
+    },
+    {
+      "slug": "imahayashi-kyuu",
+      "name": "今林 久",
+      "nameKana": "いまはやし きゅう",
+      "district": "福岡市東区",
+      "party": "自由民主党福岡県議団",
+      "termCount": 8,
+      "committees": ["文教委員会", "子育て支援・人財育成調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/imahayashi-kyuu.html"
+    },
+    {
+      "slug": "iwamoto-kazuyoshi",
+      "name": "岩元 一儀",
+      "nameKana": "いわもと かずよし",
+      "district": "北九州市八幡西区",
+      "party": "県政PLUS県議団",
+      "termCount": 6,
+      "committees": ["警察委員会", "ワンヘルス・地方分権等調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/iwamoto-kazuyoshi.html"
+    },
+    {
+      "slug": "keijiro-ushijima",
+      "name": "牛島 慶二郎",
+      "nameKana": "うしじま けいじろう",
+      "district": "筑後市",
+      "party": "新風会",
+      "termCount": 1,
+      "committees": [
+        "新風会会長",
+        "厚生環境委員会",
+        "子育て支援・人財育成調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/keijiro-ushijima.html"
+    },
+    {
+      "slug": "ura-isao",
+      "name": "浦 伊三夫",
+      "nameKana": "うら いさお",
+      "district": "糸島市",
+      "party": "自由民主党福岡県議団",
+      "termCount": 3,
+      "committees": [
+        "農林水産委員会",
+        "再生可能エネルギー等調査特別委員会（委員長）"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/ura-isao.html"
+    },
+    {
+      "slug": "urata-daiji",
+      "name": "浦田 大治",
+      "nameKana": "うらた だいじ",
+      "district": "田川市",
+      "party": "新政会福岡県議団",
+      "termCount": 1,
+      "committees": ["商工労働委員会", "再生可能エネルギー等調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/urata-daiji.html"
+    },
+    {
+      "slug": "egashira-shouichi",
+      "name": "江頭 祥一",
+      "nameKana": "えがしら しょういち",
+      "district": "嘉麻市",
+      "party": "自由民主党福岡県議団",
+      "termCount": 3,
+      "committees": [
+        "議会運営委員会",
+        "厚生環境委員会",
+        "スポーツ立県調査特別委員会（委員長）"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/egashira-shouichi.html"
+    },
+    {
+      "slug": "egawa-toshihiko",
+      "name": "永川 俊彦",
+      "nameKana": "えがわ としひこ",
+      "district": "大牟田市",
+      "party": "自由民主党福岡県議団",
+      "termCount": 2,
+      "committees": [
+        "警察委員会（委員長）",
+        "空港・交通インフラ調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/egawa-toshihiko.html"
+    },
+    {
+      "slug": "eguchi-yoshiaki",
+      "name": "江口 善明",
+      "nameKana": "えぐち よしあき",
+      "district": "久留米市・うきは市",
+      "party": "自由民主党福岡県議団",
+      "termCount": 4,
+      "committees": [
+        "議会運営委員会",
+        "総務企画地域振興委員会",
+        "子育て支援・人財育成調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/eguchi-yoshiaki.html"
+    },
+    {
+      "slug": "etou-hideyuki",
+      "name": "江藤 秀之",
+      "nameKana": "えとう ひでゆき",
+      "district": "飯塚市・嘉穂郡",
+      "party": "自由民主党福岡県議団",
+      "termCount": 6,
+      "committees": ["建築都市委員会", "再生可能エネルギー等調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/etou-hideyuki.html"
+    },
+    {
+      "slug": "ooshima-michihito",
+      "name": "大島 道人",
+      "nameKana": "おおしま みちひと",
+      "district": "田川郡",
+      "party": "自由民主党福岡県議団",
+      "termCount": 4,
+      "committees": [
+        "第75代福岡県議会議長",
+        "総務企画地域振興委員会",
+        "再生可能エネルギー等調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/ooshima-michihito.html"
+    },
+    {
+      "slug": "ota-kyouko",
+      "name": "大田 京子",
+      "nameKana": "おおた きょうこ",
+      "district": "福岡市南区",
+      "party": "国民民主党県議団",
+      "termCount": 3,
+      "committees": [
+        "国民民主党県議団会長",
+        "文教委員会",
+        "子育て支援・人財育成調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/ota-kyouko.html"
+    },
+    {
+      "slug": "ota-mitsuru",
+      "name": "大田 満",
+      "nameKana": "おおた みつる",
+      "district": "福岡市早良区",
+      "party": "自由民主党福岡県議団",
+      "termCount": 2,
+      "committees": [
+        "建築都市委員会",
+        "子育て支援・人財育成調査特別委員会（副委員長）"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/ota-mitsuru.html"
+    },
+    {
+      "slug": "ootsuka-katsutoshi",
+      "name": "大塚 勝利",
+      "nameKana": "おおつか かつとし",
+      "district": "福岡市東区",
+      "party": "公明党福岡県議団",
+      "termCount": 5,
+      "committees": ["厚生環境委員会", "国際化・多文化共生社会調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/ootsuka-katsutoshi.html"
+    },
+    {
+      "slug": "otsuka-kinuko",
+      "name": "大塚 絹子",
+      "nameKana": "おおつか きぬこ",
+      "district": "北九州市八幡東区",
+      "party": "新政会福岡県議団",
+      "termCount": 1,
+      "committees": [
+        "議会運営委員会（理事）",
+        "総務企画地域振興委員会",
+        "ワンヘルス・地方分権等調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/otsuka-kinuko.html"
+    },
+    {
+      "slug": "oohashi-katsumi",
+      "name": "大橋 克己",
+      "nameKana": "おおはし かつみ",
+      "district": "大牟田市",
+      "party": "県民の声ふくおか",
+      "termCount": 4,
+      "committees": [
+        "議会運営委員会",
+        "厚生環境委員会（委員長）",
+        "スポーツ立県調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/oohashi-katsumi.html"
+    },
+    {
+      "slug": "kadi-kunio",
+      "name": "加地 邦雄",
+      "nameKana": "かぢ くにお",
+      "district": "福岡市南区",
+      "party": "自由民主党福岡県議団",
+      "termCount": 7,
+      "committees": ["商工労働委員会", "ワンヘルス・地方分権等調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/kadi-kunio.html"
+    },
+    {
+      "slug": "kabashima-tokuhiro",
+      "name": "椛島 徳博",
+      "nameKana": "かばしま とくひろ",
+      "district": "柳川市",
+      "party": "新政会福岡県議団",
+      "termCount": 4,
+      "committees": ["警察委員会", "子育て支援・人財育成調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/kabashima-tokuhiro.html"
+    },
+    {
+      "slug": "kamura-kaoru",
+      "name": "嘉村 薫",
+      "nameKana": "かむら かおる",
+      "district": "糸島市",
+      "party": "県民の声ふくおか",
+      "termCount": 1,
+      "committees": [
+        "文教委員会（副委員長）",
+        "ワンヘルス・地方分権等調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/kamura-kaoru.html"
+    },
+    {
+      "slug": "kamezaki-daisuke",
+      "name": "亀崎 大介",
+      "nameKana": "かめざき だいすけ",
+      "district": "糟屋郡",
+      "party": "県政PLUS県議団",
+      "termCount": 1,
+      "committees": [
+        "県土整備委員会",
+        "国際化・多文化共生社会調査特別委員会（委員長）"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/kamezaki-daisuke.html"
+    },
+    {
+      "slug": "kawakami-tae",
+      "name": "川上 多恵",
+      "nameKana": "かわかみ たえ",
+      "district": "福岡市博多区",
+      "party": "公明党福岡県議団",
+      "termCount": 1,
+      "committees": ["建築都市委員会", "子育て支援・人財育成調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/kawakami-tae.html"
+    },
+    {
+      "slug": "kawabata-kouichi",
+      "name": "川端 耕一",
+      "nameKana": "かわばた こういち",
+      "district": "北九州市門司区",
+      "party": "自由民主党福岡県議団",
+      "termCount": 4,
+      "committees": [
+        "議会運営委員会",
+        "文教委員会",
+        "ワンヘルス・地方分権等調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/kawabata-kouichi.html"
+    },
+    {
+      "slug": "kiriake-kazuhisa",
+      "name": "桐明 和久",
+      "nameKana": "きりあけ かずひさ",
+      "district": "八女市・八女郡",
+      "party": "自由民主党福岡県議団",
+      "termCount": 4,
+      "committees": ["農林水産委員会", "スポーツ立県調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/kiriake-kazuhisa.html"
+    },
+    {
+      "slug": "kurihara-yuuji",
+      "name": "栗原 悠次",
+      "nameKana": "くりはら ゆうじ",
+      "district": "八女市・八女郡",
+      "party": "緑友会",
+      "termCount": 2,
+      "committees": [
+        "緑友会会長",
+        "厚生環境委員会",
+        "スポーツ立県調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/kurihara-yuuji.html"
+    },
+    {
+      "slug": "kouzaki-satoshi",
+      "name": "神崎 聡",
+      "nameKana": "こうざき さとし",
+      "district": "田川郡",
+      "party": "同志・挑戦・創造の会",
+      "termCount": 4,
+      "committees": [
+        "同志・挑戦・創造の会会長",
+        "商工労働委員会",
+        "国際化・多文化共生社会調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/kouzaki-satoshi.html"
+    },
+    {
+      "slug": "kouhara-katsuji",
+      "name": "香原 勝司",
+      "nameKana": "こうはら かつじ",
+      "district": "直方市",
+      "party": "自由民主党福岡県議団",
+      "termCount": 4,
+      "committees": ["県土整備委員会", "再生可能エネルギー等調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/kouhara-katsuji.html"
+    },
+    {
+      "slug": "gotou-kaori",
+      "name": "後藤 香織",
+      "nameKana": "ごとう かおり",
+      "district": "福岡市早良区",
+      "party": "ふくおか政策の会",
+      "termCount": 2,
+      "committees": [
+        "ふくおか政策の会代表",
+        "総務企画地域振興委員会",
+        "子育て支援・人財育成調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/gotou-kaori.html"
+    },
+    {
+      "slug": "komidori-takashi",
+      "name": "小緑 貴吏",
+      "nameKana": "こみどり たかし",
+      "district": "北九州市戸畑区",
+      "party": "自由民主党福岡県議団",
+      "termCount": 1,
+      "committees": ["文教委員会", "空港・交通インフラ調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/komidori-takashi.html"
+    },
+    {
+      "slug": "sasaki-tooru",
+      "name": "佐々木 徹",
+      "nameKana": "ささき とおる",
+      "district": "福岡市東区",
+      "party": "県政PLUS県議団",
+      "termCount": 6,
+      "committees": ["建築都市委員会", "空港・交通インフラ調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/sasaki-tooru.html"
+    },
+    {
+      "slug": "satou-kaede",
+      "name": "佐藤 楓",
+      "nameKana": "さとう かえで",
+      "district": "北九州市小倉南区",
+      "party": "自由民主党福岡県議団",
+      "termCount": 1,
+      "committees": [
+        "厚生環境委員会（副委員長）",
+        "子育て支援・人財育成調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/satou-kaede.html"
+    },
+    {
+      "slug": "shiode-mariko",
+      "name": "塩出 麻里子",
+      "nameKana": "しおで まりこ",
+      "district": "北九州市小倉南区",
+      "party": "公明党福岡県議団",
+      "termCount": 1,
+      "committees": ["商工労働委員会", "空港・交通インフラ調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/shiode-mariko.html"
+    },
+    {
+      "slug": "shionyu-kouki",
+      "name": "塩生 好紀",
+      "nameKana": "しおにゅう こうき",
+      "district": "福岡市西区",
+      "party": "日本維新の会福岡",
+      "termCount": 1,
+      "committees": [
+        "日本維新の会福岡会長",
+        "農林水産委員会",
+        "再生可能エネルギー等調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/shionyu-kouki.html"
+    },
+    {
+      "slug": "shinkai-takashi",
+      "name": "新開 崇司",
+      "nameKana": "しんかい たかし",
+      "district": "福岡市東区",
+      "party": "無所属の会",
+      "termCount": 1,
+      "committees": ["厚生環境委員会", "国際化・多文化共生社会調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/shinkai-takashi.html"
+    },
+    {
+      "slug": "shinkai-takamasa",
+      "name": "新開 嵩将",
+      "nameKana": "しんかい たかまさ",
+      "district": "福岡市中央区",
+      "party": "無所属の会",
+      "termCount": 1,
+      "committees": [
+        "無所属の会代表",
+        "県土整備委員会",
+        "ワンヘルス・地方分権等調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/shinkai-takamasa.html"
+    },
+    {
+      "slug": "shinkai-masahiko",
+      "name": "新開 昌彦",
+      "nameKana": "しんかい まさひこ",
+      "district": "福岡市早良区",
+      "party": "公明党福岡県議団",
+      "termCount": 7,
+      "committees": [
+        "公明党福岡県議団団長",
+        "警察委員会",
+        "ワンヘルス・地方分権等調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/shinkai-masahiko.html"
+    },
+    {
+      "slug": "takahashi-yoshihiko",
+      "name": "高橋 義彦",
+      "nameKana": "たかはし よしひこ",
+      "district": "飯塚市・嘉穂郡",
+      "party": "自由民主党福岡県議団",
+      "termCount": 2,
+      "committees": [
+        "議会運営委員会",
+        "文教委員会（委員長）",
+        "ワンヘルス・地方分権等調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/takahashi-yoshihiko.html"
+    },
+    {
+      "slug": "tanaka-masaomi",
+      "name": "田中 雅臣",
+      "nameKana": "たなか まさおみ",
+      "district": "北九州市小倉南区",
+      "party": "県政PLUS県議団",
+      "termCount": 1,
+      "committees": [
+        "議会運営委員会（理事）",
+        "文教委員会",
+        "スポーツ立県調査特別委員会（副委員長）"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/tanaka-masaomi.html"
+    },
+    {
+      "slug": "chou-hiroumi",
+      "name": "長 裕海",
+      "nameKana": "ちょう ひろうみ",
+      "district": "福岡市東区",
+      "party": "自由民主党福岡県議団",
+      "termCount": 7,
+      "committees": ["厚生環境委員会", "空港・交通インフラ調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/chou-hiroumi.html"
+    },
+    {
+      "slug": "tsubota-susumu",
+      "name": "坪田 晋",
+      "nameKana": "つぼた すすむ",
+      "district": "福岡市博多区",
+      "party": "県政PLUS県議団",
+      "termCount": 1,
+      "committees": [
+        "県政PLUS県議団会長",
+        "商工労働委員会（委員長）",
+        "ワンヘルス・地方分権等調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/tsubota-susumu.html"
+    },
+    {
+      "slug": "tsurubayashi-taiga",
+      "name": "鶴林 大我",
+      "nameKana": "つるばやし たいが",
+      "district": "中間市",
+      "party": "新政会福岡県議団",
+      "termCount": 1,
+      "committees": ["県土整備委員会", "スポーツ立県調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/tsurubayashi-taiga.html"
+    },
+    {
+      "slug": "tonari-shohei",
+      "name": "戸成 祥平",
+      "nameKana": "となり しょうへい",
+      "district": "築上郡・豊前市",
+      "party": "豊築会",
+      "termCount": 1,
+      "committees": [
+        "豊築会会長",
+        "農林水産委員会",
+        "スポーツ立県調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/tonari-shohei.html"
+    },
+    {
+      "slug": "tomiyasu-masanao",
+      "name": "冨安 正直",
+      "nameKana": "とみやす まさなお",
+      "district": "京都郡",
+      "party": "至誠会",
+      "termCount": 1,
+      "committees": [
+        "至誠会会長",
+        "建築都市委員会",
+        "空港・交通インフラ調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/tomiyasu-masanao.html"
+    },
+    {
+      "slug": "toyofuku-rumiko",
+      "name": "豊福 るみ子",
+      "nameKana": "とよふく るみこ",
+      "district": "遠賀郡",
+      "party": "県政PLUS県議団",
+      "termCount": 1,
+      "committees": [
+        "総務企画地域振興委員会（副委員長）",
+        "国際化・多文化共生社会調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/toyofuku-rumiko.html"
+    },
+    {
+      "slug": "nagashima-hiromichi",
+      "name": "永島 弘通",
+      "nameKana": "ながしま ひろみち",
+      "district": "福岡市南区",
+      "party": "公明党福岡県議団",
+      "termCount": 1,
+      "committees": ["農林水産委員会", "再生可能エネルギー等調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/nagashima-hiromichi.html"
+    },
+    {
+      "slug": "nakashima-reiko",
+      "name": "中嶋 玲子",
+      "nameKana": "なかしま れいこ",
+      "district": "朝倉市・朝倉郡",
+      "party": "県民の声ふくおか",
+      "termCount": 2,
+      "committees": ["商工労働委員会", "空港・交通インフラ調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/nakashima-reiko.html"
+    },
+    {
+      "slug": "nakamuta-shinji",
+      "name": "中牟田 伸二",
+      "nameKana": "なかむた しんじ",
+      "district": "春日市",
+      "party": "自由民主党福岡県議団",
+      "termCount": 4,
+      "committees": [
+        "議会運営委員会（委員長）",
+        "県土整備委員会",
+        "スポーツ立県調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/nakamuta-shinji.html"
+    },
+    {
+      "slug": "nakamura-akihiko",
+      "name": "中村 明彦",
+      "nameKana": "なかむら あきひこ",
+      "district": "北九州市小倉北区",
+      "party": "自由と繁栄の会",
+      "termCount": 11,
+      "committees": ["総務企画地域振興委員会", "スポーツ立県調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/nakamura-akihiko.html"
+    },
+    {
+      "slug": "nakamura-katsuki",
+      "name": "中村 香月",
+      "nameKana": "なかむら かつき",
+      "district": "久留米市・うきは市",
+      "party": "新政会福岡県議団",
+      "termCount": 2,
+      "committees": [
+        "新政会福岡県議団会長",
+        "文教委員会",
+        "国際化・多文化共生社会調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/nakamura-katsuki.html"
+    },
+    {
+      "slug": "nishio-kouji",
+      "name": "西尾 耕治",
+      "nameKana": "にしお こうじ",
+      "district": "糟屋郡",
+      "party": "公明党福岡県議団",
+      "termCount": 3,
+      "committees": ["建築都市委員会（委員長）", "スポーツ立県調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/nishio-kouji.html"
+    },
+    {
+      "slug": "nohara-takashi",
+      "name": "野原 隆士",
+      "nameKana": "のはら たかし",
+      "district": "福岡市西区",
+      "party": "自由民主党福岡県議団",
+      "termCount": 4,
+      "committees": [
+        "商工労働委員会",
+        "ワンヘルス・地方分権等調査特別委員会（委員長）"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/nohara-takashi.html"
+    },
+    {
+      "slug": "hatae-yusuke",
+      "name": "波多江 祐介",
+      "nameKana": "はたえ ゆうすけ",
+      "district": "筑紫野市",
+      "party": "自由民主党福岡県議団",
+      "termCount": 1,
+      "committees": [
+        "県土整備委員会（副委員長）",
+        "国際化・多文化共生社会調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/hatae-yusuke.html"
+    },
+    {
+      "slug": "hanada-naohiko",
+      "name": "花田 尚彦",
+      "nameKana": "はなだ なおひこ",
+      "district": "宮若市・鞍手郡",
+      "party": "自由民主党福岡県議団",
+      "termCount": 2,
+      "committees": [
+        "県土整備委員会（委員長）",
+        "国際化・多文化共生社会調査特別委員会（副委員長）"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/hanada-naohiko.html"
+    },
+    {
+      "slug": "hayashi-taisuke",
+      "name": "林 泰輔",
+      "nameKana": "はやし たいすけ",
+      "district": "朝倉市・朝倉郡",
+      "party": "一沐会",
+      "termCount": 1,
+      "committees": [
+        "一沐会代表",
+        "農林水産委員会",
+        "ワンヘルス・地方分権等調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/hayashi-taisuke.html"
+    },
+    {
+      "slug": "haraguchi-kensei",
+      "name": "原口 剣生",
+      "nameKana": "はらぐち けんせい",
+      "district": "久留米市・うきは市",
+      "party": "洗心会",
+      "termCount": 7,
+      "committees": [
+        "洗心会会長",
+        "県土整備委員会",
+        "スポーツ立県調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/haraguchi-kensei.html"
+    },
+    {
+      "slug": "harada-hiroshi",
+      "name": "原田 博史",
+      "nameKana": "はらだ ひろし",
+      "district": "北九州市小倉北区",
+      "party": "県民の声ふくおか",
+      "termCount": 5,
+      "committees": [
+        "県民の声ふくおか代表",
+        "総務企画地域振興委員会",
+        "空港・交通インフラ調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/harada-hiroshi.html"
+    },
+    {
+      "slug": "haratake-iwami",
+      "name": "原竹 岩海",
+      "nameKana": "はらたけ いわみ",
+      "district": "筑紫野市",
+      "party": "県政PLUS県議団",
+      "termCount": 6,
+      "committees": ["農林水産委員会", "再生可能エネルギー等調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/haratake-iwami.html"
+    },
+    {
+      "slug": "haranaka-masashi",
+      "name": "原中 誠志",
+      "nameKana": "はらなか まさし",
+      "district": "福岡市中央区",
+      "party": "県政PLUS県議団",
+      "termCount": 4,
+      "committees": ["商工労働委員会", "再生可能エネルギー等調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/haranaka-masashi.html"
+    },
+    {
+      "slug": "higuchi-akira",
+      "name": "樋口 明",
+      "nameKana": "ひぐち あきら",
+      "district": "福岡市南区",
+      "party": "自由民主党福岡県議団",
+      "termCount": 6,
+      "committees": ["警察委員会", "国際化・多文化共生社会調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/higuchi-akira.html"
+    },
+    {
+      "slug": "fukuchi-sachiko",
+      "name": "福地 幸子",
+      "nameKana": "ふくち さちこ",
+      "district": "宗像市",
+      "party": "桜和会",
+      "termCount": 1,
+      "committees": [
+        "桜和会代表",
+        "建築都市委員会",
+        "国際化・多文化共生社会調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/fukuchi-sachiko.html"
+    },
+    {
+      "slug": "hori-daisuke",
+      "name": "堀 大助",
+      "nameKana": "ほり だいすけ",
+      "district": "行橋市",
+      "party": "新政会福岡県議団",
+      "termCount": 4,
+      "committees": ["商工労働委員会", "空港・交通インフラ調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/hori-daisuke.html"
+    },
+    {
+      "slug": "matsushita-masaharu",
+      "name": "松下 正治",
+      "nameKana": "まつした まさはる",
+      "district": "北九州市八幡西区",
+      "party": "公明党福岡県議団",
+      "termCount": 4,
+      "committees": [
+        "文教委員会",
+        "再生可能エネルギー等調査特別委員会（副委員長）"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/matsushita-masaharu.html"
+    },
+    {
+      "slug": "matsumoto-kunihiro",
+      "name": "松本 國寛",
+      "nameKana": "まつもと くにひろ",
+      "district": "遠賀郡",
+      "party": "国観会",
+      "termCount": 7,
+      "committees": [
+        "国観会代表",
+        "農林水産委員会",
+        "子育て支援・人財育成調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/matsumoto-kunihiro.html"
+    },
+    {
+      "slug": "miyagawa-souichiro",
+      "name": "宮川 宗一郎",
+      "nameKana": "みやがわ そういちろう",
+      "district": "福岡市城南区",
+      "party": "自由民主党福岡県議団",
+      "termCount": 1,
+      "committees": [
+        "議会運営委員会",
+        "建築都市委員会（副委員長）",
+        "子育て支援・人財育成調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/miyagawa-souichiro.html"
+    },
+    {
+      "slug": "miyahara-shinichi",
+      "name": "宮原 伸一",
+      "nameKana": "みやはら しんいち",
+      "district": "太宰府市",
+      "party": "自由民主党福岡県議団",
+      "termCount": 1,
+      "committees": [
+        "警察委員会（副委員長）",
+        "国際化・多文化共生社会調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/miyahara-shinichi.html"
+    },
+    {
+      "slug": "muroya-mika",
+      "name": "室屋 美香",
+      "nameKana": "むろや みか",
+      "district": "春日市",
+      "party": "県民の声ふくおか",
+      "termCount": 1,
+      "committees": [
+        "建築都市委員会",
+        "再生可能エネルギー等調査特別委員会（副委員長）"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/muroya-mika.html"
+    },
+    {
+      "slug": "moriya-masato",
+      "name": "守谷 正人",
+      "nameKana": "もりや まさと",
+      "district": "福岡市城南区",
+      "party": "国民民主党県議団",
+      "termCount": 5,
+      "committees": ["警察委員会", "スポーツ立県調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/moriya-masato.html"
+    },
+    {
+      "slug": "yamamoto-kouichi",
+      "name": "山本 耕一",
+      "nameKana": "やまもと こういち",
+      "district": "北九州市若松区",
+      "party": "県民の声ふくおか",
+      "termCount": 2,
+      "committees": ["県土整備委員会", "子育て支援・人財育成調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/yamamoto-kouichi.html"
+    },
+    {
+      "slug": "yokoo-masanori",
+      "name": "横尾 政則",
+      "nameKana": "よこお まさのり",
+      "district": "小郡市・三井郡",
+      "party": "自由民主党福岡県議団",
+      "termCount": 1,
+      "committees": [
+        "商工労働委員会（副委員長）",
+        "再生可能エネルギー等調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/yokoo-masanori.html"
+    },
+    {
+      "slug": "yoshioka-reiko",
+      "name": "吉岡 玲子",
+      "nameKana": "よしおか れいこ",
+      "district": "福岡市西区",
+      "party": "県政PLUS県議団",
+      "termCount": 1,
+      "committees": [
+        "議会運営委員会",
+        "厚生環境委員会",
+        "子育て支援・人財育成調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/yoshioka-reiko.html"
+    },
+    {
+      "slug": "yoshida-kenichirou",
+      "name": "吉田 健一朗",
+      "nameKana": "よしだ けんいちろう",
+      "district": "古賀市",
+      "party": "自由民主党福岡県議団",
+      "termCount": 2,
+      "committees": [
+        "総務企画地域振興委員会（委員長）",
+        "再生可能エネルギー等調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/yoshida-kenichirou.html"
+    },
+    {
+      "slug": "yoshida-kouichi",
+      "name": "吉田 浩一",
+      "nameKana": "よしだ こういち",
+      "district": "福津市",
+      "party": "自由民主党福岡県議団",
+      "termCount": 2,
+      "committees": [
+        "農林水産委員会（委員長）",
+        "再生可能エネルギー等調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/yoshida-kouichi.html"
+    },
+    {
+      "slug": "yoshimatsu-motoaki",
+      "name": "吉松 源昭",
+      "nameKana": "よしまつ もとあき",
+      "district": "糟屋郡",
+      "party": "自由と繁栄の会",
+      "termCount": 7,
+      "committees": [
+        "自由と繁栄の会会長",
+        "県土整備委員会",
+        "子育て支援・人財育成調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/yoshimatsu-motoaki.html"
+    },
+    {
+      "slug": "ryuu-kazuhiko",
+      "name": "笠 和彦",
+      "nameKana": "りゅう かずひこ",
+      "district": "福岡市中央区",
+      "party": "自由民主党福岡県議団",
+      "termCount": 2,
+      "committees": [
+        "厚生環境委員会",
+        "空港・交通インフラ調査特別委員会（副委員長）"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/ryuu-kazuhiko.html"
+    },
+    {
+      "slug": "watanabe-katsumasa",
+      "name": "渡辺 勝将",
+      "nameKana": "わたなべ かつまさ",
+      "district": "那珂川市",
+      "party": "自由民主党福岡県議団",
+      "termCount": 3,
+      "committees": [
+        "自由民主党福岡県議団会長",
+        "文教委員会",
+        "スポーツ立県調査特別委員会"
+      ],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/watanabe-katsumasa.html"
+    },
+    {
+      "slug": "watanabe-miho",
+      "name": "渡辺 美穂",
+      "nameKana": "わたなべ みほ",
+      "district": "太宰府市",
+      "party": "県民の声ふくおか",
+      "termCount": 3,
+      "committees": ["農林水産委員会", "再生可能エネルギー等調査特別委員会"],
+      "officialUrl": "https://www.gikai.pref.fukuoka.lg.jp/site/giin/watanabe-miho.html"
+    }
+  ]
+}

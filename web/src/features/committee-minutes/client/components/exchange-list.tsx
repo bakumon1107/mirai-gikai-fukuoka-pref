@@ -1,7 +1,11 @@
+import Link from "next/link";
+import { Fragment } from "react";
 import type { CommitteeExchange } from "../../shared/types";
 
 type Props = {
   exchanges: CommitteeExchange[];
+  /** 氏名 → 議員ページのスラッグ。ある人だけリンクにする */
+  memberSlugs?: Record<string, string>;
 };
 
 function Label({ children, tone }: { children: string; tone: "q" | "a" }) {
@@ -19,7 +23,7 @@ function Label({ children, tone }: { children: string; tone: "q" | "a" }) {
 }
 
 /** 議題の主な質疑を「問・答」の組で並べる。答弁のないものは「意見」として出す */
-export function ExchangeList({ exchanges }: Props) {
+export function ExchangeList({ exchanges, memberSlugs = {} }: Props) {
   if (exchanges.length === 0) return null;
 
   return (
@@ -36,9 +40,21 @@ export function ExchangeList({ exchanges }: Props) {
               <div>
                 {exchange.questioners.length > 0 && (
                   <p className="text-xs leading-6 text-mirai-text-secondary">
-                    {exchange.questioners
-                      .map((name) => `${name} 議員`)
-                      .join("・")}
+                    {exchange.questioners.map((name, i) => (
+                      <Fragment key={name}>
+                        {i > 0 && "・"}
+                        {memberSlugs[name] ? (
+                          <Link
+                            href={`/members/${memberSlugs[name]}`}
+                            className="underline decoration-dotted underline-offset-2 hover:text-primary-accent"
+                          >
+                            {name} 議員
+                          </Link>
+                        ) : (
+                          `${name} 議員`
+                        )}
+                      </Fragment>
+                    ))}
                   </p>
                 )}
                 <p className="font-medium text-mirai-text">

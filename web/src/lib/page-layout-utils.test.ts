@@ -62,6 +62,8 @@ describe("isWidePage", () => {
     "/budget",
     "/budget/r8-budget",
     "/hyakujo",
+    "/members",
+    "/members/yamada-taro",
   ])("returns true for list and detail pages: %s", (pathname) => {
     expect(isWidePage(pathname)).toBe(true);
   });

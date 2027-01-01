@@ -88,8 +88,8 @@ describe("リダイレクト先での現在地（回帰）", () => {
 });
 
 describe("ナビ項目の定義", () => {
-  it("PCは通常6項目（百条委特設ON時は7項目）", () => {
-    expect(PC_NAV_ITEMS).toHaveLength(ENABLE_HYAKUJO_SPECIAL ? 7 : 6);
+  it("PCは通常7項目（百条委特設ON時は8項目）", () => {
+    expect(PC_NAV_ITEMS).toHaveLength(ENABLE_HYAKUJO_SPECIAL ? 8 : 7);
   });
 
   it("スマホは通常5枠（百条委特設ON時は6枠）", () => {
@@ -118,6 +118,8 @@ describe("ナビ項目の定義", () => {
       "/press-conferences/2026-09-02",
       "/budget",
       "/budget/r8-6",
+      "/members",
+      "/members/yamada-taro",
       "/search",
       "/faq",
       "/jimu-jigyo",

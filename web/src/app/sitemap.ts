@@ -3,6 +3,7 @@ import { getBills } from "@/features/bills/server/loaders/get-bills";
 import { ENABLE_HYAKUJO_SPECIAL } from "@/features/hyakujo/shared/config";
 import { getAllJimuJigyoIds } from "@/features/jimu-jigyo/server/loaders/load-jimu-jigyo-detail";
 import { YEAR_METADATA } from "@/features/jimu-jigyo/server/loaders/load-jimu-jigyo-list";
+import { MEMBERS } from "@/features/members/shared/data/members";
 import { env } from "@/lib/env";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -61,6 +62,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           },
         ]
       : []),
+    ...["/members", ...MEMBERS.map((m) => `/members/${m.slug}`)].map(
+      (path) => ({
+        url: `${baseUrl}${path}`,
+        lastModified: new Date(),
+        changeFrequency: "weekly" as const,
+        priority: 0.6,
+      })
+    ),
     ...billUrls,
     ...jimuJigyoUrls,
   ];

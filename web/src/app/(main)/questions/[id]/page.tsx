@@ -15,6 +15,7 @@ import {
   shouldGroupTopics,
 } from "@/features/general-questions/shared/utils/group-question-topics";
 import { questionTypeLabel } from "@/features/general-questions/shared/utils/question-type-label";
+import { MemberPageLink } from "@/features/members/server/components/member-page-link";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -76,6 +77,7 @@ export default async function GeneralQuestionDetailPage({ params }: Props) {
           )}
           {typeLabel}　｜　第{question.session_day}日
         </p>
+        <MemberPageLink name={question.questioner_name} />
       </div>
 
       {question.summary && (

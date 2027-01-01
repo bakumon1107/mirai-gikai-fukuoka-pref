@@ -14,10 +14,12 @@ import { ExchangeList } from "./exchange-list";
 
 type Props = {
   topics: CommitteeTopicWithExchanges[];
+  /** 氏名 → 議員ページのスラッグ */
+  memberSlugs: Record<string, string>;
 };
 
 /** 会議の議題と主な質疑。質問した議員が2人以上いれば、議員で絞り込める */
-export function MeetingTopics({ topics }: Props) {
+export function MeetingTopics({ topics, memberSlugs }: Props) {
   const [selected, setSelected] = useState<string | null>(null);
   const questioners = countQuestioners(topics);
   const visibleTopics = filterTopicsByQuestioner(topics, selected);
@@ -92,7 +94,10 @@ export function MeetingTopics({ topics }: Props) {
               )}
               {topic.exchanges.length > 0 && (
                 <div className="mt-4 sm:pl-9">
-                  <ExchangeList exchanges={topic.exchanges} />
+                  <ExchangeList
+                    exchanges={topic.exchanges}
+                    memberSlugs={memberSlugs}
+                  />
                 </div>
               )}
               {topic.speakers.length > 0 && (

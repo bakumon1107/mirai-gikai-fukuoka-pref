@@ -1,5 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { MEMBERS } from "@/features/members/shared/data/members";
+import { buildMemberSlugs } from "@/features/members/shared/utils/member-utils";
 import type { GeneralQuestion } from "../../shared/types";
 import {
   groupQuestionsByMember,
@@ -11,9 +13,21 @@ import { questionMetaLabel } from "../../shared/utils/question-type-label";
 const MAX_TOPICS = 4;
 
 function MemberCard({ member }: { member: MemberQuestions }) {
+  const slug = buildMemberSlugs(MEMBERS, [member.name])[member.name];
   return (
     <div className="flex flex-col rounded-xl border border-border bg-card">
-      <h3 className="px-4 pt-4 font-bold text-mirai-text">{member.name}議員</h3>
+      <h3 className="px-4 pt-4 font-bold text-mirai-text">
+        {slug ? (
+          <Link
+            href={`/members/${slug}`}
+            className="underline decoration-dotted underline-offset-4 hover:text-primary-accent"
+          >
+            {member.name}議員
+          </Link>
+        ) : (
+          `${member.name}議員`
+        )}
+      </h3>
       <div className="flex flex-1 flex-col divide-y divide-border">
         {member.questions.map((question) => {
           const rest = question.topics.length - MAX_TOPICS;
