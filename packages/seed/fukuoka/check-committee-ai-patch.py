@@ -24,6 +24,7 @@ Usage:
     （次の発言の中身が混ざっているサイン）
   - simpleText・要約の数値（10以上）が原文の数値に見当たらない
   - 主な質疑の数値（10以上）が、根拠の発言に見当たらない
+  - 主な質疑の根拠に、委員の発言が1つもない（質問した議員の名前が付かない）
   - 会議全体の要約が4文以上
 """
 
@@ -174,6 +175,8 @@ def check_exchanges(patch, speeches, ranges):
             if not isinstance(src, list) or not src or any(not is_int(v) or v not in speeches for v in src):
                 errors.append(f"{where}: sourceVoiceNos がない・存在しない発言番号がある: {src}")
                 continue
+            if not any(speeches[v].get("speakerType") == "member" for v in src):
+                warnings.append(f"{where}: 根拠の発言 {src} に委員の発言がない（質問した議員の名前が付かない。委員長の意見なら問題ない）")
             if ranges[order]:
                 start, end = ranges[order]
                 outside = [v for v in src if not start <= v <= end]

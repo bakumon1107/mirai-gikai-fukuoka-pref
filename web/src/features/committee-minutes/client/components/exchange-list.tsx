@@ -1,4 +1,3 @@
-import "server-only";
 import type { CommitteeExchange } from "../../shared/types";
 
 type Props = {
@@ -34,7 +33,18 @@ export function ExchangeList({ exchanges }: Props) {
           >
             <div className="flex gap-2">
               <Label tone="q">{exchange.answer ? "問" : "意見"}</Label>
-              <p className="font-medium text-mirai-text">{exchange.question}</p>
+              <div>
+                {exchange.questioners.length > 0 && (
+                  <p className="text-xs leading-6 text-mirai-text-secondary">
+                    {exchange.questioners
+                      .map((name) => `${name} 議員`)
+                      .join("・")}
+                  </p>
+                )}
+                <p className="font-medium text-mirai-text">
+                  {exchange.question}
+                </p>
+              </div>
             </div>
             {exchange.answer && (
               <div className="flex gap-2">

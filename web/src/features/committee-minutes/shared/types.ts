@@ -3,6 +3,8 @@ export type CommitteeExchange = {
   question: string;
   /** 答弁の要約。null は答弁を伴わない意見・要望 */
   answer: string | null;
+  /** 質問・意見を述べた議員の氏名。議事録から確かめられないときは空 */
+  questioners: string[];
 };
 
 /** 会議内の1議題 */
@@ -40,7 +42,12 @@ export type CommitteeMeetingSummary = {
 
 /** 委員会の開催1回分（詳細用・議題ごとの主な質疑つき） */
 export type CommitteeMeetingDetail = Omit<CommitteeMeetingSummary, "topics"> & {
-  topics: (CommitteeMeetingTopic & { exchanges: CommitteeExchange[] })[];
+  topics: CommitteeTopicWithExchanges[];
+};
+
+/** 主な質疑つきの議題 */
+export type CommitteeTopicWithExchanges = CommitteeMeetingTopic & {
+  exchanges: CommitteeExchange[];
 };
 
 /** 委員会（アーカイブの単位） */
