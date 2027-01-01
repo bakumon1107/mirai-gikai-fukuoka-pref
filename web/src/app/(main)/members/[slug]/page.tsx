@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
-import { MemberDetailView } from "@/features/members/server/components/member-detail-view";
-import { getMemberActivity } from "@/features/members/server/loaders/get-member-activity";
+import { MemberPage } from "@/features/members/server/components/member-page";
 import { MEMBERS } from "@/features/members/shared/data/members";
 
 export const dynamic = "force-dynamic";
@@ -23,16 +21,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function MemberPage({ params }: Props) {
+export default async function Page({ params }: Props) {
   const { slug } = await params;
-  const member = MEMBERS.find((m) => m.slug === slug);
-  if (!member) notFound();
-
-  const activity = await getMemberActivity(member.name);
 
   return (
     <Container wide className="py-8">
-      <MemberDetailView member={member} {...activity} />
+      <MemberPage slug={slug} />
     </Container>
   );
 }
