@@ -26,6 +26,7 @@ import {
   mergeSimpleTexts,
   type Speech,
 } from "./parse-committee-minutes";
+import { resolveQuestioners } from "./resolve-questioners";
 
 const TARGET_YEAR = 2026;
 
@@ -43,7 +44,7 @@ type AiPatch = {
   topicSummaries: { topicOrder: number; summary: string }[];
   // 発言ごとの言い換え（旧形式）。新しいパッチには含めない
   speechSimpleTexts?: { voiceNo: number; simpleText: string }[];
-  // 議題ごとの主な質疑。sourceVoiceNos は検査用の根拠でDBには入れない
+  // 議題ごとの主な質疑。sourceVoiceNos は検査と、質問した議員の特定に使う（DBには入れない）
   topicExchanges?: {
     topicOrder: number;
     exchanges: {
@@ -188,10 +189,17 @@ async function main(): Promise<void> {
     // 主な質疑。議題の行（手動議題を含む）ができたあとに入れる
     let exchangeCount = 0;
     for (const topic of patch.topicExchanges ?? []) {
-      const exchanges = topic.exchanges.map(({ question, answer }) => ({
-        question,
-        answer,
-      }));
+      const exchanges = topic.exchanges.map(
+        ({ question, answer, sourceVoiceNos }) => {
+          const questioners = resolveQuestioners(speeches, sourceVoiceNos);
+          if (questioners.length === 0) {
+            console.warn(
+              `質問した議員が分かりません（名前なしで反映）: DocumentID=${patch.documentId}, 議題${topic.topicOrder}「${question}」`
+            );
+          }
+          return { question, answer, questioners };
+        }
+      );
       const { data: updated, error: exchangesError } = await supabase
         .from("committee_meeting_topics")
         .update({ exchanges })

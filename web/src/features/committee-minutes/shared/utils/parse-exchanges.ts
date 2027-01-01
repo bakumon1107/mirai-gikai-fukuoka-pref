@@ -11,6 +11,7 @@ function toText(value: unknown): string | null {
  *
  * マイグレーション適用前は undefined が来るため、配列でなければ空として扱う。
  * 質問文のない要素は表示できないので捨てる。答弁のないものは意見・要望。
+ * 議員名（questioners）は後から足した項目なので、なければ空にする。
  */
 export function parseExchanges(value: unknown): CommitteeExchange[] {
   if (!Array.isArray(value)) return [];
@@ -18,10 +19,16 @@ export function parseExchanges(value: unknown): CommitteeExchange[] {
   const exchanges: CommitteeExchange[] = [];
   for (const item of value) {
     if (typeof item !== "object" || item === null) continue;
-    const { question, answer } = item as Record<string, unknown>;
+    const { question, answer, questioners } = item as Record<string, unknown>;
     const questionText = toText(question);
     if (!questionText) continue;
-    exchanges.push({ question: questionText, answer: toText(answer) });
+    exchanges.push({
+      question: questionText,
+      answer: toText(answer),
+      questioners: Array.isArray(questioners)
+        ? questioners.flatMap((name) => toText(name) ?? [])
+        : [],
+    });
   }
   return exchanges;
 }
