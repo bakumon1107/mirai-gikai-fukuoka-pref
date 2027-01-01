@@ -90,7 +90,7 @@ export default async function BudgetListPage({ params }: BudgetListPageProps) {
   const fiscalYear = toFiscalYearLabel(session.name);
 
   return (
-    <Container className="py-10 pb-28">
+    <Container clearHeader className="py-10 pb-28">
       <div className="mb-8">
         {gaiyouStyle ? (
           <>

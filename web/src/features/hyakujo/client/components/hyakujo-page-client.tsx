@@ -110,7 +110,7 @@ export function HyakujoPageClient({
   };
 
   return (
-    <div className="mx-auto max-w-5xl overflow-x-clip px-4 pb-16 pt-6 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-5xl overflow-x-clip px-4 pb-16 pt-24 sm:px-6 md:pt-6 lg:px-8">
       {/* ヒーロー＆導入エリア */}
       <div className="space-y-4">
         <Breadcrumb

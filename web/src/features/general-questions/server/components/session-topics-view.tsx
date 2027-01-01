@@ -179,7 +179,7 @@ function CategorySection({ group }: { group: TopicGroup }) {
         </div>
         <h2 className={`font-bold ${style.text}`}>{group.categoryLabel}</h2>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2 pc:grid-cols-3">
         {group.entries.map((entry, i) => (
           <TopicCard key={`${entry.title}-${i}`} entry={entry} style={style} />
         ))}
