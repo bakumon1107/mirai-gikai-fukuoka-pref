@@ -49,6 +49,12 @@ describe("isWidePage", () => {
     expect(isWidePage("/")).toBe(true);
   });
 
+  it("returns true only for the questions list under a session", () => {
+    expect(isWidePage("/sessions/r8-6/questions")).toBe(true);
+    expect(isWidePage("/sessions/r8-6/bills")).toBe(false);
+    expect(isWidePage("/sessions")).toBe(false);
+  });
+
   it("returns false for bills and budget pages", () => {
     expect(isWidePage("/bills/abc-123")).toBe(false);
     expect(isWidePage("/budget/r8")).toBe(false);

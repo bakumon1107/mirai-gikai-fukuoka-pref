@@ -53,7 +53,7 @@ export default async function GeneralQuestionDetailPage({ params }: Props) {
   const typeLabel = questionTypeLabel(question.question_type);
 
   return (
-    <Container className="py-8 max-w-2xl">
+    <Container clearHeader className="py-8 max-w-2xl">
       <div className="mb-4">
         <Link
           href={backHref}
