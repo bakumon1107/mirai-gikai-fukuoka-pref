@@ -241,7 +241,8 @@ export function mergeAndSortRssItems(
   );
 
   for (const item of sorted) {
-    const normalizedTitle = item.title.replace(/\s+/g, "");
+    // 配信元により括弧や記号の全角・半角が異なるため、揃えてから比較する
+    const normalizedTitle = item.title.normalize("NFKC").replace(/\s+/g, "");
     if (seenUrls.has(item.url) || seenTitles.has(normalizedTitle)) {
       continue;
     }

@@ -141,4 +141,26 @@ describe("mergeAndSortRssItems", () => {
 
     expect(result.map((i) => i.title)).toEqual(["記事B", "記事A"]);
   });
+
+  it.each([
+    ["丸括弧と空白", "歪んだ構造 (FRIDAY)", "歪んだ構造（FRIDAY）"],
+    [
+      "カギ括弧・中点・疑問符",
+      "「記憶にない」シャンパン・ワイン?",
+      "｢記憶にない｣シャンパン･ワイン？",
+    ],
+  ])("%sの全角・半角だけが違う見出しは1件にまとめ、表記は変えない", (_label, first, second) => {
+    const base = {
+      media: "報道各社",
+      mediaKey: "other" as const,
+      publishedAt: "2026-12-29T02:00:43.000Z",
+      dateLabel: "2026/12/29 11:00",
+    };
+    const result = mergeAndSortRssItems([
+      { ...base, id: "1", title: first, url: "https://example.com/1" },
+      { ...base, id: "2", title: second, url: "https://example.com/2" },
+    ]);
+
+    expect(result.map((i) => i.title)).toEqual([first]);
+  });
 });
