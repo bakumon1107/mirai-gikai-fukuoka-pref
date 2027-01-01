@@ -165,7 +165,7 @@ export function HyakujoPageClient({
         {/* 開催回タブセレクター（横スクロールなしの折り返しグリッド） */}
         <section
           aria-label="開催回の選択"
-          className="pc:sticky pc:top-28 pc:self-start"
+          className="pc:sticky pc:top-28 pc:max-h-[calc(100dvh-8rem)] pc:self-start pc:overflow-y-auto pc:p-px"
         >
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 pc:grid-cols-2">
             {sessions.map((session) => {
@@ -199,7 +199,7 @@ export function HyakujoPageClient({
                       </span>
                     )}
                   </span>
-                  <span className="line-clamp-1 w-full text-xs font-bold text-mirai-text sm:text-sm">
+                  <span className="line-clamp-1 w-full text-xs font-bold text-mirai-text sm:text-sm pc:line-clamp-2 pc:text-xs">
                     {session.shortTitle}
                   </span>
                   <span className="w-full text-[11px] font-normal text-mirai-text-muted">
