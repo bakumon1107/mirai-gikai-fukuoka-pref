@@ -23,7 +23,7 @@ export function PastSessionsSection({
   const visibleBudgetSessions = budgetSessions.slice(0, MAX_VISIBLE_SESSIONS);
 
   return (
-    <section className="flex flex-col gap-8">
+    <section className="grid gap-8 pc:grid-cols-2 pc:gap-12">
       {/* 過去の定例会 */}
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">

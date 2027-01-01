@@ -26,7 +26,8 @@ export function DesktopNav() {
             href={item.href}
             aria-current={isActive ? "page" : undefined}
             className={cn(
-              "rounded-full px-4 py-2.5 text-sm whitespace-nowrap transition-colors",
+              // 1000〜1400px は説明の切り替えスイッチと並ぶと窮屈なため、余白を詰める
+              "rounded-full px-2 pcl:px-4 py-2.5 text-sm whitespace-nowrap transition-colors",
               isActive
                 ? // 紫のベタ塗り＋白文字は使わない（設計書 2.2節の原則1）
                   "bg-pref-pill-bg text-pref-pill-text font-medium"
