@@ -23,14 +23,14 @@ export function PressConferenceArchiveSection({ pressConferences }: Props) {
         </p>
       </div>
 
-      <ul className="flex flex-col divide-y divide-mirai-border">
+      <ul className="grid divide-y divide-mirai-border pc:grid-cols-3 pc:gap-x-8 pc:divide-y-0">
         {pressConferences.map((pc) => {
           const formattedDate = new Date(pc.heldAt).toLocaleDateString(
             "ja-JP",
             { year: "numeric", month: "long", day: "numeric" }
           );
           return (
-            <li key={pc.id}>
+            <li key={pc.id} className="border-mirai-border pc:border-b">
               <Link
                 href={`/press-conferences/${pc.slug}`}
                 className="flex items-center justify-between py-4 px-2 hover:bg-mirai-surface-grouped rounded-lg transition-colors group"

@@ -1,4 +1,3 @@
-import { Container } from "@/components/layouts/container";
 import { About } from "@/components/top/about";
 import { TopHero } from "@/features/top-hero/server/components/top-hero";
 import { loadTopHeroData } from "@/features/top-hero/server/loaders/load-top-hero-data";
@@ -83,44 +82,48 @@ export default async function Home() {
         isInSession={sectionsData.isBillSessionInSession}
       />
 
-      {/* 過去の定例会セクション（Archive） */}
+      {/* 過去の定例会セクション（Archive）。ここから下も、左右の余白は上の各段（mx-4 pc:mx-16）に揃える */}
       <div className="bg-mirai-surface-muted py-10">
-        <Container>
+        <div className="mx-4 pc:mx-16">
           <PastSessionsSection
             sessions={pastSessions}
             budgetSessions={budgetSessions}
           />
-        </Container>
+        </div>
       </div>
 
       {/* 知事記者会見アーカイブセクション */}
       {pressConferences.length > 0 && (
         <div className="bg-white py-10">
-          <Container>
+          <div className="mx-4 pc:mx-16">
             <PressConferenceArchiveSection
               pressConferences={pressConferences}
             />
-          </Container>
+          </div>
         </div>
       )}
 
       {/* 事務事業評価セクション（Archive） */}
       <div className="bg-mirai-surface-muted py-10">
-        <Container>
+        <div className="mx-4 pc:mx-16">
           <JimuJigyoArchiveSection />
-        </Container>
+        </div>
       </div>
 
-      <Container>
-        {/* みらい議会とは セクション */}
-        <About />
+      <div className="mx-4 pc:mx-16 pc:grid pc:grid-cols-2 pc:gap-16">
+        <div>
+          {/* みらい議会とは セクション */}
+          <About />
 
-        {/* チームみらいについて セクション */}
-        <TeamMirai />
+          {/* チームみらいについて セクション */}
+          <TeamMirai />
+        </div>
 
         {/* 免責事項 */}
-        <BillDisclaimer />
-      </Container>
+        <div className="pc:pt-6">
+          <BillDisclaimer />
+        </div>
+      </div>
 
       {/* チャット機能。議案の取得は HomeChatSection の中に閉じてあるので、
           無効な間は取得も走らない */}
