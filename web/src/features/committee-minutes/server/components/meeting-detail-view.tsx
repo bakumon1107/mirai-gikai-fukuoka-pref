@@ -1,6 +1,7 @@
 import "server-only";
 import { ArrowLeft, CalendarDays, ExternalLink, Users } from "lucide-react";
 import Link from "next/link";
+import { PageToc, SidebarLayout } from "@/components/layouts/sidebar-layout";
 import type { CommitteeMeetingDetail } from "../../shared/types";
 import { getCommitteeTypeLabel } from "../../shared/utils/committee-type";
 import { formatJapaneseDate } from "../../shared/utils/format-japanese-date";
@@ -47,54 +48,72 @@ export function MeetingDetailView({ meeting }: Props) {
           </p>
         </div>
       ) : (
-        <section className="flex flex-col gap-4">
-          <h2 className="text-lg font-bold text-mirai-text">
-            この日に話し合われた議題
-          </h2>
-          <ol className="flex flex-col gap-4">
-            {meeting.topics.map((topic) => (
-              <li
-                key={topic.id}
-                id={`topic-${topic.topicOrder}`}
-                className="scroll-mt-24 rounded-2xl border-l-4 border-primary bg-white shadow-sm px-5 py-4"
-              >
-                <div className="flex items-start gap-3">
-                  <span className="flex-shrink-0 mt-0.5 w-6 h-6 rounded-full bg-mirai-gradient-start text-primary-accent text-xs font-bold flex items-center justify-center">
-                    {topic.topicOrder}
-                  </span>
-                  <h3 className="font-bold text-mirai-text leading-relaxed">
-                    {topic.title}
-                  </h3>
-                </div>
-                {topic.summary && (
-                  <p className="mt-2 sm:pl-9 text-sm text-mirai-text-secondary leading-relaxed">
-                    {topic.summary}
-                  </p>
-                )}
-                {topic.exchanges.length > 0 && (
-                  <div className="mt-4 sm:pl-9">
-                    <ExchangeList exchanges={topic.exchanges} />
+        <SidebarLayout
+          sidebar={
+            meeting.topics.length > 1 && (
+              <PageToc
+                title="この日の議題"
+                items={meeting.topics.map((topic) => ({
+                  id: `topic-${topic.topicOrder}`,
+                  label: `${topic.topicOrder}. ${topic.title}`,
+                  note:
+                    topic.exchanges.length > 0
+                      ? `質疑${topic.exchanges.length}件`
+                      : undefined,
+                }))}
+              />
+            )
+          }
+        >
+          <section className="flex flex-col gap-4">
+            <h2 className="text-lg font-bold text-mirai-text">
+              この日に話し合われた議題
+            </h2>
+            <ol className="flex flex-col gap-4">
+              {meeting.topics.map((topic) => (
+                <li
+                  key={topic.id}
+                  id={`topic-${topic.topicOrder}`}
+                  className="scroll-mt-28 rounded-2xl border-l-4 border-primary bg-white shadow-sm px-5 py-4"
+                >
+                  <div className="flex items-start gap-3">
+                    <span className="flex-shrink-0 mt-0.5 w-6 h-6 rounded-full bg-mirai-gradient-start text-primary-accent text-xs font-bold flex items-center justify-center">
+                      {topic.topicOrder}
+                    </span>
+                    <h3 className="font-bold text-mirai-text leading-relaxed">
+                      {topic.title}
+                    </h3>
                   </div>
-                )}
-                {topic.speakers.length > 0 && (
-                  <div className="mt-3 sm:pl-9 flex items-start gap-1.5">
-                    <Users className="mt-1 w-3.5 h-3.5 shrink-0 text-mirai-text-muted" />
-                    <div className="flex flex-wrap gap-1.5">
-                      {topic.speakers.map((s) => (
-                        <span
-                          key={s.label}
-                          className="rounded-full bg-mirai-surface-grouped px-2.5 py-0.5 text-xs text-mirai-text-secondary"
-                        >
-                          {s.label}
-                        </span>
-                      ))}
+                  {topic.summary && (
+                    <p className="mt-2 sm:pl-9 text-sm text-mirai-text-secondary leading-relaxed">
+                      {topic.summary}
+                    </p>
+                  )}
+                  {topic.exchanges.length > 0 && (
+                    <div className="mt-4 sm:pl-9">
+                      <ExchangeList exchanges={topic.exchanges} />
                     </div>
-                  </div>
-                )}
-              </li>
-            ))}
-          </ol>
-        </section>
+                  )}
+                  {topic.speakers.length > 0 && (
+                    <div className="mt-3 sm:pl-9 flex items-start gap-1.5">
+                      <Users className="mt-1 w-3.5 h-3.5 shrink-0 text-mirai-text-muted" />
+                      <div className="flex flex-wrap gap-1.5">
+                        {topic.speakers.map((s) => (
+                          <span
+                            key={s.label}
+                            className="rounded-full bg-mirai-surface-grouped px-2.5 py-0.5 text-xs text-mirai-text-secondary"
+                          >
+                            {s.label}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </section>
+        </SidebarLayout>
       )}
 
       <div className="rounded-2xl border border-mirai-border bg-white p-5">

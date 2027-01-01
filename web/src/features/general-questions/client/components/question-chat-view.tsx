@@ -2,6 +2,7 @@
 
 import { MessageCircle, User } from "lucide-react";
 import type { GeneralQuestionTopic } from "../../shared/types";
+import { questionTopicAnchor } from "../../shared/utils/build-question-toc";
 
 function ChatBubbleQuestion({ text }: { text: string }) {
   return (
@@ -45,13 +46,22 @@ function ChatBubbleAnswer({
 
 interface QuestionChatViewProps {
   topics: GeneralQuestionTopic[];
+  /** 目次の移動先として項目ごとに id を付ける */
+  withAnchors?: boolean;
 }
 
-export function QuestionChatView({ topics }: QuestionChatViewProps) {
+export function QuestionChatView({
+  topics,
+  withAnchors = false,
+}: QuestionChatViewProps) {
   return (
     <div className="flex flex-col gap-8">
       {topics.map((topic, i) => (
-        <div key={`${topic.title}-${i}`} className="flex flex-col gap-3">
+        <div
+          key={`${topic.title}-${i}`}
+          id={withAnchors ? questionTopicAnchor(i) : undefined}
+          className="flex scroll-mt-28 flex-col gap-3"
+        >
           <p className="text-center text-xs font-medium text-mirai-text-secondary bg-mirai-surface-muted rounded-full px-3 py-1 mx-auto">
             {topic.title}
           </p>

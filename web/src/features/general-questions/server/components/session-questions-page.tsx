@@ -1,6 +1,6 @@
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
-import { WideContainer } from "@/components/layouts/container";
+import { Container } from "@/components/layouts/container";
 import { Button } from "@/components/ui/button";
 import type { GeneralQuestion } from "../../shared/types";
 import type { QuestionsView } from "../../shared/utils/group-questions-by-member";
@@ -27,7 +27,7 @@ export function SessionQuestionsPage({
   view,
 }: SessionQuestionsPageProps) {
   return (
-    <WideContainer className="py-8">
+    <Container wide className="py-8">
       <Link
         href="/"
         className="mb-4 inline-flex items-center gap-1 text-sm text-mirai-text-secondary hover:text-mirai-text"
@@ -70,6 +70,6 @@ export function SessionQuestionsPage({
           <SessionTopicsView questions={questions} />
         )}
       </div>
-    </WideContainer>
+    </Container>
   );
 }

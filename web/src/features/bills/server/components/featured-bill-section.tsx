@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { hasBillDetailPage } from "../../shared/utils/has-bill-detail-page";
-import type { BillWithContent } from "../../shared/types";
 import { BillCard } from "../../client/components/bill-list/bill-card";
+import type { BillWithContent } from "../../shared/types";
+import { hasBillDetailPage } from "../../shared/utils/has-bill-detail-page";
 
 interface FeaturedBillSectionProps {
   bills: BillWithContent[];
@@ -25,7 +25,7 @@ export function FeaturedBillSection({ bills }: FeaturedBillSectionProps) {
       </div>
 
       {/* 注目の議案カード */}
-      <div className="flex flex-col gap-4">
+      <div className="grid gap-4 md:grid-cols-2 pc:grid-cols-3">
         {/* 本文が未掲載の議案は詳細ページが404になるのでリンクを張らない */}
         {bills.map((bill) =>
           hasBillDetailPage(bill.publish_status) ? (

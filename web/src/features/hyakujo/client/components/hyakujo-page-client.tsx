@@ -110,7 +110,7 @@ export function HyakujoPageClient({
   };
 
   return (
-    <div className="mx-auto max-w-5xl overflow-x-clip px-4 pb-16 pt-24 sm:px-6 md:pt-6 lg:px-8">
+    <div className="mx-auto max-w-[1200px] overflow-x-clip px-4 pb-16 pt-6 sm:px-6 lg:px-8">
       {/* ヒーロー＆導入エリア */}
       <div className="space-y-4">
         <Breadcrumb
@@ -160,11 +160,14 @@ export function HyakujoPageClient({
         <HyakujoOverviewBox overview={overview} />
       </div>
 
-      {/* メインコンテンツ（1カラム：開催回タブ → 中身総括 → 絞り込み → やり取りカード → 関連ニュース＆出典リンク） */}
-      <div className="mt-8 space-y-6">
+      {/* メインコンテンツ（スマホは1列：開催回タブ → 中身総括 → 絞り込み → やり取りカード → 関連ニュース＆出典リンク。PCは左に開催回と絞り込みを固定し、右に中身を出す） */}
+      <div className="mt-8 grid grid-cols-1 gap-6 pc:grid-cols-[300px_minmax(0,1fr)]">
         {/* 開催回タブセレクター（横スクロールなしの折り返しグリッド） */}
-        <section aria-label="開催回の選択">
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+        <section
+          aria-label="開催回の選択"
+          className="pc:sticky pc:top-28 pc:max-h-[calc(100dvh-8rem)] pc:self-start pc:overflow-y-auto pc:p-px"
+        >
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 pc:grid-cols-2">
             {sessions.map((session) => {
               const isSelected = activeSession?.id === session.id;
               return (
@@ -196,7 +199,7 @@ export function HyakujoPageClient({
                       </span>
                     )}
                   </span>
-                  <span className="line-clamp-1 w-full text-xs font-bold text-mirai-text sm:text-sm">
+                  <span className="line-clamp-1 w-full text-xs font-bold text-mirai-text sm:text-sm pc:line-clamp-2 pc:text-xs">
                     {session.shortTitle}
                   </span>
                   <span className="w-full text-[11px] font-normal text-mirai-text-muted">
@@ -210,21 +213,23 @@ export function HyakujoPageClient({
 
         {activeSession && (
           <>
-            {/* 選択中の開催回サマリー＆中身総括 */}
-            <HyakujoSessionRecap
-              key={activeSession.id}
-              session={activeSession}
-            />
+            <div className="min-w-0 space-y-6">
+              {/* 選択中の開催回サマリー＆中身総括 */}
+              <HyakujoSessionRecap
+                key={activeSession.id}
+                session={activeSession}
+              />
 
-            {/* 尋問後の取材・会見（ある回のみ） */}
-            <HyakujoInterviews interviews={activeSession.interviews ?? []} />
+              {/* 尋問後の取材・会見（ある回のみ） */}
+              <HyakujoInterviews interviews={activeSession.interviews ?? []} />
+            </div>
 
             {/* 絞り込み・検索パネル */}
             <section
               aria-label="やり取りの絞り込みと検索"
-              className="rounded-2xl border border-mirai-border/60 bg-white p-4 shadow-xs sm:p-5"
+              className="rounded-2xl border border-mirai-border/60 bg-white p-4 shadow-xs sm:p-5 pc:sticky pc:top-28 pc:max-h-[calc(100dvh-8rem)] pc:self-start pc:overflow-y-auto"
             >
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pc:flex-col pc:items-stretch">
                 <div className="relative flex-1">
                   <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-mirai-text-muted" />
                   <Input
@@ -403,7 +408,10 @@ export function HyakujoPageClient({
             </section>
 
             {/* やり取りカード一覧 */}
-            <section aria-label="主なやり取り一覧" className="space-y-4">
+            <section
+              aria-label="主なやり取り一覧"
+              className="min-w-0 space-y-4"
+            >
               {filteredExchanges.length > 0 ? (
                 filteredExchanges.map((exchange) => (
                   <HyakujoExchangeCard key={exchange.id} exchange={exchange} />
@@ -429,7 +437,9 @@ export function HyakujoPageClient({
         )}
 
         {/* 下部：主要メディアRSS＆出典リンク集 */}
-        <HyakujoRssSidebar items={rssItems} />
+        <div className="min-w-0 pc:col-span-2">
+          <HyakujoRssSidebar items={rssItems} />
+        </div>
       </div>
     </div>
   );

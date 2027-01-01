@@ -6,15 +6,20 @@ import { Button } from "@/components/ui/button";
 import type { PressConferenceItem } from "../../shared/types";
 
 type Props = {
+  /** 目次の移動先 */
+  id: string;
   item: PressConferenceItem;
   index: number;
 };
 
-export function AnnouncementItem({ item, index }: Props) {
+export function AnnouncementItem({ id, item, index }: Props) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="bg-white rounded-2xl border-l-4 border-primary shadow-sm px-5 py-4 flex flex-col gap-2">
+    <div
+      id={id}
+      className="scroll-mt-28 bg-white rounded-2xl border-l-4 border-primary shadow-sm px-5 py-4 flex flex-col gap-2"
+    >
       <div className="flex items-start gap-3">
         <span className="flex-shrink-0 mt-0.5 w-6 h-6 rounded-full bg-mirai-gradient-start text-primary-accent text-xs font-bold flex items-center justify-center">
           {index + 1}

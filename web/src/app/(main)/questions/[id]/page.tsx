@@ -3,16 +3,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layouts/container";
+import { PageToc, SidebarLayout } from "@/components/layouts/sidebar-layout";
 import { siteConfig } from "@/config/site.config";
+import { getCouncilSessionById } from "@/features/council-sessions/server/loaders/get-council-session-by-id";
 import { GroupedQuestionTopics } from "@/features/general-questions/client/components/grouped-question-topics";
 import { QuestionChatView } from "@/features/general-questions/client/components/question-chat-view";
 import { getGeneralQuestionById } from "@/features/general-questions/server/loaders/get-general-question-by-id";
+import { buildQuestionToc } from "@/features/general-questions/shared/utils/build-question-toc";
 import {
   groupQuestionTopics,
   shouldGroupTopics,
 } from "@/features/general-questions/shared/utils/group-question-topics";
 import { questionTypeLabel } from "@/features/general-questions/shared/utils/question-type-label";
-import { getCouncilSessionById } from "@/features/council-sessions/server/loaders/get-council-session-by-id";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -51,9 +53,10 @@ export default async function GeneralQuestionDetailPage({ params }: Props) {
     : "/questions";
 
   const typeLabel = questionTypeLabel(question.question_type);
+  const toc = buildQuestionToc(question.topics);
 
   return (
-    <Container clearHeader className="py-8 max-w-2xl">
+    <Container wide className="py-8">
       <div className="mb-4">
         <Link
           href={backHref}
@@ -76,16 +79,22 @@ export default async function GeneralQuestionDetailPage({ params }: Props) {
       </div>
 
       {question.summary && (
-        <p className="mb-6 text-mirai-text leading-relaxed">
+        <p className="mb-6 max-w-[800px] text-mirai-text leading-relaxed">
           {question.summary}
         </p>
       )}
 
-      {shouldGroupTopics(question.topics) ? (
-        <GroupedQuestionTopics groups={groupQuestionTopics(question.topics)} />
-      ) : (
-        <QuestionChatView topics={question.topics} />
-      )}
+      <SidebarLayout
+        sidebar={toc.length > 0 && <PageToc title="質問した項目" items={toc} />}
+      >
+        {shouldGroupTopics(question.topics) ? (
+          <GroupedQuestionTopics
+            groups={groupQuestionTopics(question.topics)}
+          />
+        ) : (
+          <QuestionChatView topics={question.topics} withAnchors />
+        )}
+      </SidebarLayout>
 
       {question.source_url && (
         <div className="mt-8 pt-6 border-t border-border">

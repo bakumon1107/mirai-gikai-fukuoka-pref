@@ -50,13 +50,16 @@ describe("groupQuestionsByMember", () => {
     expect(groups[0].members[0].questions.map((q) => q.id)).toEqual(["1", "2"]);
   });
 
-  it("会派名の表記ゆれを同じ会派にまとめる", () => {
+  it.each([
+    ["民主県政クラブ県議団", "民主県政県議団"],
+    ["新政会福岡県議団", "新政会"],
+  ])("会派名の表記ゆれを同じ会派にまとめる（%s）", (formal, alias) => {
     const groups = groupQuestionsByMember([
-      question("1", "山田", "民主県政クラブ県議団"),
-      question("2", "鈴木", "民主県政県議団"),
+      question("1", "山田", formal),
+      question("2", "鈴木", alias),
     ]);
     expect(groups).toHaveLength(1);
-    expect(groups[0].party).toBe("民主県政クラブ県議団");
+    expect(groups[0].party).toBe(formal);
   });
 
   it("会派の記載が片方だけない議員も、1人にまとめる", () => {

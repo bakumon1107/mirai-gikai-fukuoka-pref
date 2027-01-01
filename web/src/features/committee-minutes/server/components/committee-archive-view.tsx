@@ -42,7 +42,7 @@ export function CommitteeArchiveView({ meetings }: Props) {
           この委員会の記録は準備中です。
         </p>
       ) : (
-        <ul className="flex flex-col gap-4">
+        <ul className="grid items-start gap-4 pc:grid-cols-2">
           {meetings.map((m) => (
             <li key={m.id}>
               <Link
