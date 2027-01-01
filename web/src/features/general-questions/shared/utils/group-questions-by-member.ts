@@ -16,6 +16,7 @@ const NO_PARTY_LABEL = "会派の記載なし";
 
 /** 議事録での会派名の表記ゆれ */
 const PARTY_ALIASES: Record<string, string> = {
+  新政会: "新政会福岡県議団",
   民主県政県議団: "民主県政クラブ県議団",
 };
 
