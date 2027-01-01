@@ -132,6 +132,13 @@ def simple_numbers(text):
     return nums
 
 
+def is_member_speech(s):
+    """委員の発言か。氏名が「堀」＋本文「大助委員　…」に分断された古いデータも委員とみなす"""
+    if s.get("speakerType") == "member":
+        return True
+    return s.get("speakerType") == "executive" and bool(re.match(r"[^\s　]{1,6}(?<!監査)(?:委員|議員)[\s　]", s["text"]))
+
+
 def is_int(x):
     # bool は int の一種なので除く（true が番号 1 として通ってしまう）
     return isinstance(x, int) and not isinstance(x, bool)
@@ -175,7 +182,7 @@ def check_exchanges(patch, speeches, ranges):
             if not isinstance(src, list) or not src or any(not is_int(v) or v not in speeches for v in src):
                 errors.append(f"{where}: sourceVoiceNos がない・存在しない発言番号がある: {src}")
                 continue
-            if not any(speeches[v].get("speakerType") == "member" for v in src):
+            if not any(is_member_speech(speeches[v]) for v in src):
                 warnings.append(f"{where}: 根拠の発言 {src} に委員の発言がない（質問した議員の名前が付かない。委員長の意見なら問題ない）")
             if ranges[order]:
                 start, end = ranges[order]

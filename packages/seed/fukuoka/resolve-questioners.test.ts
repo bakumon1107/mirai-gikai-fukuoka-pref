@@ -63,6 +63,29 @@ describe("resolveQuestioners", () => {
     expect(resolveQuestioners(speeches, [2, 3])).toEqual([]);
   });
 
+  it("「、どうぞ」つきの指名も、委員長の質問とみなさない", () => {
+    const speeches = [
+      speech(1, "佐藤花子委員長", "鈴木総務課長、どうぞ。"),
+      speech(2, "鈴木総務課長"),
+    ];
+    expect(resolveQuestioners(speeches, [1, 2])).toEqual([]);
+  });
+
+  it("副委員長の短い意見は、指名とみなさない", () => {
+    const speeches = [
+      speech(1, "佐藤花子副委員長", "支援の継続を要望します。"),
+    ];
+    expect(resolveQuestioners(speeches, [1])).toEqual(["佐藤花子"]);
+  });
+
+  it("副委員長の質問に提案者の議員が答えたときは、副委員長だけにする", () => {
+    const speeches = [
+      speech(1, "佐藤花子副委員長", "提案の理由を伺います。"),
+      speech(2, "山田太郎議員"),
+    ];
+    expect(resolveQuestioners(speeches, [1, 2])).toEqual(["佐藤花子"]);
+  });
+
   it("発言者が分からない・番号がないときは空を返す", () => {
     expect(resolveQuestioners([speech(1, null)], [1, 99])).toEqual([]);
   });

@@ -4,8 +4,9 @@ import {
   splitSpeakerLabel,
 } from "./parse-committee-minutes";
 
-/** 「大谷こども未来課長。」のように、次の発言者を指名しただけの発言 */
-const NAME_CALL_RE = /^[^\n、。]{1,30}。$/;
+/** 「大谷こども未来課長。」「山田太郎委員、どうぞ。」のように、次の発言者を指名しただけの発言 */
+const NAME_CALL_RE =
+  /^[^\n、。]{1,30}(課長|部長|局長|次長|室長|所長|本部長|教育長|理事|参事|監|書記|知事|委員|議員)(、?どうぞ)?。?$/;
 
 /**
  * 発言者ラベルを返す。
@@ -30,9 +31,9 @@ function unique(values: string[]): string[] {
 /**
  * 主な質疑の根拠の発言から、質問・意見を述べた議員の氏名を求める。
  *
- * - 「〇〇議員」は提案者として答える側なので、「〇〇委員」がいれば除く
- * - 委員の発言がなければ、最初の発言が委員長・副委員長の意見のときだけその人にする
- *   （指名だけの発言は除く）
+ * - 「〇〇委員」がいれば、その全員（提案者として答える「〇〇議員」は除く）
+ * - いなければ、指名だけの発言を除いた最初の発言が委員長・副委員長か議員のときだけ、
+ *   その人にする（あとの発言は答弁や議事の進行とみなす）
  * - 確かめられないときは空にする
  */
 export function resolveQuestioners(
@@ -46,23 +47,18 @@ export function resolveQuestioners(
     return label ? [{ label, text: speech.text.trim() }] : [];
   });
 
-  const members = sources
+  const committeeMembers = sources
     .map((s) => s.label)
-    .filter((label) => classifySpeaker(label) === "member");
-  const committeeMembers = members.filter((label) => label.endsWith("委員"));
-  if (members.length > 0) {
-    return unique(
-      (committeeMembers.length > 0 ? committeeMembers : members).map(toName)
+    .filter(
+      (label) => classifySpeaker(label) === "member" && label.endsWith("委員")
     );
-  }
+  if (committeeMembers.length > 0) return unique(committeeMembers.map(toName));
 
-  const first = sources[0];
-  if (
-    first &&
-    classifySpeaker(first.label) === "chairperson" &&
-    !NAME_CALL_RE.test(first.text)
-  ) {
-    return [toName(first.label)];
-  }
-  return [];
+  const first = sources.find(
+    (s) =>
+      classifySpeaker(s.label) !== "chairperson" || !NAME_CALL_RE.test(s.text)
+  );
+  return first && classifySpeaker(first.label) !== "executive"
+    ? [toName(first.label)]
+    : [];
 }
