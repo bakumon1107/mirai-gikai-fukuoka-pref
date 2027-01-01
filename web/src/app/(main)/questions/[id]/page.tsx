@@ -1,4 +1,4 @@
-import { ChevronLeft, ExternalLink } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,6 +15,8 @@ import {
   shouldGroupTopics,
 } from "@/features/general-questions/shared/utils/group-question-topics";
 import { questionTypeLabel } from "@/features/general-questions/shared/utils/question-type-label";
+import { MEMBERS } from "@/features/members/shared/data/members";
+import { buildMemberSlugs } from "@/features/members/shared/utils/member-utils";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -54,6 +56,9 @@ export default async function GeneralQuestionDetailPage({ params }: Props) {
 
   const typeLabel = questionTypeLabel(question.question_type);
   const toc = buildQuestionToc(question.topics);
+  const memberSlug = buildMemberSlugs(MEMBERS, [question.questioner_name])[
+    question.questioner_name
+  ];
 
   return (
     <Container wide className="py-8">
@@ -76,6 +81,15 @@ export default async function GeneralQuestionDetailPage({ params }: Props) {
           )}
           {typeLabel}　｜　第{question.session_day}日
         </p>
+        {memberSlug && (
+          <Link
+            href={`/members/${memberSlug}`}
+            className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary-accent hover:underline"
+          >
+            この議員のほかの質問・質疑を見る
+            <ChevronRight className="size-4" />
+          </Link>
+        )}
       </div>
 
       {question.summary && (

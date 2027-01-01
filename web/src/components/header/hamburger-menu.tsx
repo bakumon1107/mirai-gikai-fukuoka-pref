@@ -21,6 +21,7 @@ const NAV_LINKS = [
   { href: "/budget", label: "過去の予算" },
   { href: "/committees", label: "委員会" },
   { href: "/press-conferences", label: "知事記者会見" },
+  { href: "/members", label: "議員一覧" },
 ] as const;
 
 export function HamburgerMenu() {
