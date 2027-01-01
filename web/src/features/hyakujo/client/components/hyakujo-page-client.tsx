@@ -1,19 +1,9 @@
 "use client";
 
-import {
-  AlertTriangle,
-  Clock,
-  ListFilter,
-  Radio,
-  RotateCcw,
-  Search,
-  Sparkles,
-  X,
-} from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { AlertTriangle, Clock, Radio, Sparkles } from "lucide-react";
+import { useMemo, useState } from "react";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { HYAKUJO_TOPICS } from "../../shared/config";
 import { getInitialHyakujoSessionId } from "../../shared/data/sessions";
@@ -21,14 +11,14 @@ import type {
   HyakujoOverviewConfig,
   HyakujoRssItem,
   HyakujoSession,
-  HyakujoTopic,
 } from "../../shared/types";
 import {
   extractQuestioners,
   filterHyakujoExchanges,
+  type HyakujoExchangeFilter,
 } from "../../shared/utils/filter-exchanges";
-import { useScrollToOnPc } from "../hooks/use-scroll-to-on-pc";
 import { HyakujoExchangeCard } from "./hyakujo-exchange-card";
+import { HyakujoFilterPanel } from "./hyakujo-filter-panel";
 import { HyakujoInterviews } from "./hyakujo-interviews";
 import { HyakujoOverviewBox } from "./hyakujo-overview-box";
 import { HyakujoRssSidebar } from "./hyakujo-rss-sidebar";
@@ -40,6 +30,13 @@ interface HyakujoPageClientProps {
   rssItems: HyakujoRssItem[];
 }
 
+const EMPTY_FILTER: HyakujoExchangeFilter = {
+  keyword: "",
+  witness: "all",
+  questioner: "all",
+  topic: "all",
+};
+
 export function HyakujoPageClient({
   overview,
   sessions,
@@ -48,17 +45,7 @@ export function HyakujoPageClient({
   const [selectedSessionId, setSelectedSessionId] = useState<string>(() =>
     getInitialHyakujoSessionId(sessions)
   );
-  const [keyword, setKeyword] = useState("");
-  const [selectedWitness, setSelectedWitness] = useState("all");
-  const [selectedQuestioner, setSelectedQuestioner] = useState("all");
-  const [selectedTopic, setSelectedTopic] = useState<HyakujoTopic | "all">(
-    "all"
-  );
-
-  const recapRef = useRef<HTMLDivElement>(null);
-  const exchangesRef = useRef<HTMLElement>(null);
-  const scrollToRecap = useScrollToOnPc(recapRef);
-  const scrollToExchanges = useScrollToOnPc(exchangesRef);
+  const [filter, setFilter] = useState(EMPTY_FILTER);
 
   const activeSession = useMemo(
     () => sessions.find((s) => s.id === selectedSessionId) ?? sessions[0],
@@ -80,43 +67,27 @@ export function HyakujoPageClient({
     [activeSession]
   );
 
-  const filteredExchanges = useMemo(() => {
-    if (!activeSession) return [];
-    return filterHyakujoExchanges(activeSession.exchanges, {
-      keyword,
-      witness: selectedWitness,
-      questioner: selectedQuestioner,
-      topic: selectedTopic,
-    });
-  }, [
-    activeSession,
-    keyword,
-    selectedWitness,
-    selectedQuestioner,
-    selectedTopic,
-  ]);
+  const filteredExchanges = useMemo(
+    () =>
+      activeSession
+        ? filterHyakujoExchanges(activeSession.exchanges, filter)
+        : [],
+    [activeSession, filter]
+  );
 
   const hasActiveFilter =
-    keyword.trim().length > 0 ||
-    selectedWitness !== "all" ||
-    selectedQuestioner !== "all" ||
-    selectedTopic !== "all";
+    filter.keyword.trim().length > 0 ||
+    filter.witness !== "all" ||
+    filter.questioner !== "all" ||
+    filter.topic !== "all";
 
   const handleSelectSession = (sessionId: string) => {
     setSelectedSessionId(sessionId);
-    setSelectedWitness("all");
-    setSelectedQuestioner("all");
-    setSelectedTopic("all");
-    scrollToRecap();
+    // 証人や質問者は回ごとに違うため戻す。キーワードは回をまたいで使えるよう残す
+    setFilter((prev) => ({ ...EMPTY_FILTER, keyword: prev.keyword }));
   };
 
-  const handleResetFilters = () => {
-    setKeyword("");
-    setSelectedWitness("all");
-    setSelectedQuestioner("all");
-    setSelectedTopic("all");
-    scrollToExchanges();
-  };
+  const handleResetFilters = () => setFilter(EMPTY_FILTER);
 
   return (
     <div className="mx-auto max-w-[1200px] overflow-x-clip px-4 pb-16 pt-6 sm:px-6 lg:px-8">
@@ -176,286 +147,81 @@ export function HyakujoPageClient({
         <HyakujoOverviewBox overview={overview} />
       </div>
 
-      {/* メインコンテンツ（スマホは1列：開催回タブ → 中身総括 → 絞り込み → やり取りカード → 関連ニュース＆出典リンク。PCは左に開催回と絞り込みをまとめて固定し、右に中身を出す）。
-          左右の枠はスマホでは contents にして、order で1列の順に並べる */}
-      <div className="mt-8 grid grid-cols-1 gap-6 pc:mt-6 pc:grid-cols-[300px_minmax(0,1fr)]">
-        <div className="contents pc:sticky pc:top-28 pc:block pc:max-h-[calc(100dvh-8rem)] pc:space-y-4 pc:self-start pc:overflow-y-auto pc:p-px">
-          {/* 開催回タブセレクター（横スクロールなしの折り返しグリッド。PCは絞り込みまで見えるよう回と日付だけにする） */}
-          <section aria-label="開催回の選択" className="order-1">
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 pc:grid-cols-2 pc:gap-1.5">
-              {sessions.map((session) => {
-                const isSelected = activeSession?.id === session.id;
-                return (
-                  <Button
-                    key={session.id}
-                    type="button"
-                    variant="ghost"
-                    onClick={() => handleSelectSession(session.id)}
-                    aria-pressed={isSelected}
-                    title={session.shortTitle}
-                    className={cn(
-                      "h-auto min-w-0 w-full flex-col items-start gap-1 whitespace-normal rounded-2xl border px-3 py-2.5 text-left transition-all sm:px-4 sm:py-3 pc:rounded-xl pc:px-2.5 pc:py-1.5",
-                      isSelected
-                        ? "border-pref-accent bg-white shadow-sm ring-1 ring-pref-accent/20 hover:bg-white"
-                        : "border-mirai-border/60 bg-pref-surface-sub text-mirai-text-secondary hover:border-pref-pill-bg hover:bg-white"
-                    )}
-                  >
-                    <span className="flex w-full flex-wrap items-center justify-between gap-1 pc:flex-nowrap">
-                      <span
-                        className={cn(
-                          "text-xs font-bold",
-                          isSelected
-                            ? "text-pref-accent-deep"
-                            : "text-mirai-text"
-                        )}
-                      >
-                        {session.label}
+      {/* メインコンテンツ（1列：開催回タブ → 絞り込み → 中身総括 → やり取りカード → 関連ニュース＆出典リンク） */}
+      <div className="mt-8 space-y-6 pc:mt-6">
+        {/* 開催回タブセレクター（横スクロールなしの折り返しグリッド） */}
+        <section aria-label="開催回の選択">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 pc:grid-cols-4">
+            {sessions.map((session) => {
+              const isSelected = activeSession?.id === session.id;
+              return (
+                <Button
+                  key={session.id}
+                  type="button"
+                  variant="ghost"
+                  onClick={() => handleSelectSession(session.id)}
+                  aria-pressed={isSelected}
+                  className={cn(
+                    "h-auto min-w-0 w-full flex-col items-start gap-1 whitespace-normal rounded-2xl border px-3 py-2.5 text-left transition-all sm:px-4 sm:py-3 pc:py-2",
+                    isSelected
+                      ? "border-pref-accent bg-white shadow-sm ring-1 ring-pref-accent/20 hover:bg-white"
+                      : "border-mirai-border/60 bg-pref-surface-sub text-mirai-text-secondary hover:border-pref-pill-bg hover:bg-white"
+                  )}
+                >
+                  <span className="flex w-full flex-wrap items-center justify-between gap-1">
+                    <span
+                      className={cn(
+                        "text-xs font-bold",
+                        isSelected ? "text-pref-accent-deep" : "text-mirai-text"
+                      )}
+                    >
+                      {session.label}
+                    </span>
+                    {session.isLatest && (
+                      <span className="shrink-0 rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-800 pc:py-0">
+                        最新
                       </span>
-                      {session.isLatest && (
-                        <span className="shrink-0 rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-800 pc:px-1 pc:py-0">
-                          最新
-                        </span>
-                      )}
-                    </span>
-                    <span className="line-clamp-1 w-full text-xs font-bold text-mirai-text sm:text-sm pc:hidden">
-                      {session.shortTitle}
-                    </span>
-                    <span className="w-full text-[11px] font-normal text-mirai-text-muted pc:hidden">
-                      {session.date}
-                    </span>
-                  </Button>
-                );
-              })}
-            </div>
-            {/* スマホは総括の下に絞り込みがあるため、先に飛べるようにする */}
-            {activeSession && (
-              <a
-                href="#hyakujo-filter"
-                className="mt-3 flex items-center justify-center gap-1.5 rounded-full border border-pref-accent/40 bg-white px-4 py-2.5 text-sm font-bold text-pref-accent-deep pc:hidden"
-              >
-                <ListFilter className="size-4" />
-                やり取り{activeSession.exchanges.length}件を絞り込む
-              </a>
-            )}
-          </section>
-
-          {activeSession && (
-            /* 絞り込み・検索パネル */
-            <section
-              id="hyakujo-filter"
-              aria-label="やり取りの絞り込みと検索"
-              className="order-3 scroll-mt-28 rounded-2xl border border-mirai-border/60 bg-white p-4 shadow-xs sm:p-5 pc:p-4"
-            >
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pc:flex-col pc:items-stretch">
-                <div className="relative flex-1">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-mirai-text-muted" />
-                  <Input
-                    type="search"
-                    value={keyword}
-                    onChange={(e) => {
-                      setKeyword(e.target.value);
-                      scrollToExchanges();
-                    }}
-                    placeholder="見出し・要点・証人名で検索"
-                    aria-label="やり取りをキーワード検索（見出し・要点・証人名・原文など）"
-                    className="rounded-full bg-pref-surface-sub pl-9 pr-9 text-sm"
-                  />
-                  {keyword && (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => {
-                        setKeyword("");
-                        scrollToExchanges();
-                      }}
-                      aria-label="検索キーワードをクリア"
-                      className="absolute right-1 top-1/2 size-7 -translate-y-1/2 rounded-full text-mirai-text-muted hover:text-mirai-text"
-                    >
-                      <X className="size-3.5" />
-                    </Button>
-                  )}
-                </div>
-
-                <div className="flex items-center justify-between gap-2 sm:justify-end">
-                  <span className="text-xs font-bold text-pref-accent-deep">
-                    該当 {filteredExchanges.length}件 / 全{" "}
-                    {activeSession.exchanges.length}件
+                    )}
                   </span>
-                  {hasActiveFilter && (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      onClick={handleResetFilters}
-                      className="h-7 rounded-full px-2.5 text-xs text-mirai-text-subtle hover:bg-pref-surface-tint hover:text-pref-accent-deep"
-                    >
-                      <RotateCcw className="size-3" />
-                      <span>リセット</span>
-                    </Button>
-                  )}
-                </div>
-              </div>
-
-              {/* 証人・対象者フィルター */}
-              {activeSession.witnesses.length > 0 && (
-                <div className="mt-4">
-                  <p className="mb-2 text-xs font-bold text-mirai-text-subtle">
-                    証人・対象者で絞り込む
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      aria-pressed={selectedWitness === "all"}
-                      onClick={() => {
-                        setSelectedWitness("all");
-                        scrollToExchanges();
-                      }}
-                      className={cn(
-                        "h-auto min-h-8 max-w-full whitespace-normal rounded-full px-3 py-1 text-left text-xs font-medium",
-                        selectedWitness === "all"
-                          ? "bg-pref-pill-bg text-pref-pill-text hover:bg-pref-pill-bg"
-                          : "bg-mirai-surface-grouped text-mirai-text-secondary hover:bg-pref-surface-tint"
-                      )}
-                    >
-                      全員を表示
-                    </Button>
-                    {activeSession.witnesses.map((witness) => (
-                      <Button
-                        key={witness}
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        aria-pressed={selectedWitness === witness}
-                        onClick={() => {
-                          setSelectedWitness(witness);
-                          scrollToExchanges();
-                        }}
-                        className={cn(
-                          "h-auto min-h-8 max-w-full whitespace-normal rounded-full px-3 py-1 text-left text-xs font-medium",
-                          selectedWitness === witness
-                            ? "bg-pref-pill-bg text-pref-pill-text hover:bg-pref-pill-bg"
-                            : "bg-mirai-surface-grouped text-mirai-text-secondary hover:bg-pref-surface-tint"
-                        )}
-                      >
-                        {witness}
-                      </Button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* 質問者（委員）フィルター */}
-              {questioners.length > 1 && (
-                <div className="mt-3">
-                  <p className="mb-2 text-xs font-bold text-mirai-text-subtle">
-                    質問者（委員）で絞り込む
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      aria-pressed={selectedQuestioner === "all"}
-                      onClick={() => {
-                        setSelectedQuestioner("all");
-                        scrollToExchanges();
-                      }}
-                      className={cn(
-                        "h-auto min-h-8 max-w-full whitespace-normal rounded-full px-3 py-1 text-left text-xs font-medium",
-                        selectedQuestioner === "all"
-                          ? "bg-pref-pill-bg text-pref-pill-text hover:bg-pref-pill-bg"
-                          : "bg-mirai-surface-grouped text-mirai-text-secondary hover:bg-pref-surface-tint"
-                      )}
-                    >
-                      すべて
-                    </Button>
-                    {questioners.map((questioner) => (
-                      <Button
-                        key={questioner}
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        aria-pressed={selectedQuestioner === questioner}
-                        onClick={() => {
-                          setSelectedQuestioner(questioner);
-                          scrollToExchanges();
-                        }}
-                        className={cn(
-                          "h-auto min-h-8 max-w-full whitespace-normal rounded-full px-3 py-1 text-left text-xs font-medium",
-                          selectedQuestioner === questioner
-                            ? "bg-pref-pill-bg text-pref-pill-text hover:bg-pref-pill-bg"
-                            : "bg-mirai-surface-grouped text-mirai-text-secondary hover:bg-pref-surface-tint"
-                        )}
-                      >
-                        {questioner}
-                      </Button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* 調査テーマフィルター */}
-              {availableTopics.length > 1 && (
-                <div className="mt-3">
-                  <p className="mb-2 text-xs font-bold text-mirai-text-subtle">
-                    調査テーマで絞り込む
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      aria-pressed={selectedTopic === "all"}
-                      onClick={() => {
-                        setSelectedTopic("all");
-                        scrollToExchanges();
-                      }}
-                      className={cn(
-                        "h-auto min-h-8 max-w-full whitespace-normal rounded-full px-3 py-1 text-left text-xs font-medium",
-                        selectedTopic === "all"
-                          ? "bg-pref-pill-bg text-pref-pill-text hover:bg-pref-pill-bg"
-                          : "bg-mirai-surface-grouped text-mirai-text-secondary hover:bg-pref-surface-tint"
-                      )}
-                    >
-                      すべて
-                    </Button>
-                    {availableTopics.map((topic) => (
-                      <Button
-                        key={topic}
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        aria-pressed={selectedTopic === topic}
-                        onClick={() => {
-                          setSelectedTopic(topic);
-                          scrollToExchanges();
-                        }}
-                        className={cn(
-                          "h-auto min-h-8 max-w-full whitespace-normal rounded-full px-3 py-1 text-left text-xs font-medium",
-                          selectedTopic === topic
-                            ? "bg-pref-pill-bg text-pref-pill-text hover:bg-pref-pill-bg"
-                            : "bg-mirai-surface-grouped text-mirai-text-secondary hover:bg-pref-surface-tint"
-                        )}
-                      >
-                        {topic}
-                      </Button>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </section>
-          )}
-        </div>
+                  <span
+                    title={session.shortTitle}
+                    className="line-clamp-1 w-full text-xs font-bold text-mirai-text sm:text-sm pc:line-clamp-2 pc:text-xs pcl:text-sm"
+                  >
+                    {session.shortTitle}
+                  </span>
+                  {/* PCは絞り込みまで見えるよう、回の横の日付だけにする */}
+                  <span className="w-full text-[11px] font-normal text-mirai-text-muted pc:hidden">
+                    {session.date}
+                  </span>
+                </Button>
+              );
+            })}
+          </div>
+        </section>
 
         {activeSession && (
-          <div className="contents pc:block pc:min-w-0 pc:space-y-6">
-            <div
-              ref={recapRef}
-              className="order-2 min-w-0 scroll-mt-28 space-y-6"
-            >
+          <>
+            <HyakujoFilterPanel
+              filter={filter}
+              onChange={(changes) =>
+                setFilter((prev) => ({ ...prev, ...changes }))
+              }
+              onReset={handleResetFilters}
+              isActive={hasActiveFilter}
+              witnesses={activeSession.witnesses}
+              questioners={questioners}
+              topics={availableTopics}
+              matchedCount={filteredExchanges.length}
+              totalCount={activeSession.exchanges.length}
+            />
+
+            {/* 絞り込み中は結果が絞り込みのすぐ下に来るよう、総括を隠す */}
+            {hasActiveFilter && (
+              <p className="text-xs text-mirai-text-secondary">
+                絞り込み中は、この回の総括を隠しています。リセットすると戻ります。
+              </p>
+            )}
+            <div className={cn("space-y-6", hasActiveFilter && "hidden")}>
               {/* 選択中の開催回サマリー＆中身総括 */}
               <HyakujoSessionRecap
                 key={activeSession.id}
@@ -467,11 +233,7 @@ export function HyakujoPageClient({
             </div>
 
             {/* やり取りカード一覧 */}
-            <section
-              ref={exchangesRef}
-              aria-label="主なやり取り一覧"
-              className="order-4 min-w-0 scroll-mt-28 space-y-4"
-            >
+            <section aria-label="主なやり取り一覧" className="space-y-4">
               {filteredExchanges.length > 0 ? (
                 filteredExchanges.map((exchange) => (
                   <HyakujoExchangeCard key={exchange.id} exchange={exchange} />
@@ -493,13 +255,11 @@ export function HyakujoPageClient({
                 </div>
               )}
             </section>
-          </div>
+          </>
         )}
 
         {/* 下部：主要メディアRSS＆出典リンク集 */}
-        <div className="order-5 min-w-0 pc:col-span-2">
-          <HyakujoRssSidebar items={rssItems} />
-        </div>
+        <HyakujoRssSidebar items={rssItems} />
       </div>
     </div>
   );
